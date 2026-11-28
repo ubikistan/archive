@@ -386,5 +386,29 @@
     "why": "cut by the reader: An empty chamber with a blank date box is a symbol of the Silent Congress, not evidence of it, and it only decorates an event the timeline and the stamp list already cover."
    }
   ]
+ },
+ {
+  "date": "2026-11-28",
+  "time": "17:38",
+  "drafted": 4,
+  "filed": [],
+  "cut": [
+   {
+    "title": "Shipping case lid with return seal and tag, twelve Nodes outward",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "The Ring Estate from the end of round 4",
+    "why": "scored 6, under 7: A photograph of ordinary life on the Ring Estate as it was built, and it leaves the round card's plot 0 alone instead of answering it; one cute line is trimmed."
+   },
+   {
+    "title": "Counter terminals in store, the Quiet Pavilions, with the Chief Archivist",
+    "why": "cut by the reader: This is the third record in the terminal 14 thread; it mostly ties earlier finds together and then explains the links, so it adds little that is new about AIXBT."
+   },
+   {
+    "title": "Proof sheet, THE ASSEMBLY · FIRST SESSION, not issued",
+    "why": "cut by the reader: It decorates the Silent Congress, which is already documented, it leans on a 'Hold, Hold, Still hold' triplet joke, and it brushes against the listed stamp of the Assembly that never convened."
+   }
+  ]
  }
 ]
