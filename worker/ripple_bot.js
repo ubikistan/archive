@@ -19,7 +19,7 @@
 
 // Every release gets a new number and a line here, and a copy in worker/ripple_bot_versions/v<number>.js
 // (not loaded; kept so any earlier version can be put back by copying it over this file).
-export const VERSION = "2.8";
+export const VERSION = "2.9";
 const CHANGES = [
   ["1.0", "2026-11-05", "First release: reads both groups, links X accounts, finds and measures posts, morning digest, weekly leaderboard, settings."],
   ["1.1", "2026-11-05", "Watch list: core admins add X accounts with /watch and the bot scores them without anyone linking. /scan runs a search now. New accounts are searched three days back."],
@@ -40,6 +40,7 @@ const CHANGES = [
   ["2.6", "2026-11-08", "No more tags: X accounts are shown as names linked to their X profile, people in the chat by name, and the AI's steer the same way, so nobody gets notified."],
   ["2.7", "2026-11-12", "/export sends a spreadsheet (CSV) of every registered post: account, date, kind, text, views, replies, quotes, bookmarks, reposts, likes, impact, UBIK focus, node, format, fit, flag and link. Core group admins only."],
   ["2.8", "2026-11-12", "House style: fit is scored against the playbook's House style (the record and one dated case, explained like a guide, vision through culture, own work). Money framing gets its own flag; repeated posts are counted and named in the core group."],
+  ["2.9", "2026-12-02", "Onboarding focus: the bot keeps a list of every X account seen posting about UBIK and spots first-time posters; it counts new faces in the chats. The morning steer gets a Newcomers section (who to welcome, which first posts to answer) and writes its topics for people who have never heard of UBIK. The weekly board and /playbook show what is new."],
 ];
 
 const DESK = "https://ubikistan-guest-desk.ubikistan-archive.workers.dev";
@@ -729,7 +730,8 @@ export async function board(env, week) {
   }
   const list = Object.values(rows).map((r) => Object.assign(r, { impact: Math.round(r.impact) })).sort((a, b) => b.impact - a.impact || b.counted - a.counted);
   const chat = (await env.DB.prepare("SELECT d.tg_id, SUM(d.msgs) AS msgs, p.username, p.name FROM tg_daily d LEFT JOIN tg_people p ON p.tg_id = d.tg_id WHERE d.day >= ? GROUP BY d.tg_id ORDER BY msgs DESC LIMIT 5").bind(weekStartDay(wk)).all()).results;
-  return { week: wk, rows: list, chat: chat.map((x) => ({ who: who(x), msgs: x.msgs })), per_day: perDay };
+  const nc = week ? null : await newcomers(env, c, 7).catch(() => null);
+  return { week: wk, rows: list, chat: chat.map((x) => ({ who: who(x), msgs: x.msgs })), per_day: perDay, newcomers: nc ? { x: nc.x.length, chat: nc.chat.length } : null };
 }
 function metricsOf(p) { try { return JSON.parse(p.metrics || "{}") || {}; } catch { return {}; } }
 const k1 = (n) => n >= 10000 ? Math.round(n / 1000) + "k" : n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
@@ -746,6 +748,7 @@ function boardText(b, community) {
     const medal = ["🥇", "🥈", "🥉"][i] || `${i + 1}.`;
     lines.push(`${medal} ${xh(r.handle)} · ⚡ ${r.impact} · 📝 ${r.counted} · 👀 ${k1(r.views)} · 💬 ${r.replies}${r.best ? ` · <a href="${r.best.url}">🔗 best</a>` : ""}${i === 0 && r.impact > 0 ? " · 🔥 Ubikly mode" : ""}`);
   });
+  if (b.newcomers && (b.newcomers.x || b.newcomers.chat)) lines.push(`\n🌱 New in Ubikistan this week: ${b.newcomers.x} first-time poster${b.newcomers.x === 1 ? "" : "s"} on X, ${b.newcomers.chat} new face${b.newcomers.chat === 1 ? "" : "s"} in the chats.${community ? " Say hello 👋" : ""}`);
   if (b.chat.length) lines.push("\n🗣 Most active in the chat: " + b.chat.map((x) => `${esc(x.who)} (${x.msgs})`).join(", "));
   const views = b.rows.reduce((t, r) => t + r.views, 0);
   if (b.rows.length) lines.push(`\n👀 ${k1(views)} views this week together${views >= 1e6 ? ". Ubillions incoming" : views >= 1e5 ? ", on the road to Ubillions" : ""} ${SIGN}`);
@@ -837,6 +840,28 @@ export async function coverage(env, c, days) {
   return { days, posts: rows.length, week_node: n == null ? null : n + 1, week_node_name: n == null ? "setup week (node 1 not started)" : NODES[n], today_lead: LEAD_TEXT[l.weekday], today_lead_format: LEAD[l.weekday], nodes, formats, avg_fit: fitN ? Math.round(fitSum / fitN * 100) / 100 : null, flags: flags.slice(-12), repeats };
 }
 
+/* first-time posters on X and new faces in the chats */
+export async function newcomers(env, c, days) {
+  c = Object.assign({}, DEFAULTS, c);
+  const teamSet = teamOf(c), at = iso(now());
+  // record every account seen posting about UBIK (watch list posts and the daily UBIK search, which is kept 7 days)
+  const seen = (await env.DB.prepare("SELECT COUNT(*) AS n FROM x_seen").first()).n;
+  const base = seen ? (await cfgAll(env)).x_seen_base || at : at;
+  if (!seen) await cfgSet(env, "x_seen_base", at);
+  const fresh = (await env.DB.prepare("SELECT id, handle, created_at FROM x_posts WHERE handle IS NOT NULL AND handle != '' UNION ALL SELECT id, handle, created_at FROM x_scene WHERE query = 'ubik' AND handle IS NOT NULL AND handle != '' ORDER BY created_at").all()).results;
+  const known = Object.fromEntries((await env.DB.prepare("SELECT handle, first_at FROM x_seen").all()).results.map((r) => [r.handle, r.first_at]));
+  const first = {};
+  for (const p of fresh) if (p.created_at && !first[p.handle]) first[p.handle] = p;
+  for (const p of Object.values(first).filter((p) => !known[p.handle] || p.created_at < known[p.handle]))
+    await env.DB.prepare("INSERT INTO x_seen (handle, first_at, first_id, added_at) VALUES (?, ?, ?, ?) ON CONFLICT(handle) DO UPDATE SET first_at = excluded.first_at, first_id = excluded.first_id WHERE excluded.first_at < x_seen.first_at")
+      .bind(p.handle, p.created_at, p.id, seen ? at : base).run();
+  const since = iso(Date.now() - days * 864e5);
+  const x = (await env.DB.prepare("SELECT handle, first_at, first_id FROM x_seen WHERE first_at >= ? AND added_at > ? ORDER BY first_at").bind(since, base).all()).results
+    .filter((r) => !teamSet.has(r.handle)).map((r) => ({ handle: r.handle, url: postUrl({ handle: r.handle, id: r.first_id }) }));
+  const chat = (await env.DB.prepare("SELECT username, name FROM tg_people WHERE first_seen >= ? ORDER BY first_seen").bind(since).all()).results.map(who);
+  return { x, chat };
+}
+
 async function playbookCheckText(env, c, core) {
   const cv = await coverage(env, c, 7);
   const L = [`🧭 <b>Playbook check · last 7 days</b>`, `🧩 This week: ${cv.week_node ? `node ${cv.week_node} · ${esc(cv.week_node_name)}` : esc(cv.week_node_name)}`, `✍️ Today's lead: ${esc(cv.today_lead)}`, `📝 ${cv.posts} posts sorted${cv.avg_fit != null ? ` · playbook fit ${cv.avg_fit}` : ""}`, "", "<b>Nodes</b>"];
@@ -848,6 +873,8 @@ async function playbookCheckText(env, c, core) {
   L.push(fl.map(([f, x]) => `${esc(f)} ${x.posts}${x.posts ? ` (👀 ${k1(x.views)})` : ""}`).join(" · ") || "none yet");
   const missing = FORMATS.filter((f) => !["reply", "other", "price talk"].includes(f) && !cv.formats[f]);
   if (missing.length) L.push(`🕳 Not seen this week: ${missing.join(", ")}`);
+  const nc = await newcomers(env, c, 7);
+  L.push("", `🌱 <b>New this week</b> · ${nc.x.length} first-time poster${nc.x.length === 1 ? "" : "s"} on X · ${nc.chat.length} new face${nc.chat.length === 1 ? "" : "s"} in the chats` + (core && nc.x.length ? `\n${nc.x.slice(-8).map((p) => `${xh(p.handle)} <a href="${p.url}">first post</a>`).join(" · ")}` : ""));
   if (cv.repeats.length) { const by = {}; cv.repeats.forEach((x) => by[x.handle] = (by[x.handle] || 0) + 1); L.push("", `🔁 <b>Repeats</b> · ${cv.repeats.length} post${cv.repeats.length === 1 ? "" : "s"} were copies of an earlier one${core ? ": " + Object.entries(by).map(([h, n]) => `${xh(h)} (${n})`).join(", ") : ""}. Post once, then quote yourself with something new.`); }
   if (core && cv.flags.length) { L.push("", "<b>Off the playbook</b>"); cv.flags.slice(-6).forEach((x) => L.push(`⚠️ ${xh(x.handle)} · ${esc(x.flag)} · <a href="${x.url}">post</a>`)); }
   return L.join("\n");
@@ -901,7 +928,10 @@ export async function gather(env, c) {
   const scene = (await env.DB.prepare("SELECT * FROM x_scene WHERE created_at >= ? ORDER BY found_at DESC").bind(iso(Date.now() - 2 * 864e5)).all()).results;
   const sceneOut = (q) => scene.filter((p) => q(p)).map((p) => { const m = metricsOf(p); return { handle: p.handle, url: postUrl(p), views: m.impression_count || 0, replies: m.reply_count || 0, likes: m.like_count || 0, text: short(p.text, 240) }; }).sort((a, b) => (b.views + b.likes * 20) - (a.views + a.likes * 20)).slice(0, 15);
   const pb = await coverage(env, c, 7);
+  const nc = await newcomers(env, c, 1).catch(() => ({ x: [], chat: [] }));
   return {
+    focus: "onboarding new holders: every topic is written for someone who has never heard of UBIK and ends on a step of the playbook's newcomer path",
+    newcomers: { first_time_posters_on_x: nc.x.slice(-15), new_faces_in_chat: nc.chat.slice(-15) },
     playbook_coverage: pb,
     team_posts_to_amplify: teamPosts,
     ours, by_hour_amsterdam: byHour.slice(0, 6),
@@ -921,23 +951,26 @@ function plainDigest(d) {
   d.groups.forEach((g) => L.push(`\n🗣 <b>${g.role === "core" ? "Core group" : "Community group"}</b>\n${g.messages} messages from ${g.people} people` + (g.top.length ? `. Most active: ${g.top.slice(0, 3).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}` : "")));
   if (d.drops.length) L.push(`\n<b>Drops logged</b>\n` + d.drops.map((x) => `${esc(x.format)} by ${esc(x.author)}: ${esc(x.angle)}`).join("\n"));
   if (d.playbook_coverage) { const cv = d.playbook_coverage; const gaps = NODES.map((n, i) => cv.nodes[i + 1] ? null : n).filter(Boolean); L.push(`\n📖 <b>Playbook</b>\nThis week: ${cv.week_node ? `node ${cv.week_node} · ${esc(cv.week_node_name)}` : esc(cv.week_node_name)}. Today: ${esc(cv.today_lead)}.${gaps.length ? ` Nothing yet on: ${gaps.map(esc).join(", ")}.` : ""}`); }
+  if (d.newcomers && (d.newcomers.first_time_posters_on_x.length || d.newcomers.new_faces_in_chat.length)) L.push(`\n🌱 <b>Newcomers</b>` + (d.newcomers.new_faces_in_chat.length ? `\nNew in the chat: ${d.newcomers.new_faces_in_chat.map(esc).join(", ")}. Say hello.` : "") + (d.newcomers.first_time_posters_on_x.length ? `\nFirst posts about UBIK: ${d.newcomers.first_time_posters_on_x.map((p) => `${xh(p.handle)} <a href="${p.url}">post</a>`).join(" · ")}` : ""));
   if (d.warnings.length) L.push(`\n⚠️ <b>Watch</b>\n` + d.warnings.map(esc).join("\n"));
   if (d.quiet_core.length) L.push(`\nNo posts in three days from: ${d.quiet_core.map((h) => xh(h)).join(", ")}`);
   return L.join("\n");
 }
 
 const DIGEST_SYSTEM = `You are the steering desk of Project Red Ripple: real $UBIK community members who spread the UBIK thesis on X with posts they write themselves. The thesis: UBIK is building generative TV, an always-on steerable stream where its AI characters live; the forecasts are what the character knows; the community is the distribution.
-The playbook text is below; it is the yardstick. You get JSON: how the last 7 days cover the playbook (posts and views per thesis node and format, this week's node, today's lead format, average fit, posts that slipped); our members' posts of the last two days with views, replies and UBIK focus; what everyone else on X said about UBIK; the wider conversation on generative TV, AI characters and AI agents; reach by hour of day; and a sample of the group chats.
+The current focus is onboarding new holders: people who want a community, care about AI content and world building, want a proven team (the builders of AIXBT) that keeps shipping, and want a say in what comes next. The playbook's Onboarding section sets this out, with the newcomer's path (see, understand, try, join, take part, hold).
+The playbook text is below; it is the yardstick. You get JSON: the newcomers (accounts posting about UBIK on X for the first time, with a link to that post, and new faces in the group chats); how the last 7 days cover the playbook (posts and views per thesis node and format, this week's node, today's lead format, average fit, posts that slipped); our members' posts of the last two days with views, replies and UBIK focus; what everyone else on X said about UBIK; the wider conversation on generative TV, AI characters and AI agents; reach by hour of day; and a sample of the group chats.
 Write two parts separated by a line with only ---COMMUNITY---. Start part two with "gUbik" and end both parts with ⭕⭕.
 Part one, for the core group, at most 280 words, plain text, no emoji except ⭕⭕, no em dashes, each section starting with its label and a colon:
 Narrative: what X is talking about right now around UBIK and next to it, in two or three sentences.
 Playbook: this week's node and today's lead format against what was actually posted; which node or format is missing or overdone; name slips worth a quiet word (price talk, prediction wording, ticker lists), at most two.
 Working: which of our themes and formats got views and replies, with handles; which fell flat. Name one post that shows the playbook's House style at its best, if there is one.
+Newcomers: the new faces in the chat to welcome by name, and the first-time posters on X whose first post deserves a reply or quote from the core, with links. If there are none, say so in one line.
 Openings: where UBIK fits a conversation that is getting attention, and the team's own recent posts worth quoting with an angle, with the post links to engage with.
-Steer: three topics for today that serve this week's node and today's lead format, using what is working and what X is talking about; each one line with why and, where useful, a link to quote or reply to.
+Steer: three topics for today that serve this week's node and today's lead format, using what is working and what X is talking about, each written for someone who has never heard of UBIK and ending on one step of the newcomer path (the explainer, ubik.gold, the stream, the Telegram, a way to take part); each one line with why and, where useful, a link to quote or reply to.
 Timing: the hours (Amsterdam time) when our posts got most reach, if the data shows it; otherwise say it is too early to tell.
 Watch: only real problems (price talk or money framing drift, the same post repeated, identical wording, many accounts at once), or "Nothing".
-Part two, for the wider community group, at most 100 words: "Today's angles" naming today's lead format and the three topics in friendly plain words, and one or two links worth engaging with. No handles of people who did badly, no numbers.
+Part two, for the wider community group, at most 110 words: "Today's angles" naming today's lead format and the three topics in friendly plain words, a reminder to welcome new faces and answer first-time posters, and one or two links worth engaging with. No handles of people who did badly, no numbers.
 ${VOICE}
 Rules for both: never write post text for people to copy, give angles; never discuss token price or tell anyone to buy; only use links that are in the data; if the data is thin, say so briefly.`;
 
@@ -958,8 +991,8 @@ export async function sendDigest(env, c, now_) {
   const d = await gather(env, c);
   const ai = await aiDigest(env, c, d).catch(async (e) => { await cfgSet(env, "ai_error", `${iso(now()).slice(0, 16)} digest: ${short(String(e), 140)}`); return null; });
   const linkify = (t) => untag(esc(t)).replace(/https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+/g, (u) => `<a href="${u}">${u.replace("https://", "")}</a>`);
-  const ICON = { Playbook: "📖", Narrative: "🌐", Working: "📈", Openings: "🎯", Steer: "🧭", Timing: "⏰", Watch: "⚠️", Moved: "📈", Thin: "🕳", Next: "🧭" };
-  const label = (t) => t.replace(/^(Playbook|Narrative|Working|Openings|Steer|Timing|Watch|Moved|Thin|Next):/gm, (_, k) => `${ICON[k]} <b>${k}</b>:`);
+  const ICON = { Newcomers: "🌱", Playbook: "📖", Narrative: "🌐", Working: "📈", Openings: "🎯", Steer: "🧭", Timing: "⏰", Watch: "⚠️", Moved: "📈", Thin: "🕳", Next: "🧭" };
+  const label = (t) => t.replace(/^(Newcomers|Playbook|Narrative|Working|Openings|Steer|Timing|Watch|Moved|Thin|Next):/gm, (_, k) => `${ICON[k]} <b>${k}</b>:`);
   const aiErr = ai ? "" : ((await cfgAll(env)).ai_error || "");
   const text = ai ? `${SIGN} <b>${pick(GREET)}. Red Ripple · morning read</b>\n🧩 Node of the week: ${esc(d.node)}\n\n${label(linkify(ai.core))}` : plainDigest(d);
   const community0 = ai && ai.community ? `${SIGN} <b>Red Ripple · today</b>\n\n${linkify(ai.community).replace(/^Today's angles:?/m, "🧭 <b>Today's angles</b>")}` : null;
