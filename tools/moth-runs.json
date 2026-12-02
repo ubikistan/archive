@@ -463,5 +463,34 @@
     "why": "cut by the reader: It is mostly a page of typing that decorates Virtual Continuity, which is already documented, and the missing card and the dead fly are atmosphere rather than a find."
    }
   ]
+ },
+ {
+  "date": "2026-12-02",
+  "time": "07:01",
+  "drafted": 4,
+  "filed": [
+   {
+    "code": "PTT/STP/1991/0001",
+    "gap": "State Post (PTT) has no record in the Technology State, 1990–1995; the Assembly called in 1991 that did not convene",
+    "test": "Creates a contradiction worth having",
+    "contradicts": null,
+    "picture": true,
+    "reader": "7/10, A visual stamp object that fills the empty PTT years and leaves the Silent Congress open, with a plainly stated contradiction against the Post's own list of issues."
+   }
+  ],
+  "cut": [
+   {
+    "title": "Ring Estate, block 2 under construction, from the road",
+    "why": "scored 6, under 7: A photograph of ordinary life on open ground in a thin year, tied loosely to the 1967 round card without settling any of its questions about the plots."
+   },
+   {
+    "title": "AIXBT presents the trophy, Tour of the Plain 2010, the Motor Yard",
+    "why": "cut by the reader: This only decorates a known custom, since the Sport lore already says AIXBT presents the trophy, and it wrongly says he held no office after 2008 when the archive has him as Chairman of UBIK Systems in 2013."
+   },
+   {
+    "title": "Notice, machine hours, counter hall of the Quiet Pavilions",
+    "why": "cut by the reader: The image is mostly a page of typed text, it explains its own point about the word holder, and its talk of hours not for exchange leans toward trading."
+   }
+  ]
  }
 ]
