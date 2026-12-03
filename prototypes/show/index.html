@@ -80,6 +80,24 @@ td.who{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
 .warn{display:grid;gap:12px;margin:0 0 18px}
 .warn div{border-left:2px solid var(--rust);background:var(--rust-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:68ch}
 .warn b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.figure{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 10px;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:640px;min-width:540px;margin:0 auto}
+.figure svg text{font-family:var(--body);fill:var(--ink)}
+.figure .t{font:700 15px var(--display);fill:var(--ink)}
+.figure .s{font:12.5px var(--body);fill:var(--muted)}
+.figure .m{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--teal)}
+.figure .box{fill:var(--raised);stroke:var(--rule-strong);stroke-width:1}
+.figure .hub{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.figure .src{fill:var(--surface);stroke:var(--rule-strong);stroke-dasharray:3 3}
+.figure .ar{stroke:var(--teal);stroke-width:1.5;fill:none}
+.figure .fb{stroke:var(--rust);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.figure .fbt{font:600 10.5px var(--mono);letter-spacing:.06em;fill:var(--rust)}
+.figure .tick{stroke:var(--teal);stroke-width:1}
+.figure .tick2{stroke:var(--faint);stroke-width:1}
+.figure .bar{fill:var(--teal-soft);stroke:var(--rule-strong)}
+.figure .ev{fill:var(--teal)}
+.cap{font:13px/1.5 var(--mono);color:var(--muted);margin:0 2px 22px;max-width:68ch}
+.cap .k1{color:var(--teal)}.cap .k2{color:var(--rust)}
 footer{padding-block:36px 56px;border-top:1px solid var(--rule);margin-top:36px}
 footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
 @media (max-width:600px){
@@ -98,12 +116,13 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
 <header class="wrap top">
   <p class="eyebrow">Republic of Ubikistan · community notes · 3 December 2026</p>
   <h1>From stream to show</h1>
-  <p class="lede">UBIK already has the hard parts: a world, a voice, and forecasts that settle in real life. What it lacks is the oldest tool in entertainment, a moment people show up for. These notes take what has held attention in radio, TV, games and the internet, map it onto what the team is building, and collect what the community has asked for so far.</p>
+  <p class="lede">UBIK already has the hard parts: a world, a voice, and forecasts that settle in real life. What it lacks is the oldest tool in entertainment, a moment people show up for. These notes set out UBIK as a broadcast station, take what has held attention in radio, TV, games and the internet, map it onto what the team is building, and collect what the community has asked for so far.</p>
   <p class="note">Community ideas for discussion, written after the first UBIK AMA. What ships is the team's call.</p>
 </header>
 
 <nav class="nav" aria-label="Sections">
   <ul>
+    <li><a href="#broadcast">Broadcast model</a></li>
     <li><a href="#glance">At a glance</a></li>
     <li><a href="#ideas">The ideas</a></li>
     <li><a href="#warnings">Warnings</a></li>
@@ -113,6 +132,133 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
 </nav>
 
 <main class="wrap">
+
+<section id="broadcast">
+  <div class="sec-head">
+    <h2>The broadcast model</h2>
+    <p>UBIK as a 24/7 visual radio station and a forecasting authority, with every platform playing its own part.</p>
+  </div>
+  <p>The radio idea is the key. People should be able to leave UBIK on while they work, the way they leave a radio on, and get something out of it every time they look up. For that the stream has to inform more: world news and crypto updates through the day, with music and the world in between, and a few live events a day where UBIK and AIXBT show up.</p>
+  <p>The listeners steer it. From the chat they change the music, the scene and the story: a different mood or genre, rain or night over the Center, the camera to another location, the next story Bella picks up. The stream stays one broadcast, but the people tuned in shape what it sounds and looks like.</p>
+  <p>The X account becomes the station's reporting desk: daily reports, every new forecast, every settlement with the score, and an alert whenever something goes live. Together that makes UBIK a broadcaster and a forecasting authority that you can check.</p>
+
+  <div class="figure" role="img" aria-labelledby="eco-cap">
+  <svg viewBox="0 0 600 690" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--rust)"/></marker>
+    </defs>
+    <!-- sources -->
+    <rect class="src" x="100" y="16" width="190" height="58" rx="10"/>
+    <text class="t" x="195" y="41" text-anchor="middle">World news</text>
+    <text class="s" x="195" y="60" text-anchor="middle">every topic, all day</text>
+    <rect class="src" x="310" y="16" width="190" height="58" rx="10"/>
+    <text class="t" x="405" y="41" text-anchor="middle">Crypto and markets</text>
+    <text class="s" x="405" y="60" text-anchor="middle">with AIXBT's intel</text>
+    <path class="ar" d="M195 74 V112" marker-end="url(#ah)"/>
+    <path class="ar" d="M405 74 V112" marker-end="url(#ah)"/>
+    <!-- engine -->
+    <rect class="box" x="24" y="114" width="552" height="70" rx="10"/>
+    <text class="m" x="300" y="136" text-anchor="middle">THE ENGINE</text>
+    <text class="t" x="300" y="156" text-anchor="middle">UBIK reads, forecasts and settles</text>
+    <text class="s" x="300" y="174" text-anchor="middle">news watcher · world synthesis · forecasts · revisions · settlements</text>
+    <path class="ar" d="M105 184 V232" marker-end="url(#ah)"/>
+    <path class="ar" d="M300 184 V232" marker-end="url(#ah)"/>
+    <path class="ar" d="M495 184 V232" marker-end="url(#ah)"/>
+    <!-- tier 3 -->
+    <rect class="box" x="24" y="234" width="162" height="170" rx="10"/>
+    <text class="m" x="105" y="256" text-anchor="middle">REPORTING DESK</text>
+    <text class="t" x="105" y="278" text-anchor="middle">X reports</text>
+    <text class="s" x="105" y="302" text-anchor="middle">daily report</text>
+    <text class="s" x="105" y="322" text-anchor="middle">new forecasts</text>
+    <text class="s" x="105" y="342" text-anchor="middle">settlements, the score</text>
+    <text class="s" x="105" y="362" text-anchor="middle">crypto reports</text>
+    <text class="s" x="105" y="382" text-anchor="middle">"live now" alerts</text>
+    <rect class="hub" x="209" y="234" width="182" height="170" rx="10"/>
+    <text class="m" x="300" y="256" text-anchor="middle">THE STATION</text>
+    <text class="t" x="300" y="278" text-anchor="middle">The stream</text>
+    <text class="s" x="300" y="296" text-anchor="middle">24/7 visual radio</text>
+    <text class="s" x="300" y="322" text-anchor="middle">news bulletin hourly</text>
+    <text class="s" x="300" y="342" text-anchor="middle">crypto update half-hourly</text>
+    <text class="s" x="300" y="362" text-anchor="middle">3 live events a day</text>
+    <text class="s" x="300" y="382" text-anchor="middle">music and the world between</text>
+    <rect class="box" x="414" y="234" width="162" height="170" rx="10"/>
+    <text class="m" x="495" y="256" text-anchor="middle">THE LEDGER</text>
+    <text class="t" x="495" y="278" text-anchor="middle">ubik.gold</text>
+    <text class="s" x="495" y="302" text-anchor="middle">full forecasts</text>
+    <text class="s" x="495" y="322" text-anchor="middle">and reasoning</text>
+    <text class="s" x="495" y="342" text-anchor="middle">for holders</text>
+    <text class="s" x="495" y="362" text-anchor="middle">the public record</text>
+    <text class="s" x="495" y="382" text-anchor="middle">data for agents</text>
+    <path class="ar" d="M186 270 H207" marker-end="url(#ah)"/>
+    <path class="ar" d="M105 404 V452" marker-end="url(#ah)"/>
+    <path class="ar" d="M300 404 V452" marker-end="url(#ah)"/>
+    <path class="ar" d="M495 404 V452" marker-end="url(#ah)"/>
+    <!-- tier 4 -->
+    <rect class="box" x="24" y="454" width="162" height="76" rx="10"/>
+    <text class="t" x="105" y="480" text-anchor="middle">Telegram</text>
+    <text class="s" x="105" y="500" text-anchor="middle">reports as alerts,</text>
+    <text class="s" x="105" y="517" text-anchor="middle">the community chat</text>
+    <rect class="box" x="209" y="454" width="182" height="76" rx="10"/>
+    <text class="t" x="300" y="480" text-anchor="middle">Clips</text>
+    <text class="s" x="300" y="500" text-anchor="middle">Shorts, Reels, TikTok,</text>
+    <text class="s" x="300" y="517" text-anchor="middle">cut from the live events</text>
+    <rect class="box" x="414" y="454" width="162" height="76" rx="10"/>
+    <text class="t" x="495" y="480" text-anchor="middle">Play along</text>
+    <text class="s" x="495" y="500" text-anchor="middle">forecast against UBIK,</text>
+    <text class="s" x="495" y="517" text-anchor="middle">weekly board on air</text>
+    <path class="ar" d="M105 530 V574" marker-end="url(#ah)"/>
+    <path class="ar" d="M300 530 V574" marker-end="url(#ah)"/>
+    <path class="ar" d="M495 530 V574" marker-end="url(#ah)"/>
+    <!-- community -->
+    <rect class="box" x="24" y="576" width="552" height="70" rx="10"/>
+    <text class="m" x="300" y="598" text-anchor="middle">THE AUDIENCE</text>
+    <text class="t" x="300" y="618" text-anchor="middle">Listeners, holders, citizens</text>
+    <text class="s" x="300" y="636" text-anchor="middle">new people arrive through the clips and the reports</text>
+    <!-- feedback -->
+    <path class="fb" d="M24 611 H15 V149 H22" marker-end="url(#ahr)"/>
+    <text class="fbt" transform="translate(10 380) rotate(-90)" text-anchor="middle">QUESTIONS</text>
+    <path class="fb" d="M402 576 V330 H393" marker-end="url(#ahr)"/>
+    <text class="fbt" transform="translate(411 492) rotate(-90)" text-anchor="middle">CHAT STEERS</text>
+  </svg>
+  </div>
+  <p class="cap" id="eco-cap"><span class="k1">Solid lines</span>: what the engine produces and where it goes. <span class="k2">Dashed lines</span>: what comes back. Questions feed the engine; the chat steers the stream's music, scene and story. X sends people to the stream when something goes live.</p>
+
+  <h4>Who does what</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Platform</th><th>Role</th><th>What it carries</th></tr></thead>
+    <tbody>
+      <tr><td><b>The stream</b></td><td class="ans">The station: always on, the place people stay</td><td>Hourly news bulletins, crypto updates, three live events a day, music and the world in between. Steered from the chat.</td></tr>
+      <tr><td><b>X</b></td><td class="ans">The reporting desk: the record in public</td><td>The daily report, every new forecast, revisions with their reason, settlements with the score, a weekly scorecard, and "live now" alerts.</td></tr>
+      <tr><td><b>Clips</b></td><td class="ans">Discovery: how new people find the station</td><td>Short cuts from the live events and the best stream moments, on YouTube Shorts, Reels, TikTok and X.</td></tr>
+      <tr><td><b>ubik.gold</b></td><td class="ans">The ledger: depth for holders and agents</td><td>Full forecasts and reasoning for holders of 200,000 UBIK, the public record, data for agents.</td></tr>
+      <tr><td><b>Telegram</b></td><td class="ans">The community room</td><td>The reports as alerts, the community chat, AMAs.</td></tr>
+      <tr><td><b>Play along</b></td><td class="ans">The game: a stake in every settlement</td><td>Forecast the same questions as UBIK and get scored; the weekly board is read out on air.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>A day on air (proposal, times in UTC)</h4>
+  <div class="figure" role="img" aria-labelledby="day-cap">
+  <svg viewBox="0 0 600 142" xmlns="http://www.w3.org/2000/svg">
+    <rect class="bar" x="20" y="84" width="560" height="26" rx="6"/>
+    <g><line class="tick2" x1="31.7" y1="92" x2="31.7" y2="102"/><line class="tick" x1="43.3" y1="84" x2="43.3" y2="110"/><line class="tick2" x1="55.0" y1="92" x2="55.0" y2="102"/><line class="tick" x1="66.7" y1="84" x2="66.7" y2="110"/><line class="tick2" x1="78.3" y1="92" x2="78.3" y2="102"/><line class="tick" x1="90.0" y1="84" x2="90.0" y2="110"/><line class="tick2" x1="101.7" y1="92" x2="101.7" y2="102"/><line class="tick" x1="113.3" y1="84" x2="113.3" y2="110"/><line class="tick2" x1="125.0" y1="92" x2="125.0" y2="102"/><line class="tick" x1="136.7" y1="84" x2="136.7" y2="110"/><line class="tick2" x1="148.3" y1="92" x2="148.3" y2="102"/><line class="tick" x1="160.0" y1="84" x2="160.0" y2="110"/><line class="tick2" x1="171.7" y1="92" x2="171.7" y2="102"/><line class="tick" x1="183.3" y1="84" x2="183.3" y2="110"/><line class="tick2" x1="195.0" y1="92" x2="195.0" y2="102"/><line class="tick" x1="206.7" y1="84" x2="206.7" y2="110"/><line class="tick2" x1="218.3" y1="92" x2="218.3" y2="102"/><line class="tick" x1="230.0" y1="84" x2="230.0" y2="110"/><line class="tick2" x1="241.7" y1="92" x2="241.7" y2="102"/><line class="tick" x1="253.3" y1="84" x2="253.3" y2="110"/><line class="tick2" x1="265.0" y1="92" x2="265.0" y2="102"/><line class="tick" x1="276.7" y1="84" x2="276.7" y2="110"/><line class="tick2" x1="288.3" y1="92" x2="288.3" y2="102"/><line class="tick" x1="300.0" y1="84" x2="300.0" y2="110"/><line class="tick2" x1="311.7" y1="92" x2="311.7" y2="102"/><line class="tick" x1="323.3" y1="84" x2="323.3" y2="110"/><line class="tick2" x1="335.0" y1="92" x2="335.0" y2="102"/><line class="tick" x1="346.7" y1="84" x2="346.7" y2="110"/><line class="tick2" x1="358.3" y1="92" x2="358.3" y2="102"/><line class="tick" x1="370.0" y1="84" x2="370.0" y2="110"/><line class="tick2" x1="381.7" y1="92" x2="381.7" y2="102"/><line class="tick" x1="393.3" y1="84" x2="393.3" y2="110"/><line class="tick2" x1="405.0" y1="92" x2="405.0" y2="102"/><line class="tick" x1="416.7" y1="84" x2="416.7" y2="110"/><line class="tick2" x1="428.3" y1="92" x2="428.3" y2="102"/><line class="tick" x1="440.0" y1="84" x2="440.0" y2="110"/><line class="tick2" x1="451.7" y1="92" x2="451.7" y2="102"/><line class="tick" x1="463.3" y1="84" x2="463.3" y2="110"/><line class="tick2" x1="475.0" y1="92" x2="475.0" y2="102"/><line class="tick" x1="486.7" y1="84" x2="486.7" y2="110"/><line class="tick2" x1="498.3" y1="92" x2="498.3" y2="102"/><line class="tick" x1="510.0" y1="84" x2="510.0" y2="110"/><line class="tick2" x1="521.7" y1="92" x2="521.7" y2="102"/><line class="tick" x1="533.3" y1="84" x2="533.3" y2="110"/><line class="tick2" x1="545.0" y1="92" x2="545.0" y2="102"/><line class="tick" x1="556.7" y1="84" x2="556.7" y2="110"/><line class="tick2" x1="568.3" y1="92" x2="568.3" y2="102"/></g>
+    <!-- events: x = 20 + h*560/24 -->
+    <rect class="ev" x="154" y="80" width="12" height="34" rx="3"/>
+    <rect class="ev" x="352" y="80" width="12" height="34" rx="3"/>
+    <rect class="ev" x="481" y="80" width="12" height="34" rx="3"/>
+    <text class="t" x="160" y="30" text-anchor="middle">Morning Brief</text>
+    <text class="s" x="160" y="48" text-anchor="middle">06:00 · UBIK issues</text>
+    <text class="s" x="160" y="64" text-anchor="middle">today's forecasts</text>
+    <text class="t" x="358" y="30" text-anchor="middle">Crypto Desk</text>
+    <text class="s" x="358" y="48" text-anchor="middle">14:30 · UBIK and AIXBT</text>
+    <text class="s" x="358" y="64" text-anchor="middle">at the US market open</text>
+    <text class="t" x="487" y="30" text-anchor="middle">The Verdict</text>
+    <text class="s" x="487" y="48" text-anchor="middle">20:00 · UBIK settles</text><text class="s" x="487" y="64" text-anchor="middle">the day, the score</text>
+    <text class="m" x="20" y="132">00</text><text class="m" x="160" y="132" text-anchor="middle">06</text><text class="m" x="300" y="132" text-anchor="middle">12</text><text class="m" x="440" y="132" text-anchor="middle">18</text><text class="m" x="580" y="132" text-anchor="end">24</text>
+  </svg>
+  </div>
+  <p class="cap" id="day-cap">Between the events: a news bulletin on the hour (Bella), a crypto update at half past, and music and the world the rest of the time. Three fixed events make three appointments a day, one for each big time zone, and three clips to cut.</p>
+</section>
 
 <section id="glance">
   <div class="sec-head">
