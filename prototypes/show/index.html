@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>From stream to show · Republic of Ubikistan</title>
+<meta name="description" content="Community notes on turning the UBIK stream into a show people come back to, with the community's requests so far.">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../ripple/fonts/archivo.woff2) format("woff2-variations")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/hanken-grotesk.woff2) format("woff2-variations")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/geist-mono.woff2) format("woff2-variations")}
+:root{
+  box-sizing:border-box;
+  --ground:#ECEDEA;--surface:#F6F7F5;--raised:#FFFFFF;--ink:#1A1F20;--muted:#566062;--faint:#7A8486;
+  --rule:#D3D7D4;--rule-strong:#BEC4C1;--teal:#226A70;--teal-soft:rgba(34,106,112,.09);
+  --rust:#A8361F;--rust-soft:rgba(168,54,31,.07);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+    --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+    --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+  --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+  --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;margin:0}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:48px 28px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.94;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0 0 14px}
+.note{font:13px/1.55 var(--mono);color:var(--muted);max-width:68ch;margin:0}
+.nav{position:sticky;top:0;z-index:20;background:var(--ground);background:color-mix(in srgb,var(--ground) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto;padding:8px 12px;list-style:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:7px 10px;border-radius:7px;font:500 13px/1 var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--teal-soft)}
+section{padding-block:44px 8px;scroll-margin-top:52px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-stretch:112%;font-weight:750;font-size:1.7rem;line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h4{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--muted);margin:0}
+ul.plain{margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
+li::marker{color:var(--faint)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+thead th{border-top:0;font:500 11px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+td.n{font:600 13px/1.5 var(--mono);color:var(--teal);width:2.5em}
+td.who{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.ans{font-size:14px;color:var(--muted)}
+.ans.yes{color:var(--teal)}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.idea:first-of-type{border-top:0}
+.idea .num{font:600 13px/1.6 var(--mono);color:var(--teal)}
+.idea p{margin:0 0 8px}
+.idea p:last-child{margin:0}
+.prec{font-size:15px;color:var(--muted)}
+.prec b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.pick{font-size:15px;border-left:2px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 22px;max-width:68ch}
+.pick b{font:600 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.warn{display:grid;gap:12px;margin:0 0 18px}
+.warn div{border-left:2px solid var(--rust);background:var(--rust-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:68ch}
+.warn b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule);margin-top:36px}
+footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
+@media (max-width:600px){
+  .idea{grid-template-columns:1fr;gap:2px}
+  .stack thead{display:none}
+  .stack tr{display:block;border-top:1px solid var(--rule);padding:10px 14px}
+  .stack tr:first-child{border-top:0}
+  .stack td{display:block;border:0;padding:2px 0}
+  .stack td.n{display:inline;width:auto;margin-right:6px}
+  td.who{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <p class="eyebrow">Republic of Ubikistan · community notes · 3 December 2026</p>
+  <h1>From stream to show</h1>
+  <p class="lede">UBIK already has the hard parts: a world, a voice, and forecasts that settle in real life. What it lacks is the oldest tool in entertainment, a moment people show up for. These notes take what has held attention in radio, TV, games and the internet, map it onto what the team is building, and collect what the community has asked for so far.</p>
+  <p class="note">Community ideas for discussion, written after the first UBIK AMA. What ships is the team's call.</p>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#glance">At a glance</a></li>
+    <li><a href="#ideas">The ideas</a></li>
+    <li><a href="#warnings">Warnings</a></li>
+    <li><a href="#requests">Community requests</a></li>
+    <li><a href="#us">What we can do</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="glance">
+  <div class="sec-head">
+    <h2>At a glance</h2>
+    <p>Nine ideas, most important first.</p>
+  </div>
+  <p class="pick"><b>If only one</b>Build the Verdict: a daily moment where UBIK appears and gets scored in public. Most of the other ideas feed off it.</p>
+  <div class="tw">
+    <table class="stack">
+      <thead><tr><th>#</th><th>Idea</th><th>Precedent</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>The Verdict: a daily appointment where UBIK settles yesterday's forecasts and issues today's</td><td class="ans">The evening news, the lottery draw, Wordle, Paul the Octopus</td></tr>
+        <tr><td class="n">2</td><td>A feed and a show: the stream for superfans, a short daily episode for everyone else</td><td class="ans">Big Brother's live feed and nightly show</td></tr>
+        <tr><td class="n">3</td><td>Serial stories that real events resolve</td><td class="ans">Soaps, radio serials, wrestling</td></tr>
+        <tr><td class="n">4</td><td>Play along: forecast against UBIK, the top citizens named on air</td><td class="ans">Game shows, fantasy sports, HQ Trivia</td></tr>
+        <tr><td class="n">5</td><td>UBIK answers people, on X and from YouTube chat</td><td class="ans">AIXBT's own replies</td></tr>
+        <tr><td class="n">6</td><td>The audience in the world: named residents, small daily votes</td><td class="ans">Twitch Plays Pokémon</td></tr>
+        <tr><td class="n">7</td><td>Special broadcasts on big news days</td><td class="ans">CNN in 1991, election nights</td></tr>
+        <tr><td class="n">8</td><td>A recurring cast and hidden clues</td><td class="ans">Sitcoms; the I Love Bees game for Halo 2</td></tr>
+        <tr><td class="n">9</td><td>Assets that are easy to remix</td><td class="ans">Hatsune Miku, Lofi Girl</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="sec-head">
+    <h2>The ideas</h2>
+    <p>Where each one comes from, and what it would look like for UBIK.</p>
+  </div>
+
+  <div class="idea"><span class="num">01</span><div>
+    <h3>The Verdict</h3>
+    <p class="prec"><b>Precedent</b>People come back to a fixed time where something gets decided: the evening news, the weather report, the lottery draw, Wordle. In 2010 an octopus called Paul became world news by picking World Cup winners in public, and then being right or wrong.</p>
+    <p>UBIK has that every day without staging anything. One fixed slot, the same time daily, where UBIK himself appears: he settles yesterday's forecasts, hit or miss, shows the running score, then issues today's. A miss is as much a moment as a hit, and it's what makes the record believable.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">02</span><div>
+    <h3>A feed and a show</h3>
+    <p class="prec"><b>Precedent</b>Big Brother ran a 24-hour live feed for its superfans and an edited show every night for everyone else. The show built the audience; the feed kept the fans.</p>
+    <p>The UBIK stream is the feed. The product for the wider world is a daily edited episode of 60 to 90 seconds, plus clips, cut from what happened in Ubikistan that day. The clip agent rel_op is building is the start. The step after it is episodes with a beginning and an end, not only fragments.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">03</span><div>
+    <h3>Serial stories that real events resolve</h3>
+    <p class="prec"><b>Precedent</b>Soaps, radio serials and wrestling keep people coming back to find out what happens next. Wrestling also showed that a good villain carries half the show.</p>
+    <p>Storylines in Ubikistan could hang on open forecasts: a question goes up, the world takes sides, and the real outcome closes the episode. The calm of the stream works best against some tension, and the lore already has a villain in Darkstone.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">04</span><div>
+    <h3>Play along</h3>
+    <p class="prec"><b>Precedent</b>Game shows, fantasy sports and HQ Trivia held people because they could play, not only watch.</p>
+    <p>Viewers forecast the same questions as UBIK and get scored the same way. Once a week, the top citizens who beat UBIK are named on the stream, which gives people a stake in every settlement. A community version, <a href="../ringside/">Ringside</a>, already runs. It's a forecasting game, not betting: no money changes hands.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">05</span><div>
+    <h3>UBIK answers people</h3>
+    <p class="prec"><b>Precedent</b>AIXBT grew because you could tag it and it answered you. People bond with what responds to them.</p>
+    <p>A reply mode on X: tag UBIK with a question, get his number and one line of reasoning. Plus a short daily "UBIK answers" segment built from YouTube chat questions. Both cost far less than a fully interactive world, and both feed the question pipeline.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">06</span><div>
+    <h3>The audience in the world</h3>
+    <p class="prec"><b>Precedent</b>In Twitch Plays Pokémon, thousands of people steering one game made everyone watch for their own small influence.</p>
+    <p>Residents could carry viewers' names, rendered ahead of time so the compute bill stays sane; rel_op already named vehicles and people passing the gate as the first thing the community could add. A daily chat vote on where the director sends the camera, or which story Bella covers next, is a small amount of steering, but visible.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">07</span><div>
+    <h3>Big news days</h3>
+    <p class="prec"><b>Precedent</b>CNN made its name with its 1991 Gulf War coverage. Election nights pull in people who never watch otherwise.</p>
+    <p>When the world moves (a Fed decision, an election, a market crash), Ubikistan could run a special broadcast with UBIK's live numbers. The quantum scare of 3 December was that kind of day, and the stream ran as usual.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">08</span><div>
+    <h3>A cast, and something hidden</h3>
+    <p class="prec"><b>Precedent</b>Sitcoms keep people for the characters. The I Love Bees game for Halo 2 kept people hunting clues for months.</p>
+    <p>AIXBT, the guards and Bella can have recurring roles that build over time. Small clues in the stream can lead into the lore and <a href="https://ubikistan.github.io/archive/">the archive</a>. Superfans dig them out and explain them to everyone else on X.</p>
+  </div></div>
+
+  <div class="idea"><span class="num">09</span><div>
+    <h3>Easy to remix</h3>
+    <p class="prec"><b>Precedent</b>Hatsune Miku's songs come from her fans. Lofi Girl became a format millions copied.</p>
+    <p>The team has said the 3D world and the Field Guide will open up for community projects. Add a meme kit and clip templates, and every remix becomes distribution with the ring on it.</p>
+  </div></div>
+</section>
+
+<section id="warnings">
+  <div class="sec-head">
+    <h2>What history warns against</h2>
+  </div>
+  <div class="warn">
+    <div><b>Empty worlds die</b>Second Life's empty regions drove new visitors away. Visible life (residents, rituals, things happening) matters more than adding locations.</div>
+    <div><b>Repetition kills appointments</b>HQ Trivia faded once every night felt the same. A daily Verdict needs variety: guests, special editions, seasons with an end.</div>
+    <div><b>Ambient alone doesn't grow</b>Lofi Girl worked because it was useful first (music to study to), with a mascot on top. UBIK's usefulness is the forecasts, so they should be visible inside the stream, not only on ubik.gold.</div>
+  </div>
+</section>
+
+<section id="requests">
+  <div class="sec-head">
+    <h2>Community requests so far</h2>
+    <p>Collected from the main UBIK Telegram group, 1 to 3 December 2026, around the first AMA. Team answers are from the AMA itself.</p>
+  </div>
+
+  <h4>Interaction with the stream</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Request</th><th>Team's answer</th></tr></thead>
+    <tbody>
+      <tr><td>Show viewers in the stream as Ubikistan characters, with their names on screen</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Put viewers' YouTube profile pictures and names on characters</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Boiler Room-style sets: UBIK behind the decks, residents dancing, viewers' names over the crowd</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>UBIK reads and replies to YouTube chat</td><td class="ans yes">"Will explore"</td></tr>
+      <tr><td>Shout-outs to chat, like trading streams do</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Pay UBIK to choose a music track</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>A UBIK vs AIXBT fight with superpowers</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Steer the stream and add to it</td><td class="ans yes">Planned: short visual stories first, such as vehicles and people passing the gate</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Stream content</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Request</th><th>Team's answer</th></tr></thead>
+    <tbody>
+      <tr><td>A ticker of all forecasts along the bottom of the stream, like a news channel</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Feature KOLs and creators in the stream so they share it</td><td class="ans yes">"A direction we like"</td></tr>
+      <tr><td>Several channels, each with its own atmosphere</td><td class="ans yes">Wanted: multiple streams on the UBIK channel</td></tr>
+      <tr><td>A lower barrier than a 24/7 stream: generative video people actively want to watch</td><td class="ans">Always iterating; "it can be a trap to try to do what all the different voices tell you"</td></tr>
+      <tr><td>UBIK forecasts on AI breaking elliptic-curve cryptography</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>A UBIK merch store inside the world, tied to forecasts on retail and apparel stocks</td><td class="ans">Not answered yet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Reach and visibility</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Request</th><th>Team's answer</th></tr></thead>
+    <tbody>
+      <tr><td>Post announcements like the AMA from the @ubik_gold accounts, to reach people outside Telegram</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>A more active main X account, with daily posts</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Hold AMAs as X Spaces, not only in Telegram</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Leave "stealth mode": CoinMarketCap, Dexscreener</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>A plan to reach a bigger audience, including posts from the AIXBT account</td><td class="ans yes">Shorts posted to other platforms automatically once UBIK's appearances are done, then growth experiments. AIXBT retweets UBIK posts but won't become a promo channel</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Token and business</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Request</th><th>Team's answer</th></tr></thead>
+    <tbody>
+      <tr><td>Does UBIK earn revenue, or have paying users or institutional partners?</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>How will holders share in the value if the platform earns?</td><td class="ans">"Token is culture + access"; 200,000 UBIK unlocks the forecasts and reasoning, and future tools</td></tr>
+      <tr><td>How much UBIK does the team hold?</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Is YouTube monetisation on?</td><td class="ans">"Hopefully we can monetize it later on"</td></tr>
+      <tr><td>Merge the two tokens, or retire AIXBT?</td><td class="ans yes">AIXBT is not being retired; "some things coming to unite both communities"</td></tr>
+      <tr><td>Accept AI inference credits in exchange for UBIK</td><td class="ans">Not answered yet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Lore and memes</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Request</th><th>Team's answer</th></tr></thead>
+    <tbody>
+      <tr><td>Edits that put UBIK in other images</td><td class="ans">Community members are making them</td></tr>
+      <tr><td>Bring community members into the lore as residents</td><td class="ans">Not answered yet</td></tr>
+      <tr><td>Moderators ready for scammers during big moments</td><td class="ans">Not answered yet</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="us">
+  <div class="sec-head">
+    <h2>What we can do as a community</h2>
+    <p>Most of the list is the team's call, but a good part of the show can start with us.</p>
+  </div>
+  <ul class="plain">
+    <li><b>Clip the stream.</b> Until the clip agent ships, a few good community clips a day are the "show" from idea 2. Short, captioned, with the day's forecast in it.</li>
+    <li><b>Play along and post the results.</b> Forecast on <a href="../ringside/">Ringside</a> and share how you did against UBIK. Every settlement becomes a post.</li>
+    <li><b>Send good questions.</b> Collect the questions people actually ask and pass the best ones to the team in one batch, not one by one.</li>
+    <li><b>Build the cast and the lore.</b> Residents, vignettes for the gate, stories for <a href="https://ubikistan.github.io/archive/">the archive</a>. The team named the archive as content that has already informed the world.</li>
+    <li><b>Remix.</b> Memes, edits, short films with UBIK and the ring. Keep it on model and original, with no real people's faces.</li>
+    <li><b>Give feedback in one place.</b> One short digest of community requests a month lands better with a small team than a hundred messages in chat.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Community notes from the Republic of Ubikistan, written after the first UBIK AMA on 3 December 2026. Not a team document and not a roadmap. Nothing here is financial advice. CC0.</p>
+</footer>
+
+</body>
+</html>
