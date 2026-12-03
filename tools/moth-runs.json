@@ -492,5 +492,29 @@
     "why": "cut by the reader: The image is mostly a page of typed text, it explains its own point about the word holder, and its talk of hours not for exchange leans toward trading."
    }
   ]
+ },
+ {
+  "date": "2026-12-03",
+  "time": "11:45",
+  "drafted": 4,
+  "filed": [],
+  "cut": [
+   {
+    "title": "The Ring Estate under construction, blocks 1 to 3",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Staff gauge plate, Cooling Lake 2, with painted year marks",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Stage finish, Tour of the Plain 2010, the Motor Yard",
+    "why": "cut by the reader: It mostly repeats the 2007 checkpoint sheet's point about FIELD times being ignored, and AIXBT at the trophy table only decorates an office already documented."
+   },
+   {
+    "title": "How to identify an unregistered agent, frame from an off-air recording",
+    "why": "cut by the reader: It turns a public information film already named in the UNT lore into a frame with a punchline caption, and puts a film about unregistered agents fifteen years before the Agent Program without saying that it contradicts the timeline."
+   }
+  ]
  }
 ]
