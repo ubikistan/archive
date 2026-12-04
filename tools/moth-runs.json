@@ -516,5 +516,29 @@
     "why": "cut by the reader: It turns a public information film already named in the UNT lore into a frame with a punchline caption, and puts a film about unregistered agents fifteen years before the Agent Program without saying that it contradicts the timeline."
    }
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "time": "18:04",
+  "drafted": 4,
+  "filed": [],
+  "cut": [
+   {
+    "title": "Fence sign, Cooling Lake 2, relettered",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "The Ring Estate under construction, from the water tower",
+    "why": "scored 6, under 7: A photograph of ordinary life on open ground in a thin year; it builds on the plot 0 of the 1967 round card without answering it, though the pegged plot inside the curve comes close to being too symbolic."
+   },
+   {
+    "title": "Passport of Iris Kade, renewed, not collected",
+    "why": "cut by the reader: It mostly decorates the already documented six passports of Mara Voss, and the 'paper is authoritative' label and 'one of six' note are too neat."
+   },
+   {
+    "title": "Trophy presentation, Tour of the Plain 2010, the Motor Yard",
+    "why": "cut by the reader: It repeats the canon fact that AIXBT presents the Tour trophy, leans on a rider-31 callback, and wrongly says no office of his is recorded after 2008 when he was Chief Archivist and Chairman of UBIK Systems."
+   }
+  ]
  }
 ]
