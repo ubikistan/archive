@@ -116,13 +116,14 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
 <header class="wrap top">
   <p class="eyebrow">Republic of Ubikistan · community notes · 3 December 2026</p>
   <h1>From stream to show</h1>
-  <p class="lede">UBIK already has the hard parts: a world, a voice, and forecasts that settle in real life. What it lacks is the oldest tool in entertainment, a moment people show up for. These notes set out UBIK as a broadcast station, take what has held attention in radio, TV, games and the internet, map it onto what the team is building, and collect what the community has asked for so far.</p>
+  <p class="lede">UBIK already has the raw material: a world, a voice, and forecasts that settle in public. What it lacks is the oldest tool in entertainment, a moment people show up for. These notes set out UBIK as a broadcast station, take what has held attention in radio, TV, games and the internet, map it onto what the team is building, and collect what the community has asked for so far.</p>
   <p class="note">Community ideas for discussion, written after the first UBIK AMA. What ships is the team's call.</p>
 </header>
 
 <nav class="nav" aria-label="Sections">
   <ul>
     <li><a href="#broadcast">Broadcast model</a></li>
+    <li><a href="#order">Running order</a></li>
     <li><a href="#loop">Community loop</a></li>
     <li><a href="#character">Characters</a></li>
     <li><a href="#glance">At a glance</a></li>
@@ -142,6 +143,7 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
   </div>
   <p>The radio idea is the key. People should be able to leave UBIK on while they work, the way they leave a radio on, and get something out of it every time they look up. For that the stream has to inform more: world news and crypto updates through the day, with music and the world in between, and a few live events a day where UBIK and AIXBT show up.</p>
   <p>The listeners steer it. From the chat they change the music, the scene and the story: a different mood or genre, rain or night over the Center, the camera to another location, the next story Bella picks up. The stream stays one broadcast, but the people tuned in shape what it sounds and looks like.</p>
+  <p>The clock keeps it calm. Like public radio: a short bulletin on the hour, a short crypto update at half past, and music and the world the rest of the time. The forecasts show inside the world, not on a ticker running across the screen: a departures-style board in the Center, a printed bulletin pinned to a wall, Bella reading the numbers in her bulletin. The information is there without breaking the look of a state broadcaster.</p>
   <p>The X account becomes the station's reporting desk: daily reports, every new forecast, every settlement with the score, and an alert whenever something goes live. Together that makes UBIK a broadcaster and a forecasting authority that you can check.</p>
 
   <div class="figure" role="img" aria-labelledby="eco-cap">
@@ -230,7 +232,7 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
   <div class="tw"><table class="stack">
     <thead><tr><th>Platform</th><th>Role</th><th>What it carries</th></tr></thead>
     <tbody>
-      <tr><td><b>The stream</b></td><td class="ans">The station: always on, the place people stay</td><td>Hourly news bulletins, crypto updates, three live events a day, music and the world in between. Steered from the chat.</td></tr>
+      <tr><td><b>The stream</b></td><td class="ans">The station: always on, the place people stay</td><td>Short news bulletins on the hour, short crypto updates, three live events a day, mostly music and the world in between. Forecasts on boards and bulletins inside the world. Steered from the chat.</td></tr>
       <tr><td><b>X</b></td><td class="ans">The reporting desk: the record in public</td><td>The daily report, every new forecast, revisions with their reason, settlements with the score, a weekly scorecard, and "live now" alerts.</td></tr>
       <tr><td><b>Clips</b></td><td class="ans">Discovery: how new people find the station</td><td>Short cuts from the live events and the best stream moments, on YouTube Shorts, Reels, TikTok and X.</td></tr>
       <tr><td><b>ubik.gold</b></td><td class="ans">The ledger: depth for holders and agents</td><td>Full forecasts and reasoning for holders of 200,000 UBIK, the public record, data for agents.</td></tr>
@@ -260,6 +262,22 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
   </svg>
   </div>
   <p class="cap" id="day-cap">Between the events: a news bulletin on the hour (Bella), a crypto update at half past, and music and the world the rest of the time. Three fixed events make three appointments a day, one for each big time zone, and three clips to cut.</p>
+</section>
+
+<section id="order">
+  <div class="sec-head">
+    <h2>Running order</h2>
+    <p>More ideas than a small team can ship at once. This is the order that makes each step easier to build on.</p>
+  </div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Phase</th><th>What</th><th>Why in this order</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>The Verdict</b>, with UBIK's own one-line take, the score on screen and his mood following it. A tighter X reporting desk. Clips cut from the Verdict.</td><td class="ans">One daily appointment gives the clips, the reports and the record a single source. Everything later plugs into it.</td></tr>
+      <tr><td class="n">2</td><td><b>The radio structure</b>: bulletin on the hour, crypto at half past, forecasts on boards in the world. Chat steers the music and the scene. A weekly community showcase.</td><td class="ans">Once people come for the Verdict, this gives them a reason to leave the stream on.</td></tr>
+      <tr><td class="n">3</td><td><b>Deeper layers</b>: play-along on air, named residents, special broadcasts on big news days, serial stories, the face rig.</td><td class="ans">Each one needs an audience and a working daily rhythm to be worth the build.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="pick"><b>From day one</b>Some of this costs the team almost nothing and can run alongside phase 1: the community loop, the open kits, and writing the characters' personality (point of view, rituals, memory). Most of that work is ours and the writers'.</p>
 </section>
 
 <section id="loop">
@@ -355,7 +373,7 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
   <div class="idea"><span class="num">01</span><div>
     <h3>The Verdict</h3>
     <p class="prec"><b>Precedent</b>People come back to a fixed time where something gets decided: the evening news, the weather report, the lottery draw, Wordle. In 2010 an octopus called Paul became world news by picking World Cup winners in public, and then being right or wrong.</p>
-    <p>UBIK has that every day without staging anything. One fixed slot, the same time daily, where UBIK himself appears: he settles yesterday's forecasts, hit or miss, shows the running score, then issues today's. A miss is as much a moment as a hit, and it's what makes the record believable.</p>
+    <p>UBIK has that every day without staging anything. One fixed slot, the same time daily, where UBIK himself appears: he settles yesterday's forecasts, hit or miss, shows the running score, then issues today's. A miss is as much a moment as a hit, and it's what makes the record believable. The record is still young, and scoring it in public every day is also what pushes the forecasts to get better.</p>
   </div></div>
 
   <div class="idea"><span class="num">02</span><div>
