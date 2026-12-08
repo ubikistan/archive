@@ -609,6 +609,20 @@ def write(f, data, today):
     return code, os.path.relpath(path, ROOT)
 
 
+def shape(fmt, body, medium):
+    """Orientation from the record itself: 'landscape' or 'portrait' in the text, or measurements like 210 × 99 mm."""
+    t = (fmt + " " + body[:600]).lower()
+    if "landscape" in t:
+        return "landscape"
+    if "portrait" in t:
+        return "portrait"
+    m = re.search(r"(\d{2,4})\s*[×x]\s*(\d{2,4})\s*mm", t)
+    if m:
+        w, h = int(m.group(1)), int(m.group(2))
+        return "landscape" if w > h * 1.1 else "portrait" if h > w * 1.1 else "square"
+    return "portrait" if medium in ("DOC", "SCR", "PP") else "landscape"
+
+
 def draw_missing(limit):
     """Pictures for MOTH's own records that were filed as text only. Writes media/<code>.jpg and adds it to the record."""
     import yaml
@@ -624,7 +638,7 @@ def draw_missing(limit):
         caption = body.split("\n", 1)[0].strip()
         f = {"title": fm["title"], "date": str(fm["date"]), "year": int(fm["year"]), "institution": fm["institution"],
              "medium": fm["medium"], "format": fm.get("format") or "", "caption": caption, "body": body,
-             "image_brief": body[:1200], "alt": caption, "orientation": "portrait" if fm["medium"] in ("DOC", "SCR", "PP") else "landscape"}
+             "image_brief": body[:1200], "alt": caption, "orientation": shape(fm.get("format") or "", body, fm["medium"])}
         print(f"MOTH: drawing {fm['code']}: {fm['title']}")
         pic = picture(f)
         if not pic:
