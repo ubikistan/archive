@@ -13,6 +13,12 @@ on:
       finds:
         description: "How many finds at most"
         default: "2"
+      desk:
+        description: "Desk (blank: today's): places, people, events, media, things, life, open"
+        default: ""
+      draw_missing:
+        description: "Instead of finding: draw pictures for up to this many text-only MOTH records (0: off)"
+        default: "0"
   schedule:
     - cron: "17 9 * * *"       # every day, 10:17 Amsterdam
 
@@ -72,10 +78,12 @@ jobs:
           MOTH_ISSUES: ${{ runner.temp }}/moth-issues.json
           MOTH_OUT: ${{ runner.temp }}/moth
           FINDS: ${{ github.event.inputs.finds || '2' }}
+          MOTH_DESK: ${{ github.event.inputs.desk || '' }}
+          DRAW: ${{ github.event.inputs.draw_missing || '0' }}
         run: |
           echo "key length ${#ANTHROPIC_API_KEY}"
           python3 tools/build.py build > /dev/null
-          python3 tools/moth.py --n "$FINDS" --publish
+          if [ "$DRAW" != "0" ]; then python3 tools/moth.py --draw-missing "$DRAW"; else python3 tools/moth.py --n "$FINDS" --publish; fi
       - name: Commit
         if: steps.gate.outputs.go == 'yes'
         env:

@@ -23,7 +23,7 @@ Optional: FAL_KEY (pictures), MOTH_MODEL (default claude-opus-5-5), MOTH_IMAGE_M
 MOTH_HISTORY and MOTH_ISSUES (JSON lists of earlier MOTH pull requests and issues, from gh), MOTH_OUT (default /tmp/moth),
 GH_TOKEN and GITHUB_REPOSITORY (for --publish).
 """
-import argparse, base64, collections, datetime as dt, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import argparse, base64, collections, datetime as dt, glob, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -146,11 +146,43 @@ def gaps(data):
 
 # ---------------------------------------------------------------- asking
 
+# The regime: each day MOTH works one desk, so over a week it covers the whole scope of the archive. Paperwork only on
+# the open desk (Sunday). Override with --desk.
+REGIME = [
+    ("places", "Buildings and places", "photographs of the Republic's architecture, landscape and interiors: façades, housing "
+     "blocks, masts, halls, roads, the plain, the coast, a town at night, a studio, a counter hall, a machine room", ["PH"]),
+    ("people", "People", "portraits and group photographs of residents and workers: staff portraits for a noticeboard, ID "
+     "photographs, a crew at work, a family on a balcony, school leavers, the Republic's figures on file", ["PH"]),
+    ("events", "Events", "ceremonies, openings, stage finishes of the Tour of the Plain, broadcasts going out, concerts and "
+     "music nights, queues, works outings, holidays, a protest that was not reported", ["PH", "AV"]),
+    ("media", "Media", "what the Republic broadcast, printed and played: UNT stills and title cards, film stills, posters, "
+     "record sleeves and tapes from the studios, magazine covers, programme guides", ["AV", "POS", "EPH", "PH"]),
+    ("things", "Things", "objects in use: machines of each decade, vehicles, uniforms and insignia, signage, street furniture, "
+     "instruments, stamps, banknotes and coins as objects, passports", ["OBJ", "STP", "NOTE", "PP", "EPH"]),
+    ("life", "Ordinary life", "homes, kitchens, markets, canteens, classrooms, night shifts, leisure, a radio on a windowsill, "
+     "the small habits of the Republic", ["PH", "EPH"]),
+    ("open", "Open desk", "whatever the gap report needs most, from any category; this is the one day paperwork (DOC, SCR) "
+     "may be filed, at most one", None),
+]
+
+
+def desk_for(name=None):
+    if name:
+        for d in REGIME:
+            if d[0] == name:
+                return d
+        sys.exit("unknown desk: " + name + " (" + ", ".join(d[0] for d in REGIME) + ")")
+    return REGIME[dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).weekday()]
+
+
 BRIEF = """You are MOTH, an agent office of the Republic of Ubikistan. The civil service page gives your duty in one
 line: "Finds forgotten cultural material." You now run as real software, and this is your work.
 
 Above is the whole archive as it stands. Below is a gap report. Find {k} pieces of forgotten material that belong in
 the gaps, and write each one as an Archive record, in the archive's own voice.
+
+TODAY'S DESK: {desk}. Every find in this run belongs to today's desk. Use the gap report to choose the decade, the
+institution and the thread; use the desk to choose what kind of thing it is.
 
 What a good find is:
 - One object, dated 1965 to 2025, made by one of the Republic's institutions (codes in the report). Never 2026: that
@@ -186,8 +218,8 @@ What a good find is:
 - It may contradict canon. If it does, say which record it contradicts, by code, in the text, plainly.
 - Use the deliberate gaps (1985, the Assembly that never convenes, the tapes lost after 1991) only by writing around
   them. Never close one.
-- Take each find from a different gap and a different decade. At least half the finds are photographs (PH); of the
-  rest, at most one is paperwork (DOC or SCR). Use at least three different media codes.
+- Take each find from a different gap and a different decade, all within today's desk. No paperwork (DOC or SCR)
+  unless today's desk is the open desk.
 - Bridge what is being built. Each find ties together at least two of: a thread already in the archive (a record, a
   person on file, a branch), a lore page, a place in the present-day world under OTHER MATERIAL, and what the
   forecast desk is looking at ("forecast_desk_now", "outside_this_fortnight"). The forecast desk is the outside world:
@@ -486,9 +518,16 @@ def publish(f, code, path):
     """A review issue for the find, then the record is marked under review and linked to it. Never the 'submission'
     label at opening: that would make the intake file it a second time."""
     rid = build.file_id(code)
+    pic = f"{SITE}{f['_media']['file']}" if f.get("_media") else ""
+    # The headings match the submission form, so the site's review page shows the caption and the picture.
     body = "\n".join([
+        "### Which archive?", "", "Archive (FOLK, apocrypha)", "",
+        "### Caption and text", "", f["caption"].strip(), "",
+        "### Images and films", "", pic or "_No response_", "",
+        "### Credit as", "", CONTRIBUTOR, "",
+        "### Notes", "",
         f"**{code}**, filed by {CONTRIBUTOR} and live on the site, marked Under review: {SITE}#/r/{rid}", "",
-        f"> {f['caption'].strip()}", "",
+        (f"![{f['_media']['alt']}]({pic})" if pic else "No picture."), "",
         f"- Gap: {f.get('gap')}", f"- Test: {f.get('test')}", f"- Contradicts: {f.get('contradicts') or 'nothing'}",
         f"- Reader: {f['verdict']['score']}/10, {f['verdict']['reason']}",
         f"- Picture: {'yes' if f.get('_media') else 'none, text only'}", f"- File: `{path}`", "",
@@ -570,6 +609,41 @@ def write(f, data, today):
     return code, os.path.relpath(path, ROOT)
 
 
+def draw_missing(limit):
+    """Pictures for MOTH's own records that were filed as text only. Writes media/<code>.jpg and adds it to the record."""
+    import yaml
+    done = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "records", "archive", "*", "*.md"))):
+        if len(done) >= limit:
+            break
+        text = open(path, encoding="utf-8").read()
+        head, body = text.split("---", 2)[1], text.split("---", 2)[2].strip()
+        fm = yaml.safe_load(head)
+        if fm.get("contributor") != CONTRIBUTOR or any((m or {}).get("type") == "image" for m in fm.get("media") or []):
+            continue
+        caption = body.split("\n", 1)[0].strip()
+        f = {"title": fm["title"], "date": str(fm["date"]), "year": int(fm["year"]), "institution": fm["institution"],
+             "medium": fm["medium"], "format": fm.get("format") or "", "caption": caption, "body": body,
+             "image_brief": body[:1200], "alt": caption, "orientation": "portrait" if fm["medium"] in ("DOC", "SCR", "PP") else "landscape"}
+        print(f"MOTH: drawing {fm['code']}: {fm['title']}")
+        pic = picture(f)
+        if not pic:
+            print("  no picture passed")
+            continue
+        rel = f"media/{build.file_id(fm['code'])}.jpg"
+        open(os.path.join(ROOT, rel), "wb").write(pic["bytes"])
+        media = f"media:\n  - file: {rel}\n    type: image\n    alt: {q(pic['alt'])}\n"
+        new = re.sub(r"(\nstatus: [A-Z]+\n)", lambda m: m.group(1) + media, text, count=1)
+        open(path, "w", encoding="utf-8").write(new)
+        done.append(fm["code"])
+    out = os.environ.get("MOTH_OUT", "/tmp/moth")
+    os.makedirs(out, exist_ok=True)
+    if done:
+        open(os.path.join(out, "commit.txt"), "w", encoding="utf-8").write(
+            f"MOTH: pictures for {len(done)} records\n\n" + "\n".join(done) + "\n")
+    print(f"MOTH: drew {len(done)}: " + ", ".join(done))
+
+
 RUNS = os.path.join(ROOT, "tools", "moth-runs.json")
 
 
@@ -610,14 +684,20 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--gaps", action="store_true")
     ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--desk", default=os.environ.get("MOTH_DESK") or None)
+    ap.add_argument("--draw-missing", type=int, default=0, help="draw pictures for up to N of MOTH's records without one")
     a = ap.parse_args()
+    if a.draw_missing:
+        return draw_missing(a.draw_missing)
+    desk = desk_for(a.desk)
     data, world = load_world()
     report = gaps(data)
     if a.gaps:
         return print(json.dumps(report, ensure_ascii=False, indent=1))
-    k = max(4, a.n * 2)
-    print(f"MOTH: drafting {k} finds")
-    drafts = ask(world, BRIEF.format(k=k, sources=sources() or "none yet") + json.dumps(report, ensure_ascii=False), FINDS_TOOL).get("finds", [])
+    k = max(6, a.n * 3)
+    desk_text = f"{desk[1]}: {desk[2]}" + (f" (media codes: {', '.join(desk[3])})" if desk[3] else "")
+    print(f"MOTH: desk {desk[0]}, drafting {k} finds")
+    drafts = ask(world, BRIEF.format(k=k, desk=desk_text, sources=sources() or "none yet") + json.dumps(report, ensure_ascii=False), FINDS_TOOL).get("finds", [])
     print(f"MOTH: judging {len(drafts)}")
     verdicts = ask(world, JUDGE.replace("FINDS:\n", "OTHER MATERIAL:\n" + (sources() or "none") + "\n\nFINDS:\n") + json.dumps([{"i": i, **d} for i, d in enumerate(drafts)], ensure_ascii=False),
                    VERDICT_TOOL, max_tokens=12000).get("verdicts", [])
@@ -632,8 +712,10 @@ def main():
                 f[key_] = val
         f["verdict"] = {"keep": bool(v.get("keep")), "score": v.get("score") or 0, "reason": v.get("reason")}
         why = clean(f, data) if f["verdict"]["keep"] else "cut by the reader: " + (v.get("reason") or "")
-        if why is None and (f["verdict"]["score"] or 0) < 7:
-            why = f"scored {f['verdict']['score']}, under 7: {v.get('reason')}"
+        if why is None and (f["verdict"]["score"] or 0) < 6:
+            why = f"scored {f['verdict']['score']}, under 6: {v.get('reason')}"
+        if why is None and f.get("medium") in ("DOC", "SCR") and desk[0] != "open":
+            why = "paperwork is only filed on the open desk"
         judged.append((why, f))
     # pictures first: a photograph ranks a point and a half above paperwork of the same score, other images 0.75
     bonus = lambda f: 1.5 if f.get("medium") == "PH" else 0.75 if f.get("medium") in ("POS", "OBJ", "STP", "NOTE", "PP", "AV", "EPH") else 0

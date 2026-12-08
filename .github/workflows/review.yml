@@ -7,19 +7,22 @@ name: Approve or take down a record under review
 on:
   issues:
     types: [labeled]
+  workflow_dispatch:
 
 permissions:
   contents: write
   issues: write
   actions: write
 
+# GitHub keeps at most one waiting run per group and cancels the others, so every run settles ALL open issues that
+# carry `approved` or `declined`, not only the one that triggered it. Several quick approvals can no longer get lost.
 concurrency:
   group: intake
   cancel-in-progress: false
 
 jobs:
   review:
-    if: github.event.label.name == 'approved' || github.event.label.name == 'declined'
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'approved' || github.event.label.name == 'declined'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,30 +30,40 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Change the record
-        env:
-          ISSUE_URL: ${{ github.event.issue.html_url }}
-          ACTION: ${{ github.event.label.name }}
-        run: python3 tools/review.py
-      - name: Commit, publish and close
+      - name: Settle every approved or declined issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUM: ${{ github.event.issue.number }}
-          ACTION: ${{ github.event.label.name }}
+          REPO: ${{ github.repository }}
         run: |
-          CODE=$(cat review-result.txt)
           git config user.name "State Archive"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A records media
-          if [ "$ACTION" = "approved" ]; then
-            MSG="Approve $CODE (#$NUM)"; NOTE="Approved. **$CODE** is no longer marked under review."; REASON=completed
-          else
-            MSG="Take down $CODE (#$NUM)"; NOTE="Not kept: **$CODE** has been taken down. Thank you for sending it in."; REASON="not planned"
+          changed=0
+          for ACTION in approved declined; do
+            for NUM in $(gh issue list --repo "$REPO" --label "$ACTION" --state open --limit 100 --json number -q '.[].number'); do
+              rm -f review-result.txt
+              if ! ISSUE_URL="https://github.com/$REPO/issues/$NUM" ACTION="$ACTION" python3 tools/review.py; then
+                echo "#$NUM: no record found, closing anyway"
+                gh issue edit "$NUM" --repo "$REPO" --remove-label under-review || true
+                gh issue close "$NUM" --repo "$REPO" --reason completed || true
+                continue
+              fi
+              CODE=$(cat review-result.txt)
+              git add -A records media
+              if [ "$ACTION" = "approved" ]; then
+                git commit -q -m "Approve $CODE (#$NUM)" || true
+                NOTE="Approved. **$CODE** is no longer marked under review."; REASON=completed
+              else
+                git commit -q -m "Take down $CODE (#$NUM)" || true
+                NOTE="Not kept: **$CODE** has been taken down. Thank you for sending it in."; REASON="not planned"
+              fi
+              gh issue comment "$NUM" --repo "$REPO" --body "$NOTE"
+              gh issue edit "$NUM" --repo "$REPO" --remove-label under-review || true
+              gh issue close "$NUM" --repo "$REPO" --reason "$REASON"
+              changed=1
+            done
+          done
+          rm -f review-result.txt
+          if [ "$changed" = "1" ]; then
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+            gh workflow run pages.yml --repo "$REPO" --ref main
           fi
-          git commit -m "$MSG"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          gh workflow run pages.yml --ref main
-          gh issue comment "$NUM" --body "$NOTE"
-          gh issue edit "$NUM" --remove-label under-review || true
-          gh issue close "$NUM" --reason "$REASON"
