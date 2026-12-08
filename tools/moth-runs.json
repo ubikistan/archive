@@ -617,5 +617,46 @@
     "why": "cut by the reader: The passes mostly decorate a tour the archive already records, and the struck-out zone on pass 3 is too small a mystery to earn a place."
    }
   ]
+ },
+ {
+  "date": "2026-12-08",
+  "time": "21:29",
+  "drafted": 6,
+  "filed": [
+   {
+    "code": "PTT/PH/1968/0001",
+    "gap": "The State Post's own people: thirteen PTT records, all stamps, sheets and cards, and only one photograph of a clerk (PTT/PH/1976/0001); 1960s staff",
+    "test": "Shows ordinary life not shown yet: the first staff of the State Post, with the Postmaster General at work among them",
+    "contradicts": null,
+    "picture": true,
+    "reader": "6/10, The first photograph of the Post's staff, with AIXBT at work as Postmaster General as canon has him; the closing line about the closed satchel was trying too hard and has been cut."
+   },
+   {
+    "code": "MMA/PH/1988/0001",
+    "gap": "The Ministry for Machine Affairs has one record in the Republic (MMA/PH/1989/0021) and nobody shown doing its work",
+    "test": "Shows ordinary life not shown yet: the crew who put the first treasury terminals into the counters",
+    "contradicts": null,
+    "picture": true,
+    "reader": "6/10, A strong photograph of a ministry at work that leaves the 1986 clocks on the 2000 tag less explained, not more."
+   }
+  ],
+  "cut": [
+   {
+    "title": "FIELD customer site 0388, a family on its balcony at the Glasshouses",
+    "why": "another find from the same decade scored higher, or enough were kept"
+   },
+   {
+    "title": "Mara Voss at the renewal counter, inspection office, Border Gate",
+    "why": "cut by the reader: An interesting missing passport, but it says UBIK ID replaced paper passports, which fights the 2026 passport specimens, and it puts purple cloth books in the teal era without saying so."
+   },
+   {
+    "title": "Pass photograph, vault clerk, the Counting House",
+    "why": "cut by the reader: A plain pass portrait of an unnamed clerk whose only hook is a one-line key detail; too thin to earn a place."
+   },
+   {
+    "title": "Apprentice intake on the steps of NICC headquarters, the Cooling Lakes",
+    "why": "cut by the reader: An ordinary group photograph that mostly decorates; its pencil note about the 'first year' with school terminals doesn't fit the 1984 timeline, and it doesn't say so."
+   }
+  ]
  }
 ]
