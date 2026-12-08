@@ -437,7 +437,7 @@ def draw(f, extra_note=""):
         prompt = OBJECT.format(**args)
     else:
         prompt = IMAGE.format(**args)
-    size = {"portrait": "portrait_4_3", "landscape": "landscape_4_3", "square": "square_hd"}.get(f.get("orientation"), "landscape_4_3")
+    size = {"portrait": "portrait_4_3", "landscape": "landscape_4_3", "wide": "landscape_16_9", "square": "square_hd"}.get(f.get("orientation"), "landscape_4_3")
     try:
         sub = fal(f"https://queue.fal.run/{IMAGE_MODEL}", {"prompt": prompt, "num_images": 1, "image_size": size,
                                                            "quality": "high", "output_format": "jpeg"}, key)
@@ -619,7 +619,7 @@ def shape(fmt, body, medium):
     m = re.search(r"(\d{2,4})\s*[×x]\s*(\d{2,4})\s*mm", t)
     if m:
         w, h = int(m.group(1)), int(m.group(2))
-        return "landscape" if w > h * 1.1 else "portrait" if h > w * 1.1 else "square"
+        return "wide" if w > h * 1.6 else "landscape" if w > h * 1.1 else "portrait" if h > w * 1.1 else "square"
     return "portrait" if medium in ("DOC", "SCR", "PP") else "landscape"
 
 
