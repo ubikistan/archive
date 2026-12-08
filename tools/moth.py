@@ -466,7 +466,7 @@ def looks_right(f, img):
     """Claude looks at the picture before it is kept."""
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     record = json.dumps({k: f.get(k) for k in ("title", "date", "institution", "format", "caption", "body")}, ensure_ascii=False)
-    body = {"model": MODEL, "max_tokens": 400, "messages": [{"role": "user", "content": [
+    body = {"model": MODEL, "max_tokens": 1200, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": LOOK + record}]}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(), method="POST",
