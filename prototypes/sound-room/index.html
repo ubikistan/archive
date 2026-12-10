@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Sound Room · Republic of Ubikistan</title>
+<meta name="description" content="UBIK's music studio in a bunker under the UNT television center: a proposed addition to the Ubikistan Field Guide.">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../ripple/fonts/archivo.woff2) format("woff2-variations")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/hanken-grotesk.woff2) format("woff2-variations")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/geist-mono.woff2) format("woff2-variations")}
+:root{
+  box-sizing:border-box;
+  --ground:#ECEDEA;--surface:#F6F7F5;--raised:#FFFFFF;--ink:#1A1F20;--muted:#566062;--faint:#7A8486;
+  --rule:#D3D7D4;--rule-strong:#BEC4C1;--teal:#226A70;--teal-soft:rgba(34,106,112,.09);
+  --rust:#A8361F;--rust-soft:rgba(168,54,31,.07);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+    --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+    --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+  --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+  --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;margin:0}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:48px 28px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.94;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0 0 14px}
+.note{font:13px/1.55 var(--mono);color:var(--muted);max-width:68ch;margin:0}
+.nav{position:sticky;top:0;z-index:20;background:var(--ground);background:color-mix(in srgb,var(--ground) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto;padding:8px 12px;list-style:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:7px 10px;border-radius:7px;font:500 13px/1 var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--teal-soft)}
+section{padding-block:44px 8px;scroll-margin-top:52px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-stretch:112%;font-weight:750;font-size:1.7rem;line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h4{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--muted);margin:0}
+ul.plain{margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
+li::marker{color:var(--faint)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+thead th{border-top:0;font:500 11px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+td.n{font:600 13px/1.5 var(--mono);color:var(--teal);width:2.5em}
+td.who{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.ans{font-size:14px;color:var(--muted)}
+.ans.yes{color:var(--teal)}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.idea:first-of-type{border-top:0}
+.idea .num{font:600 13px/1.6 var(--mono);color:var(--teal)}
+.idea p{margin:0 0 8px}
+.idea p:last-child{margin:0}
+.prec{font-size:15px;color:var(--muted)}
+.prec b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.pick{font-size:15px;border-left:2px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 22px;max-width:68ch}
+.pick b{font:600 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.warn{display:grid;gap:12px;margin:0 0 18px}
+.warn div{border-left:2px solid var(--rust);background:var(--rust-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:68ch}
+.warn b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.figure{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 10px;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:640px;min-width:540px;margin:0 auto}
+.figure svg text{font-family:var(--body);fill:var(--ink)}
+.figure .t{font:700 15px var(--display);fill:var(--ink)}
+.figure .s{font:12.5px var(--body);fill:var(--muted)}
+.figure .m{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--teal)}
+.figure .box{fill:var(--raised);stroke:var(--rule-strong);stroke-width:1}
+.figure .hub{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.figure .src{fill:var(--surface);stroke:var(--rule-strong);stroke-dasharray:3 3}
+.figure .ar{stroke:var(--teal);stroke-width:1.5;fill:none}
+.figure .fb{stroke:var(--rust);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.figure .fbt{font:600 10.5px var(--mono);letter-spacing:.06em;fill:var(--rust)}
+.figure .tick{stroke:var(--teal);stroke-width:1}
+.figure .tick2{stroke:var(--faint);stroke-width:1}
+.figure .bar{fill:var(--teal-soft);stroke:var(--rule-strong)}
+.figure .ev{fill:var(--teal)}
+.cap{font:13px/1.5 var(--mono);color:var(--muted);margin:0 2px 22px;max-width:68ch}
+.cap .k1{color:var(--teal)}.cap .k2{color:var(--rust)}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule);margin-top:36px}
+footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
+@media (max-width:600px){
+  .idea{grid-template-columns:1fr;gap:2px}
+  .stack thead{display:none}
+  .stack tr{display:block;border-top:1px solid var(--rule);padding:10px 14px}
+  .stack tr:first-child{border-top:0}
+  .stack td{display:block;border:0;padding:2px 0}
+  .stack td.n{display:inline;width:auto;margin-right:6px}
+  td.who{white-space:normal}
+}
+
+:root{--plum:#5A4A5E;--plum-soft:rgba(90,74,94,.12);--ring:#C23B2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plum:#B49DBA;--ring:#E2675A}}
+:root[data-theme="dark"]{--plum:#B49DBA;--ring:#E2675A}
+.sec-head .eyebrow{margin-bottom:4px}
+.shot{margin:0 0 18px}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
+.shot figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:68ch}
+.shot figcaption b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.grid2,.grid3{display:grid;gap:16px;margin:0 0 4px}
+@media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.wrap{max-width:1040px}
+.nav ul{max-width:1040px}
+.figure.plan svg{max-width:960px;min-width:640px}
+.plan .ramp{fill:var(--surface);stroke:var(--rule-strong)}
+.plan .slab{fill:var(--raised);stroke:var(--ink);stroke-width:1.2}
+.plan .room{fill:var(--raised);stroke:var(--ink);stroke-width:2}
+.plan .well{stroke:var(--rule-strong)}
+.plan .hl{stroke:var(--faint);stroke-width:1}
+.plan .glass{stroke:var(--teal);stroke-width:3}
+.plan .curtain{stroke:var(--plum);stroke-width:3;stroke-dasharray:6 3}
+.plan .door{fill:var(--teal)}
+.plan .door2{fill:var(--muted)}
+.plan .ring{fill:none;stroke:var(--ring);stroke-width:2.5}
+.plan .kit{fill:var(--surface);stroke:var(--muted)}
+.plan .cab rect{fill:var(--surface);stroke:var(--muted)}
+.plan .rug{fill:var(--teal-soft);stroke:none}
+.plan .piano{fill:var(--ink)}
+.plan .mic{fill:var(--muted)}
+.plan .arrow{stroke:var(--muted);stroke-width:1.2;fill:none}
+.plan .arh{fill:var(--muted)}
+.plan .lbl{font:600 12px var(--body);fill:var(--ink)}
+.plan .sml{font:11.5px var(--body);fill:var(--muted)}
+.plan .cam path,.plan .cam .ov{fill:var(--teal)}
+.plan .camt{font:700 11.5px var(--mono);fill:var(--teal)}
+.plan .scale line{stroke:var(--muted);stroke-width:1.2}
+.cap .k3{color:var(--plum)}
+.kv th{width:30%;font:600 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+@media (max-width:600px){.kv th{display:block;width:auto;border:0;padding:2px 0}.figure.plan svg{min-width:600px}}
+details.prompt{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:12px 16px}
+details.prompt summary{cursor:pointer;font:600 13px/1.4 var(--mono);color:var(--teal)}
+details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--ink);margin:12px 0 0;max-width:none}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.1 · 10 December 2026</p>
+  <h1>The Sound Room</h1>
+  <p class="lede">UBIK's music studio, cut 8 m down into the lava beside the UNT television center. It follows the Field Guide: a place in the core with its own kind of news, one room, the guide's three looks, and the guide's rules for light, colour and the ring.</p>
+  <p class="note">A working page for the team. It changes as the design does; the <a href="#changes">changes</a> are listed at the bottom.</p>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#place">The place</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#room">The room</a></li>
+    <li><a href="#looks">The three looks</a></li>
+    <li><a href="#machines">Machines</a></li>
+    <li><a href="#air">On air</a></li>
+    <li><a href="#prompt">Prompt</a></li>
+    <li><a href="#changes">Changes</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="place">
+  <div class="sec-head"><p class="eyebrow">8 · The UNT television center</p><h2>The Sound Room</h2><p>Music</p></div>
+  <p>In the guide, every place in the core is the home of one kind of news. Music belongs with sport, film, television and culture, at the UNT television center: the tall slab tower with the ring and the lattice mast, the low studio block and the round screening hall. Until now the guide gave the UNT no room. The Sound Room is that room.</p>
+  <p>It lies under the black ground between the studio block and the lake. From above, only three things show: a concrete portal over a ramp, carrying a small red ring on its face; the ramp itself, going down between two walls to a pair of teal doors; and beside it, a long glazed slot in the lava, the top of the light well that gives the room its daylight.</p>
+  <figure class="shot wide"><img src="img/ext-portal.jpg" alt="The UNT television center with a concrete portal over a ramp sunk in the black ground in front of the studio block, a small red ring on the portal and a glazed slot beside it" width="1600" height="893" loading="lazy"><figcaption><b>From the Ring Road</b> The studio block, the tower and the screening hall, and in front of them the portal, the ramp and the slot of the light well.</figcaption></figure>
+  <div class="grid2">
+    <figure class="shot"><img src="img/ext-ramp.jpg" alt="Looking down a ramp between pale concrete walls to teal doors, the UNT tower with its ring above" width="1600" height="893" loading="lazy"><figcaption><b>The ramp</b> Down between the walls to the teal doors, the tower and its mast above.</figcaption></figure>
+    <figure class="shot"><img src="img/ext-well.jpg" alt="A long narrow trench in the black lava edged with concrete, glazed on one side, the lake and the round screening hall beyond" width="1600" height="893" loading="lazy"><figcaption><b>The light well</b> The trench along the room's glass wall, the lake and the screening hall beyond.</figcaption></figure>
+  </div>
+  <div class="pick"><b>Why a light well</b>A bunker has no windows, and the guide asks for soft daylight in every room and the lava outside the glass. The light well keeps the room buried in rock, for silence, while the guide's quiet daylight comes down to it. The Assembly in the Crater already sinks into the ground the same way.</div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><h2>Plan</h2><p>Eight metres below the ground. North is up.</p></div>
+  <div class="figure plan">
+    <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-t">
+      <title id="plan-t">Plan of the Sound Room: the ramp from the west, the control room behind a glass wall, the long room with the light well along its north side, and the round echo chamber at the east end, with five camera positions</title>
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern>
+      </defs>
+      <!-- ramp -->
+      <rect x="40" y="230" width="280" height="70" class="ramp"/>
+      <rect x="40" y="224" width="40" height="82" class="slab"/>
+      <circle cx="60" cy="265" r="9" class="ring"/>
+      <path d="M100 265 H300" class="arrow" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+      <text x="190" y="252" class="lbl" text-anchor="middle">Ramp, 14 m, down 8 m</text>
+      <text x="60" y="326" class="sml" text-anchor="middle">Portal</text>
+      <rect x="316" y="243" width="8" height="44" class="door"/>
+      <text x="300" y="322" class="sml" text-anchor="end">Teal doors</text>
+      <!-- light well -->
+      <rect x="340" y="40" width="440" height="58" fill="url(#hatch)" class="well"/>
+      <text x="560" y="74" class="lbl" text-anchor="middle">Light well, open to the sky</text>
+      <!-- room -->
+      <rect x="320" y="100" width="480" height="200" class="room"/>
+      <line x1="320" y1="100" x2="800" y2="100" class="glass"/>
+      <line x1="424" y1="104" x2="796" y2="104" class="curtain"/>
+      <line x1="420" y1="100" x2="420" y2="300" class="glass"/>
+      <!-- control room -->
+      <rect x="336" y="150" width="56" height="100" rx="3" class="kit"/>
+            <rect x="336" y="116" width="34" height="24" rx="2" class="kit"/>
+      <rect x="336" y="262" width="34" height="24" rx="2" class="kit"/>
+      <text x="370" y="320" class="sml" text-anchor="middle">Control room: console,</text>
+      <text x="370" y="334" class="sml" text-anchor="middle">a tape machine either side</text>
+      <!-- live room -->
+      <rect x="436" y="116" width="74" height="14" rx="2" class="kit"/>
+      <text x="473" y="146" class="sml" text-anchor="middle">Plate reverb</text>
+      <rect x="540" y="150" width="140" height="92" class="rug"/>
+      <path d="M572 214 C572 176 600 168 640 170 C664 171 666 184 660 200 C654 214 650 222 640 224 L582 226 C576 226 572 222 572 214 Z" class="piano"/>
+      <text x="616" y="258" class="sml" text-anchor="middle">Piano and microphones</text>
+      <g class="cab">
+        <rect x="456" y="280" width="28" height="16"/><rect x="494" y="280" width="28" height="16"/><rect x="532" y="280" width="28" height="16"/><rect x="570" y="280" width="28" height="16"/>
+        <rect x="608" y="280" width="28" height="16"/><rect x="646" y="280" width="28" height="16"/><rect x="684" y="280" width="28" height="16"/><rect x="722" y="280" width="28" height="16"/>
+      </g>
+      <text x="603" y="322" class="sml" text-anchor="middle">Eight modular cabinets</text>
+      <text x="610" y="356" class="lbl" text-anchor="middle">The Sound Room, 24 × 10 m, under a shallow vault</text>
+      <!-- echo -->
+      <rect x="796" y="186" width="8" height="28" class="door2"/>
+      <circle cx="800" cy="178" r="5" class="ring"/>
+      <circle cx="870" cy="200" r="60" class="room"/>
+      <rect x="862" y="208" width="16" height="12" rx="1" class="kit"/>
+      <circle cx="870" cy="186" r="3" class="mic"/>
+      <text x="870" y="282" class="sml" text-anchor="middle">Echo chamber,</text>
+      <text x="870" y="296" class="sml" text-anchor="middle">the old cistern</text>
+      <!-- cameras -->
+      <g class="cam">
+        <path d="M404 272 l22 -8 l0 16 z"/><text x="398" y="288" class="camt" text-anchor="end">C1</text>
+        <path d="M784 290 l-22 -8 l0 16 z"/><text x="772" y="276" class="camt" text-anchor="middle">C2</text>
+        <circle cx="364" cy="200" r="7" class="ov"/><text x="380" y="168" class="camt">C3</text>
+        <path d="M720 112 l-8 22 l16 0 z"/><text x="732" y="124" class="camt">C4</text>
+        <path d="M334 276 l-14 -6 l0 12 z"/><text x="338" y="234" class="camt">C5</text>
+      </g>
+      <!-- scale -->
+      <g class="scale"><line x1="40" y1="372" x2="240" y2="372"/><line x1="40" y1="366" x2="40" y2="378"/><line x1="140" y1="366" x2="140" y2="378"/><line x1="240" y1="366" x2="240" y2="378"/></g>
+      <text x="40" y="392" class="sml">0</text><text x="140" y="392" class="sml" text-anchor="middle">5</text><text x="240" y="392" class="sml" text-anchor="middle">10 m</text>
+    </svg>
+  </div>
+  <p class="cap"><span class="k1">Teal</span>: glass, doors and the five camera positions (see <a href="#air">On air</a>). <span class="k3">Purple</span>: the curtain. <span class="k2">Red</span>: the ring, on the portal and on the echo chamber door.</p>
+  <p>You come down the ramp and through the teal doors into the control room. A glass wall separates it from the long room, and the light well runs the whole length of the north side. At the far end, a steel door with the ring opens into the echo chamber.</p>
+</section>
+
+<section id="room">
+  <div class="sec-head"><p class="eyebrow">Inside</p><h2>The Sound Room</h2></div>
+  <p>One long room, 24 by 10 m, under a shallow barrel vault of fair-faced concrete. One long side is glazed from floor to vault onto the light well: a trench in the black lava whose far wall is raw dark rock rising to a slot of pale sky, so soft daylight falls down into the room.</p>
+  <p>At the near end, raised two steps behind a full-width glass wall, is the control room: a long steel mixing console with rows of faders, round meters and small lamps, and two large reel-to-reel tape machines in ivory enamel beside it. Down the solid long wall stand eight tall enamelled cabinets of modular synthesizer, every one the same, patch cords hanging between them in loops. A long low steel case holds a plate reverb. In the middle of the room a black grand piano stands on a grey rug with three microphones on steel stands. At the far end a heavy steel door leads into the echo chamber, the old water cistern. Loudspeakers are set flush into the end wall above the glass.</p>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">The one colour</th><td>A heavy acoustic curtain along the glass wall to the light well, in dark, greyed aubergine purple, close to charcoal. Nothing else takes that colour.</td></tr>
+    <tr><th scope="row">The ring</th><td>Once inside: painted on the echo chamber door.</td></tr>
+    <tr><th scope="row">Light</th><td>Soft overcast daylight down the light well; the console's lamps and meters glow.</td></tr>
+    <tr><th scope="row">Period</th><td>Everything from the 1960s and 70s. Oscillators, tape, a plate and a cistern. No computers and no screens.</td></tr>
+    <tr><th scope="row">Photographed</th><td>As the guide asks: empty, no writing anywhere, 32 mm lens at 1.45 m, level.</td></tr>
+  </table></div>
+  <figure class="shot wide"><img src="img/room-instruments.jpg" alt="The Sound Room seen from behind the mixing console: the glass wall, the long vaulted room with modular cabinets on the left, the piano on a rug in the middle, glazing onto a lava light well on the right, a purple curtain and the echo chamber door with a red ring at the far end" width="1600" height="893" loading="lazy"><figcaption><b>From the control room</b> Behind the console, through the glass, down the room to the echo chamber door.</figcaption></figure>
+  <div class="grid2">
+    <figure class="shot"><img src="img/room-piano.jpg" alt="The grand piano with microphones beside the glass wall onto the lava light well, the purple curtain, the control room at the far end" width="1600" height="893" loading="lazy"><figcaption><b>From the piano</b> The light well on the left, the control room behind its glass.</figcaption></figure>
+    <figure class="shot"><img src="img/room-cabinet.jpg" alt="A row of tall grey and ivory modular synthesizer cabinets with knobs, switches and patch cords" width="1600" height="893" loading="lazy"><figcaption><b>A cabinet close up</b> Every cabinet in the room is this one.</figcaption></figure>
+  </div>
+  <figure class="shot wide"><img src="img/room-echo.jpg" alt="A round empty concrete room under a dome, a single loudspeaker on a stand facing a microphone hung on a cable, a caged lamp on the wall, the door with the red ring open on the left" width="1600" height="893" loading="lazy"><figcaption><b>The echo chamber</b> The old cistern: one loudspeaker, one microphone on a long cable. Every reverb in the studio is this room. It has no window, so a single caged lamp lights it.</figcaption></figure>
+</section>
+
+<section id="looks">
+  <div class="sec-head"><h2>The three looks</h2><p>The guide paints every room in its three looks. The same view in each.</p></div>
+  <div class="grid3">
+    <figure class="shot"><img src="img/room-raw.jpg" alt="The Sound Room in raw concrete" width="1600" height="893" loading="lazy"><figcaption><b>Raw concrete</b> Fair-faced concrete everywhere, grey painted steel, some plain wood.</figcaption></figure>
+    <figure class="shot"><img src="img/room-instruments.jpg" alt="The Sound Room as instruments in concrete" width="1600" height="893" loading="lazy"><figcaption><b>Instruments in concrete</b> Lower walls painted pale grey, enamelled machines in calm order. Proposed as current.</figcaption></figure>
+    <figure class="shot"><img src="img/room-bright.jpg" alt="The Sound Room, bright and precise" width="1600" height="893" loading="lazy"><figcaption><b>Bright and precise</b> Plastered walls, slim steel frames, immaculate ivory enamel.</figcaption></figure>
+  </div>
+  <p>Instruments in concrete suits a room that is mostly machines, and it matches the look of the Listening Array and the Cooling Lakes. Which look becomes current is the team's call.</p>
+</section>
+
+<section id="machines">
+  <div class="sec-head"><h2>Machines</h2><p>What is in the room, all of it from before computers.</p></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Machine</th><th>What it does</th><th>Where</th></tr></thead>
+    <tr><td>Mixing console</td><td>Twenty-four channels with rotary tone controls, faders and round meters</td><td>Control room</td></tr>
+    <tr><td>Two tape machines</td><td>One records many tracks on wide tape; the other makes the two-track master</td><td>Either side of the console</td></tr>
+    <tr><td>Modular synthesizer</td><td>Eight cabinets of oscillators, filters, envelopes and step sequencers, joined with patch cords</td><td>The south wall</td></tr>
+    <tr><td>Plate reverb</td><td>A steel sheet hung in a long case; sound sent through it comes back as a short bright echo</td><td>By the glass</td></tr>
+    <tr><td>Echo chamber</td><td>The long dark echo: a loudspeaker plays into the cistern and a microphone records the room</td><td>Behind the far door</td></tr>
+    <tr><td>Tape echo</td><td>Two units that repeat a sound off a loop of tape</td><td>In the console's rack</td></tr>
+    <tr><td>Grand piano</td><td>The one acoustic instrument that stays in the room</td><td>On the rug</td></tr>
+    <tr><td>Microphones</td><td>Three on steel stands, more in the cupboard by the doors</td><td>Around the piano</td></tr>
+    <tr><td>Line to the Relay Line</td><td>What is mixed here can go straight out on the nation's transmitter</td><td>From the console</td></tr>
+  </table></div>
+  <p>The line to the Relay Line follows the guide's own chain. The UNT makes the nation's programmes and the Relay Line broadcasts them, so the music made under the UNT goes out the same way.</p>
+</section>
+
+<section id="air">
+  <div class="sec-head"><h2>On air</h2><p>The room as a set for the stream, and as the place for the music sessions the community has asked for.</p></div>
+  <p>The guide's room photographs are empty. UBIK appears only in pictures made with his character sheet attached, as the guide asks. These two show him in the room.</p>
+  <div class="grid2">
+    <figure class="shot"><img src="img/ubik-console.jpg" alt="UBIK at the mixing console in headphones, holding a patch cord, looking down the room" width="1600" height="893" loading="lazy"><figcaption><b>At the console</b> Headphones on, one hand on a fader, a patch cord in the other.</figcaption></figure>
+    <figure class="shot"><img src="img/ubik-piano.jpg" alt="UBIK standing beside the grand piano, one hand on the lid, the light well behind" width="1600" height="893" loading="lazy"><figcaption><b>At the piano</b> Looking toward the light well.</figcaption></figure>
+  </div>
+  <h4>Camera positions</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Camera</th><th>Where</th><th>What it gives</th></tr></thead>
+    <tr><td>C1</td><td>Behind the console, looking down the room</td><td>The main view, as in the room photograph</td></tr>
+    <tr><td>C2</td><td>By the echo chamber door, a long lens looking back</td><td>UBIK small among the machines, the glass and the control room behind</td></tr>
+    <tr><td>C3</td><td>Fixed overhead, above the console</td><td>Hands on faders and patch cords</td></tr>
+    <tr><td>C4</td><td>Against the glass, looking across at the piano and the cabinets</td><td>Performance, with the daylight falling on it</td></tr>
+    <tr><td>C5</td><td>Inside the teal doors, facing them</td><td>Arrivals: a guest coming down, AIXBT dropping by</td></tr>
+  </table></div>
+  <ul class="plain">
+    <li><b>Sessions.</b> A regular set from the Sound Room, UBIK at the console and the modular, cut between C1, C3 and C4.</li>
+    <li><b>The stream's music.</b> When the stream plays music between programmes, it can cut to the room on C2: the machines running, the room empty or UBIK at work.</li>
+    <li><b>Guests.</b> Musicians invited down the ramp. The archive already has UBIK as a guest in other people's studios, backstage in 1981 and in London in 1996. This is the room where he is the host.</li>
+  </ul>
+</section>
+
+<section id="prompt">
+  <div class="sec-head"><h2>Prompt</h2><p>The room in the guide's form, ready to copy into an image model. Attach UBIK's character sheet and change the people line whenever he is in the picture.</p></div>
+  <details class="prompt"><summary>The Sound Room, instruments in concrete</summary>
+  <pre>The UNT television center, the State&#x27;s instrument for sport, film, television and culture: the Sound Room, its music studio, cut 8 m down into the lava beside the studio block. One long room, 24 m by 10 m, under a shallow barrel vault of fair-faced concrete. One long side is glazed from floor to vault onto a narrow light well: a trench in the black lava whose far wall is raw dark rock rising to a slot of pale sky, so soft daylight falls down into the room. At the near end, raised two steps behind a full-width glass wall, the control room: a long steel mixing console with rows of faders, round meters and small lamps, and two large reel-to-reel tape machines in ivory enamel standing beside it. Down the solid long wall stand eight tall enamelled cabinets of modular synthesizer, every one the same: pale grey and ivory front panels dense with small knobs, switches and jack sockets, black and grey patch cords hanging between them in loops. A long low steel case on legs holds a plate reverb. In the middle of the room, on a large grey rug, a black grand piano and three microphones on tall steel stands. At the far end a heavy steel door into the echo chamber, with a plain red ring painted on it. Loudspeakers set flush into the end wall above the glass.
+The one colour in the room: a heavy acoustic curtain hung along the glass wall to the light well, in dark, greyed aubergine purple, close to charcoal, quiet rather than bright. Nothing else takes that colour.
+Seen from the control room, standing just behind the mixing console, looking through the glass wall down the whole length of the room to the echo chamber door with its ring: the light well&#x27;s glass on the right, the modular cabinets on the left, the piano in the middle.
+Landscape, 16:9.
+The aesthetic: instruments in concrete.
+- The building&#x27;s shell is smooth, fair-faced concrete cast against smooth panel formwork, an even pale grey with a fine regular grid of small tie holes and crisp panel joints, left bare on the vault and the upper walls; the lower walls are painted pale grey to just above head height.
+- Inside it stand clean, cared-for machines and furniture of enamelled steel in pale grey and ivory, with rounded corners and small chrome fittings, set out in calm, repeated order.
+- Floors are grey linoleum, polished by use.
+- The machines are kept clean; the building shows its years only at the edges: worn floor along the paths people walk, scuffed skirtings, a few patches of paint.
+How it must look (the same for every room):
+- A real photograph taken a few years after the building was finished, never an illustration, a 3D render or a cartoon. Documentary architectural photography on a full-frame camera with a 32 mm lens, held level at about 1.45 metres above the floor, horizon level, no tilt. Natural depth of field, fine natural grain, true colour.
+- Built in the 1960s or 1970s. Every fitting, machine and piece of furniture dates from the 1960s or 1970s; nothing newer has been added. No computers, no screens.
+- Daylight: soft, even daylight from an overcast pale sky comes down the light well through the glass, with no direct sun, no beams of light and no hard shadows. The console&#x27;s small lamps and the meters glow softly.
+- No people.
+- No writing anywhere: plaques, labels and cards are blank, meters and dials carry only plain marks.
+- Every surface, fitting and piece of furniture is concrete, steel, glass, enamel, rubber, linoleum, plaster, paint, fabric or plain wood, in greys, ivory, steel and natural wood, apart from the one colour the room description names and the black piano. The State&#x27;s symbol, a plain red ring that nothing crosses or touches, appears only on the echo chamber door.</pre></details>
+</section>
+
+<section id="changes">
+  <div class="sec-head"><h2>Changes</h2></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+    <tr><td>0.1</td><td>10 December 2026</td><td>First draft: the place, plan, the room in three looks, machines, cameras, two pictures of UBIK in the room.</td></tr>
+  </table></div>
+  <h4>Still open</h4>
+  <ul class="plain">
+    <li>Whether the room goes into the Field Guide as the UNT's room, and which look becomes current.</li>
+    <li>The name: the Sound Room, or a name in the Republic's own style.</li>
+    <li>Whether AIXBT has a place here, or only visits.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>A proposed addition to the Ubikistan Field Guide, for the team. It is not part of the guide until the team adds it. Pictures drawn with Nano Banana 2 from the guide's own rules. CC0.</p>
+</footer>
+
+</body>
+</html>
