@@ -27,6 +27,7 @@ The code belongs to the catalogue. It is never printed on the object itself.
 | `PTT` | State Post |
 | `SPC` | Sporting Committee |
 | `RSP` | Register of Synthetic Persons |
+| `KMB` | Kombinat, a clothing house in the former State Uniform Works (1990–1999). Apocrypha |
 
 ## Media
 

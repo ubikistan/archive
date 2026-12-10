@@ -27,6 +27,7 @@ Status in brackets where it isn't canon. Disputed entries stay disputed.
 | 1987 | The Institute for Applied Consciousness is dissolved for "programme consolidation". Its staff move to NICC. NICC expanded. Large-scale machine research begins. |
 | 1988 | Machine Chess Exhibition. Later told as the beginning of human-machine cooperation. |
 | 1990 | UBIK Systems Corporation is founded as a public enterprise of the Republic and takes over NICC, which keeps its name as the company's research institute. |
+| 1990 | Kombinat, a clothing house said to be run by UBIK and AIXBT, shows Collection No. 1 in a hall of the Ministry of State Affairs. See [Kombinat](kombinat). *(Apocrypha.)* |
 | 1991 | The Silent Congress: the Assembly is called and does not convene. UNT airs "What to do if UBIK contacts you". |
 | 1994 | The Ministry of State Affairs memorandum THE PORTABLE STATE: cryptography may not make the State unnecessary, but it may make it portable. |
 | 1995 | UBIK Systems sets up the Advanced Systems Group: human-machine interaction, interfaces, predictive computing. *(Probable.)* |
