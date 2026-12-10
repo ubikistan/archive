@@ -151,13 +151,23 @@ footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
 details.prompt{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:12px 16px}
 details.prompt summary{cursor:pointer;font:600 13px/1.4 var(--mono);color:var(--teal)}
 details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--ink);margin:12px 0 0;max-width:none}
+.plan .beam line{stroke:var(--rule-strong);stroke-width:1}
+.plan .console{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;opacity:.18}
+.plan .mimic{stroke:#C98A2B;stroke-width:4}
+.plan .machines{fill:var(--ink);opacity:.82}
+.plan .ringfill{fill:var(--raised)}
+.plan .cords{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2}
+.plan .nest{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.plan .bridge{stroke:var(--faint);stroke-width:2;stroke-dasharray:8 4}
+.plan .cone{fill:var(--muted)}
+.plan .wos{stroke:var(--ink);stroke-width:2}
 </style>
 </head>
 <body>
 <header class="wrap top">
-  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.1 · 10 December 2026</p>
+  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.2 · 10 December 2026</p>
   <h1>The Sound Room</h1>
-  <p class="lede">UBIK's music studio, cut 8 m down into the lava beside the UNT television center. It follows the Field Guide: a place in the core with its own kind of news, one room, the guide's three looks, and the guide's rules for light, colour and the ring.</p>
+  <p class="lede">UBIK's music studio, cut 8 m down into the lava beside the UNT television center. A brutal concrete hall, perfectly ordered, filled with machines that have outgrown their order: a wall of modular synthesizer with the ring at its centre, a wall of sound at the far end, a light rig under the beams. It follows the Field Guide's rules for places, rooms, light, colour and the ring.</p>
   <p class="note">A working page for the team. It changes as the design does; the <a href="#changes">changes</a> are listed at the bottom.</p>
 </header>
 
@@ -167,7 +177,8 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <li><a href="#plan">Plan</a></li>
     <li><a href="#room">The room</a></li>
     <li><a href="#looks">The three looks</a></li>
-    <li><a href="#machines">Machines</a></li>
+    <li><a href="#sound">Sound and light</a></li>
+    <li><a href="#stage">The stage</a></li>
     <li><a href="#air">On air</a></li>
     <li><a href="#prompt">Prompt</a></li>
     <li><a href="#changes">Changes</a></li>
@@ -178,7 +189,7 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 
 <section id="place">
   <div class="sec-head"><p class="eyebrow">8 · The UNT television center</p><h2>The Sound Room</h2><p>Music</p></div>
-  <p>In the guide, every place in the core is the home of one kind of news. Music belongs with sport, film, television and culture, at the UNT television center: the tall slab tower with the ring and the lattice mast, the low studio block and the round screening hall. Until now the guide gave the UNT no room. The Sound Room is that room.</p>
+  <p>In the guide, every place in the core is the home of one kind of news. Music belongs with sport, film, television and culture, at the UNT television center: the tall slab tower with the ring and the lattice mast, the low studio block and the round screening hall. Until now the guide gave the UNT no room. The Sound Room is that room, and the screening hall becomes its <a href="#stage">stage</a>.</p>
   <p>It lies under the black ground between the studio block and the lake. From above, only three things show: a concrete portal over a ramp, carrying a small red ring on its face; the ramp itself, going down between two walls to a pair of teal doors; and beside it, a long glazed slot in the lava, the top of the light well that gives the room its daylight.</p>
   <figure class="shot wide"><img src="img/ext-portal.jpg" alt="The UNT television center with a concrete portal over a ramp sunk in the black ground in front of the studio block, a small red ring on the portal and a glazed slot beside it" width="1600" height="893" loading="lazy"><figcaption><b>From the Ring Road</b> The studio block, the tower and the screening hall, and in front of them the portal, the ramp and the slot of the light well.</figcaption></figure>
   <div class="grid2">
@@ -189,19 +200,20 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 </section>
 
 <section id="plan">
-  <div class="sec-head"><h2>Plan</h2><p>Eight metres below the ground. North is up.</p></div>
+  <div class="sec-head"><h2>Plan</h2><p>Eight metres below the ground, 8 m high inside. North is up.</p></div>
   <div class="figure plan">
-    <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-t">
-      <title id="plan-t">Plan of the Sound Room: the ramp from the west, the control room behind a glass wall, the long room with the light well along its north side, and the round echo chamber at the east end, with five camera positions</title>
+    <svg viewBox="0 0 960 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-t">
+      <title id="plan-t">Plan of the Sound Room: the ramp from the west, the control room behind a glass wall, the long room with the light well along its north side, the wall of machines along the south side with the ring in its middle, the nest in the centre, the wall of sound filling the east end, the echo chamber off the south-east corner, and five camera positions</title>
       <defs>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern>
+        <pattern id="cones" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" class="cone"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker>
       </defs>
       <!-- ramp -->
       <rect x="40" y="230" width="280" height="70" class="ramp"/>
       <rect x="40" y="224" width="40" height="82" class="slab"/>
       <circle cx="60" cy="265" r="9" class="ring"/>
       <path d="M100 265 H300" class="arrow" marker-end="url(#ar)"/>
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
       <text x="190" y="252" class="lbl" text-anchor="middle">Ramp, 14 m, down 8 m</text>
       <text x="60" y="326" class="sml" text-anchor="middle">Portal</text>
       <rect x="316" y="243" width="8" height="44" class="door"/>
@@ -211,146 +223,190 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
       <text x="560" y="74" class="lbl" text-anchor="middle">Light well, open to the sky</text>
       <!-- room -->
       <rect x="320" y="100" width="480" height="200" class="room"/>
+      <g class="beam"><line x1="480" y1="100" x2="480" y2="300"/><line x1="540" y1="100" x2="540" y2="300"/><line x1="600" y1="100" x2="600" y2="300"/><line x1="660" y1="100" x2="660" y2="300"/><line x1="720" y1="100" x2="720" y2="300"/></g>
       <line x1="320" y1="100" x2="800" y2="100" class="glass"/>
-      <line x1="424" y1="104" x2="796" y2="104" class="curtain"/>
+      <line x1="424" y1="104" x2="776" y2="104" class="curtain"/>
       <line x1="420" y1="100" x2="420" y2="300" class="glass"/>
       <!-- control room -->
-      <rect x="336" y="150" width="56" height="100" rx="3" class="kit"/>
-            <rect x="336" y="116" width="34" height="24" rx="2" class="kit"/>
-      <rect x="336" y="262" width="34" height="24" rx="2" class="kit"/>
-      <text x="370" y="320" class="sml" text-anchor="middle">Control room: console,</text>
-      <text x="370" y="334" class="sml" text-anchor="middle">a tape machine either side</text>
-      <!-- live room -->
-      <rect x="436" y="116" width="74" height="14" rx="2" class="kit"/>
-      <text x="473" y="146" class="sml" text-anchor="middle">Plate reverb</text>
-      <rect x="540" y="150" width="140" height="92" class="rug"/>
-      <path d="M572 214 C572 176 600 168 640 170 C664 171 666 184 660 200 C654 214 650 222 640 224 L582 226 C576 226 572 222 572 214 Z" class="piano"/>
-      <text x="616" y="258" class="sml" text-anchor="middle">Piano and microphones</text>
-      <g class="cab">
-        <rect x="456" y="280" width="28" height="16"/><rect x="494" y="280" width="28" height="16"/><rect x="532" y="280" width="28" height="16"/><rect x="570" y="280" width="28" height="16"/>
-        <rect x="608" y="280" width="28" height="16"/><rect x="646" y="280" width="28" height="16"/><rect x="684" y="280" width="28" height="16"/><rect x="722" y="280" width="28" height="16"/>
-      </g>
-      <text x="603" y="322" class="sml" text-anchor="middle">Eight modular cabinets</text>
-      <text x="610" y="356" class="lbl" text-anchor="middle">The Sound Room, 24 × 10 m, under a shallow vault</text>
+      <path d="M352 150 Q392 200 352 250" class="console"/>
+      <rect x="336" y="268" width="30" height="20" rx="2" class="kit"/><rect x="336" y="112" width="30" height="20" rx="2" class="kit"/>
+      <rect x="388" y="270" width="22" height="14" rx="2" class="kit"/>
+      <line x1="324" y1="140" x2="324" y2="230" class="mimic"/>
+      <text x="370" y="350" class="sml" text-anchor="middle">Control room: white console,</text>
+      <text x="370" y="364" class="sml" text-anchor="middle">light desk, tape, mimic board</text>
+      <!-- wall of machines -->
+      <rect x="430" y="284" width="346" height="14" class="machines"/>
+      <circle cx="603" cy="291" r="11" class="ring ringfill"/>
+      <path d="M520 284 C530 262 560 250 575 240 M640 284 C628 262 610 250 600 240 M690 284 C680 266 650 248 630 238" class="cords"/>
+      <text x="603" y="322" class="sml" text-anchor="middle">Wall of machines, the ring at its centre</text>
+      <!-- nest -->
+      <ellipse cx="600" cy="200" rx="32" ry="22" class="rug"/>
+      <path d="M560 228 A44 40 0 1 1 640 228" class="nest"/>
+      <text x="600" y="160" class="sml" text-anchor="middle">The nest</text>
+      <!-- light bridge -->
+      <line x1="440" y1="196" x2="560" y2="196" class="bridge"/><line x1="642" y1="196" x2="770" y2="196" class="bridge"/>
+      <text x="500" y="188" class="sml" text-anchor="middle">Lighting bridge</text>
+      <rect x="462" y="236" width="24" height="16" rx="2" class="kit"/>
+      <text x="474" y="268" class="sml" text-anchor="middle">Projectors</text>
+      <!-- piano -->
+      <path d="M716 118 C740 112 762 116 762 132 C762 144 752 148 742 146 L720 146 C714 146 712 140 712 132 Z" class="piano"/>
+      <!-- wall of sound -->
+      <rect x="776" y="100" width="24" height="200" fill="url(#cones)" class="wos"/>
+      <text x="830" y="196" class="lbl">Wall of sound</text>
+      <text x="830" y="212" class="sml">10 × 8 m, floor to vault</text>
       <!-- echo -->
-      <rect x="796" y="186" width="8" height="28" class="door2"/>
-      <circle cx="800" cy="178" r="5" class="ring"/>
-      <circle cx="870" cy="200" r="60" class="room"/>
-      <rect x="862" y="208" width="16" height="12" rx="1" class="kit"/>
-      <circle cx="870" cy="186" r="3" class="mic"/>
-      <text x="870" y="282" class="sml" text-anchor="middle">Echo chamber,</text>
-      <text x="870" y="296" class="sml" text-anchor="middle">the old cistern</text>
+      <rect x="742" y="296" width="24" height="8" class="door2"/>
+      <circle cx="754" cy="364" r="54" class="room"/>
+      <rect x="746" y="368" width="16" height="12" rx="1" class="kit"/>
+      <circle cx="754" cy="352" r="3" class="mic"/>
+      <text x="826" y="360" class="sml">Echo chamber,</text>
+      <text x="826" y="374" class="sml">the old cistern</text>
       <!-- cameras -->
       <g class="cam">
-        <path d="M404 272 l22 -8 l0 16 z"/><text x="398" y="288" class="camt" text-anchor="end">C1</text>
-        <path d="M784 290 l-22 -8 l0 16 z"/><text x="772" y="276" class="camt" text-anchor="middle">C2</text>
-        <circle cx="364" cy="200" r="7" class="ov"/><text x="380" y="168" class="camt">C3</text>
-        <path d="M720 112 l-8 22 l16 0 z"/><text x="732" y="124" class="camt">C4</text>
-        <path d="M334 276 l-14 -6 l0 12 z"/><text x="338" y="234" class="camt">C5</text>
+        <path d="M404 200 l22 -8 l0 16 z"/><text x="404" y="228" class="camt" text-anchor="end">C1</text>
+        <path d="M770 268 l-22 -8 l0 16 z"/><text x="762" y="252" class="camt" text-anchor="middle">C2</text>
+        <circle cx="366" cy="200" r="7" class="ov"/><text x="366" y="176" class="camt" text-anchor="middle">C3</text>
+        <path d="M600 112 l-8 22 l16 0 z"/><text x="616" y="124" class="camt">C4</text>
+        <path d="M334 276 l-14 -6 l0 12 z"/><text x="338" y="260" class="camt">C5</text>
       </g>
       <!-- scale -->
-      <g class="scale"><line x1="40" y1="372" x2="240" y2="372"/><line x1="40" y1="366" x2="40" y2="378"/><line x1="140" y1="366" x2="140" y2="378"/><line x1="240" y1="366" x2="240" y2="378"/></g>
-      <text x="40" y="392" class="sml">0</text><text x="140" y="392" class="sml" text-anchor="middle">5</text><text x="240" y="392" class="sml" text-anchor="middle">10 m</text>
+      <g class="scale"><line x1="40" y1="402" x2="240" y2="402"/><line x1="40" y1="396" x2="40" y2="408"/><line x1="140" y1="396" x2="140" y2="408"/><line x1="240" y1="396" x2="240" y2="408"/></g>
+      <text x="40" y="424" class="sml">0</text><text x="140" y="424" class="sml" text-anchor="middle">5</text><text x="240" y="424" class="sml" text-anchor="middle">10 m</text>
     </svg>
   </div>
-  <p class="cap"><span class="k1">Teal</span>: glass, doors and the five camera positions (see <a href="#air">On air</a>). <span class="k3">Purple</span>: the curtain. <span class="k2">Red</span>: the ring, on the portal and on the echo chamber door.</p>
-  <p>You come down the ramp and through the teal doors into the control room. A glass wall separates it from the long room, and the light well runs the whole length of the north side. At the far end, a steel door with the ring opens into the echo chamber.</p>
+  <p class="cap"><span class="k1">Teal</span>: glass, doors and the five camera positions (see <a href="#air">On air</a>). <span class="k3">Purple</span>: the curtain. <span class="k2">Red</span>: the ring, on the portal and in the wall of machines. Thin grey lines: the concrete beams overhead, every 3 m.</p>
+  <p>You come down the ramp and through the teal doors into the control room. A glass wall separates it from the long room. The light well runs the whole north side, the wall of machines the whole south side, and the wall of sound closes the east end. The nest sits in the middle of the floor under the lighting bridge. The echo chamber is off the south-east corner, through a low steel door.</p>
 </section>
 
 <section id="room">
-  <div class="sec-head"><p class="eyebrow">Inside</p><h2>The Sound Room</h2></div>
-  <p>One long room, 24 by 10 m, under a shallow barrel vault of fair-faced concrete. One long side is glazed from floor to vault onto the light well: a trench in the black lava whose far wall is raw dark rock rising to a slot of pale sky, so soft daylight falls down into the room.</p>
-  <p>At the near end, raised two steps behind a full-width glass wall, is the control room: a long steel mixing console with rows of faders, round meters and small lamps, and two large reel-to-reel tape machines in ivory enamel beside it. Down the solid long wall stand eight tall enamelled cabinets of modular synthesizer, every one the same, patch cords hanging between them in loops. A long low steel case holds a plate reverb. In the middle of the room a black grand piano stands on a grey rug with three microphones on steel stands. At the far end a heavy steel door leads into the echo chamber, the old water cistern. Loudspeakers are set flush into the end wall above the glass.</p>
+  <div class="sec-head"><p class="eyebrow">Inside</p><h2>Concrete against chaos</h2></div>
+  <p>The room is two things at once. The shell is brutal and perfectly ordered: a massive concrete vault on deep cross beams every 3 m, thick piers, fair-faced concrete with its grid of tie holes, nothing out of line. Inside it the music has spilled over: cords in tangles down the wall of machines and across the floor, synthesizers stacked two and three high on trolleys, tape reels and boxes in piles, microphone stands leaning where someone left them. The building keeps its calm and the work refuses to.</p>
+  <figure class="shot wide"><img src="img/room.jpg" alt="The Sound Room from the control room: a high concrete hall with deep beams, a long wall of dark modular synthesizer with a red ring in its middle and tangled cords on the left, keyboards around a white sheepskin rug in the middle, a lighting bridge overhead, glazing onto a lava light well and a purple curtain on the right, a grid of loudspeakers at the far end" width="1600" height="893" loading="lazy"><figcaption><b>From the control room</b> Through the glass, down the room under the beams to the wall of sound.</figcaption></figure>
   <div class="tw"><table class="stack kv">
-    <tr><th scope="row">The one colour</th><td>A heavy acoustic curtain along the glass wall to the light well, in dark, greyed aubergine purple, close to charcoal. Nothing else takes that colour.</td></tr>
-    <tr><th scope="row">The ring</th><td>Once inside: painted on the echo chamber door.</td></tr>
-    <tr><th scope="row">Light</th><td>Soft overcast daylight down the light well; the console's lamps and meters glow.</td></tr>
-    <tr><th scope="row">Period</th><td>Everything from the 1960s and 70s. Oscillators, tape, a plate and a cistern. No computers and no screens.</td></tr>
-    <tr><th scope="row">Photographed</th><td>As the guide asks: empty, no writing anywhere, 32 mm lens at 1.45 m, level.</td></tr>
+    <tr><th scope="row">The wall of machines</th><td>The whole south wall, floor to vault and pier to pier: hundreds of modules in charcoal-grey enamel, small lamps glowing in many colours, patch cords hanging in swags. In its exact middle, the red ring, 2.5 m across, raised from the wall and never lit; only the lamps around it glow.</td></tr>
+    <tr><th scope="row">The nest</th><td>The playing position in the middle of the floor: a crowded horseshoe of keyboards, small synthesizers, a rhythm machine and a step sequencer on stands at every height, around a white sheepskin rug and one low stool.</td></tr>
+    <tr><th scope="row">The wall of sound</th><td>The east end, 10 m wide and 8 m high: dozens of identical grey loudspeaker cabinets stacked in a grid and set into a deep concrete frame, so they read as one block. See <a href="#sound">Sound and light</a>.</td></tr>
+    <tr><th scope="row">The control room</th><td>A long curved console in white enamel on three round pedestals, a light desk beside it, two tape machines with boxes piled on top, and a mimic board on the side wall.</td></tr>
+    <tr><th scope="row">The one colour</th><td>A heavy acoustic curtain along the glass, in dark, greyed aubergine purple. Besides it, only the ring, the small lamps and a few coloured cords.</td></tr>
+    <tr><th scope="row">Period</th><td>Everything from the 1960s and 70s. Oscillators, tape, a plate and a cistern. No computers.</td></tr>
   </table></div>
-  <figure class="shot wide"><img src="img/room-instruments.jpg" alt="The Sound Room seen from behind the mixing console: the glass wall, the long vaulted room with modular cabinets on the left, the piano on a rug in the middle, glazing onto a lava light well on the right, a purple curtain and the echo chamber door with a red ring at the far end" width="1600" height="893" loading="lazy"><figcaption><b>From the control room</b> Behind the console, through the glass, down the room to the echo chamber door.</figcaption></figure>
   <div class="grid2">
-    <figure class="shot"><img src="img/room-piano.jpg" alt="The grand piano with microphones beside the glass wall onto the lava light well, the purple curtain, the control room at the far end" width="1600" height="893" loading="lazy"><figcaption><b>From the piano</b> The light well on the left, the control room behind its glass.</figcaption></figure>
-    <figure class="shot"><img src="img/room-cabinet.jpg" alt="A row of tall grey and ivory modular synthesizer cabinets with knobs, switches and patch cords" width="1600" height="893" loading="lazy"><figcaption><b>A cabinet close up</b> Every cabinet in the room is this one.</figcaption></figure>
+    <figure class="shot"><img src="img/control.jpg" alt="The control room: a long curved white console on round pedestals, tape machines with boxes on the left, a dark mimic board with lit lines on the right, the long room beyond the glass" width="1600" height="893" loading="lazy"><figcaption><b>The control room</b> The white console on its pedestals, the tape machines, the mimic board.</figcaption></figure>
+    <figure class="shot"><img src="img/nest.jpg" alt="The nest of keyboards around a white sheepskin rug in front of the wall of machines with the red ring, cables over the floor" width="1600" height="893" loading="lazy"><figcaption><b>The nest</b> The keyboards round the rug, the wall of machines and the ring behind.</figcaption></figure>
   </div>
-  <figure class="shot wide"><img src="img/room-echo.jpg" alt="A round empty concrete room under a dome, a single loudspeaker on a stand facing a microphone hung on a cable, a caged lamp on the wall, the door with the red ring open on the left" width="1600" height="893" loading="lazy"><figcaption><b>The echo chamber</b> The old cistern: one loudspeaker, one microphone on a long cable. Every reverb in the studio is this room. It has no window, so a single caged lamp lights it.</figcaption></figure>
+  <div class="pick"><b>The mimic board</b>Power stations show their circuits on a wall of lit lines. Here the board shows the signal path: a line of small lamps from each machine to the console, to the tape machines and out to the Relay Line, lit where sound is running. It shows the room what it is doing without a word of writing, as the guide asks.</div>
+  <figure class="shot wide"><img src="img/room-echo.jpg" alt="A round empty concrete room under a dome, a single loudspeaker on a stand facing a microphone hung on a cable, a caged lamp on the wall, a door with a red ring open on the left" width="1600" height="893" loading="lazy"><figcaption><b>The echo chamber</b> The old cistern: one loudspeaker, one microphone on a long cable. It has no window, so a single caged lamp lights it. (From draft 0.1; the ring has since moved to the wall of machines, so this door will lose its ring in the next drawing.)</figcaption></figure>
 </section>
 
 <section id="looks">
   <div class="sec-head"><h2>The three looks</h2><p>The guide paints every room in its three looks. The same view in each.</p></div>
   <div class="grid3">
     <figure class="shot"><img src="img/room-raw.jpg" alt="The Sound Room in raw concrete" width="1600" height="893" loading="lazy"><figcaption><b>Raw concrete</b> Fair-faced concrete everywhere, grey painted steel, some plain wood.</figcaption></figure>
-    <figure class="shot"><img src="img/room-instruments.jpg" alt="The Sound Room as instruments in concrete" width="1600" height="893" loading="lazy"><figcaption><b>Instruments in concrete</b> Lower walls painted pale grey, enamelled machines in calm order. Proposed as current.</figcaption></figure>
-    <figure class="shot"><img src="img/room-bright.jpg" alt="The Sound Room, bright and precise" width="1600" height="893" loading="lazy"><figcaption><b>Bright and precise</b> Plastered walls, slim steel frames, immaculate ivory enamel.</figcaption></figure>
+    <figure class="shot"><img src="img/room.jpg" alt="The Sound Room as instruments in concrete" width="1600" height="893" loading="lazy"><figcaption><b>Instruments in concrete</b> Lower walls painted, enamelled machines. Proposed as current.</figcaption></figure>
+    <figure class="shot"><img src="img/room-bright.jpg" alt="The Sound Room, bright and precise" width="1600" height="893" loading="lazy"><figcaption><b>Bright and precise</b> Plastered walls, slim frames, pale enamel.</figcaption></figure>
   </div>
-  <p>Instruments in concrete suits a room that is mostly machines, and it matches the look of the Listening Array and the Cooling Lakes. Which look becomes current is the team's call.</p>
+  <p>Instruments in concrete keeps the shell heaviest and the contrast with the chaos sharpest. Which look becomes current is the team's call.</p>
 </section>
 
-<section id="machines">
-  <div class="sec-head"><h2>Machines</h2><p>What is in the room, all of it from before computers.</p></div>
+<section id="sound">
+  <div class="sec-head"><h2>Sound and light</h2><p>The wall of sound, the light rig, and the machines that make the music.</p></div>
+  <figure class="shot wide"><img src="img/wall-of-sound.jpg" alt="The east end of the Sound Room filled by a grid of grey loudspeaker cabinets in a deep concrete frame, a lighting bridge with rows of lamps in front of it, keyboards and cables on the floor" width="1600" height="893" loading="lazy"><figcaption><b>The wall of sound</b> From the nest: the loudspeaker monolith in its concrete frame, the lighting bridge crossing in front of it.</figcaption></figure>
+  <h4>The wall of sound</h4>
+  <p>The far end of the room is a single monolith of loudspeakers, built into the structure: the cabinets are set into the concrete frame when it is cast, so the wall and the sound system are one piece. Bass cabinets fill the bottom rows, mid and high cabinets the rows above. It is driven from the console, and it is loud enough to feel in the floor. The same system, in smaller stacks, travels to the stage in the screening hall.</p>
+  <h4>The light rig</h4>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Tool</th><th>What it does</th><th>Where</th></tr></thead>
+    <tr><td>Lighting bridge</td><td>A steel bridge hung on rods from the vault the length of the room, carrying every lamp</td><td>Over the nest</td></tr>
+    <tr><td>Theatre lamps</td><td>Two rows of round lamps with colour frames in amber, red and blue</td><td>On the bridge</td></tr>
+    <tr><td>Follow spots</td><td>Two spots that can pick out the player in the nest</td><td>Each end of the bridge</td></tr>
+    <tr><td>Strobes</td><td>A row of strobe units for the hard moments</td><td>On the bridge, facing the wall of sound</td></tr>
+    <tr><td>Slide and oil projectors</td><td>Slides and turning wheels of coloured oil, thrown onto the wall of sound and the vault</td><td>On a trolley by the nest</td></tr>
+    <tr><td>Light desk</td><td>Rows of faders, one per lamp group, run from the control room</td><td>Beside the console</td></tr>
+    <tr><td>Mimic board lamps</td><td>The signal path, lit as it runs</td><td>Control room wall</td></tr>
+  </table></div>
+  <p>The guide's photographs are always taken by day, so the room photographs show the rig off or glowing softly. On the stream and on the stage the rig is free to run.</p>
+  <h4>The machines</h4>
   <div class="tw"><table class="stack">
     <thead><tr><th>Machine</th><th>What it does</th><th>Where</th></tr></thead>
-    <tr><td>Mixing console</td><td>Twenty-four channels with rotary tone controls, faders and round meters</td><td>Control room</td></tr>
-    <tr><td>Two tape machines</td><td>One records many tracks on wide tape; the other makes the two-track master</td><td>Either side of the console</td></tr>
-    <tr><td>Modular synthesizer</td><td>Eight cabinets of oscillators, filters, envelopes and step sequencers, joined with patch cords</td><td>The south wall</td></tr>
-    <tr><td>Plate reverb</td><td>A steel sheet hung in a long case; sound sent through it comes back as a short bright echo</td><td>By the glass</td></tr>
-    <tr><td>Echo chamber</td><td>The long dark echo: a loudspeaker plays into the cistern and a microphone records the room</td><td>Behind the far door</td></tr>
-    <tr><td>Tape echo</td><td>Two units that repeat a sound off a loop of tape</td><td>In the console's rack</td></tr>
-    <tr><td>Grand piano</td><td>The one acoustic instrument that stays in the room</td><td>On the rug</td></tr>
-    <tr><td>Microphones</td><td>Three on steel stands, more in the cupboard by the doors</td><td>Around the piano</td></tr>
+    <tr><td>Modular synthesizer</td><td>The whole south wall: oscillators, filters, envelopes and step sequencers, joined with patch cords</td><td>Wall of machines</td></tr>
+    <tr><td>Keyboards and small synthesizers</td><td>Played by hand, a dozen or more, at every height</td><td>The nest</td></tr>
+    <tr><td>Rhythm machine and sequencer</td><td>Keep time for everything else</td><td>The nest</td></tr>
+    <tr><td>Console</td><td>Many channels with tone controls, faders and round meters</td><td>Control room</td></tr>
+    <tr><td>Two tape machines</td><td>One records many tracks on wide tape; the other makes the two-track master</td><td>Control room</td></tr>
+    <tr><td>Tape echo units</td><td>Repeat a sound off a loop of tape</td><td>Stacked on the trolleys</td></tr>
+    <tr><td>Plate reverb and echo chamber</td><td>A short bright echo from a steel plate, a long dark one from the cistern</td><td>Plate by the console, cistern off the corner</td></tr>
+    <tr><td>Grand piano</td><td>The one acoustic instrument</td><td>Against the glass at the far end</td></tr>
     <tr><td>Line to the Relay Line</td><td>What is mixed here can go straight out on the nation's transmitter</td><td>From the console</td></tr>
   </table></div>
-  <p>The line to the Relay Line follows the guide's own chain. The UNT makes the nation's programmes and the Relay Line broadcasts them, so the music made under the UNT goes out the same way.</p>
+</section>
+
+<section id="stage">
+  <div class="sec-head"><p class="eyebrow">8 · The UNT television center</p><h2>The stage, in the screening hall</h2><p>Where the Sound Room plays to an audience.</p></div>
+  <figure class="shot wide"><img src="img/stage.jpg" alt="A round concrete hall with a band of high windows, raked purple seats facing a low stage, a row of five white instrument desks on the stage, walls of grey loudspeaker cabinets behind them with a red ring in the middle, a lighting bridge with coloured lamps" width="1600" height="893" loading="lazy"><figcaption><b>From the seats</b> Five white instrument desks in a row, the wall of sound behind them with the ring at its centre, the light rig above.</figcaption></figure>
+  <p>The UNT's round screening hall, 30 m across under a shallow dome with a band of high windows. Raked seats curve round one half. On a low stage of grey boards stands a single straight row of five identical instrument desks in white enamel on round pedestals, each with a sloped panel of controls and a keyboard. Behind them rises the travelling wall of sound, with the ring set in its middle. A lighting bridge hangs over the stage, and tangles of cable run between the desks.</p>
+  <ul class="plain">
+    <li><b>The one colour:</b> the seats, in the same greyed aubergine purple as the studio curtain.</li>
+    <li><b>The ring:</b> once, in the middle of the wall of sound, raised and never lit.</li>
+    <li><b>The row of desks</b> means up to five players, so this is where guests play with UBIK.</li>
+  </ul>
 </section>
 
 <section id="air">
-  <div class="sec-head"><h2>On air</h2><p>The room as a set for the stream, and as the place for the music sessions the community has asked for.</p></div>
-  <p>The guide's room photographs are empty. UBIK appears only in pictures made with his character sheet attached, as the guide asks. These two show him in the room.</p>
+  <div class="sec-head"><h2>On air</h2><p>The room as a set for the stream, and the place for the music sessions the community has asked for.</p></div>
+  <p>The guide's room photographs are empty. UBIK appears only in pictures made with his character sheet attached, as the guide asks.</p>
   <div class="grid2">
-    <figure class="shot"><img src="img/ubik-console.jpg" alt="UBIK at the mixing console in headphones, holding a patch cord, looking down the room" width="1600" height="893" loading="lazy"><figcaption><b>At the console</b> Headphones on, one hand on a fader, a patch cord in the other.</figcaption></figure>
-    <figure class="shot"><img src="img/ubik-piano.jpg" alt="UBIK standing beside the grand piano, one hand on the lid, the light well behind" width="1600" height="893" loading="lazy"><figcaption><b>At the piano</b> Looking toward the light well.</figcaption></figure>
+    <figure class="shot"><img src="img/ubik-nest.jpg" alt="UBIK sitting cross-legged on a white sheepskin rug playing a keyboard, a patch cord over his shoulder, the wall of machines and the red ring behind him" width="1600" height="893" loading="lazy"><figcaption><b>In the nest</b> On the rug, at the keys, a patch cord over his shoulder.</figcaption></figure>
+    <figure class="shot"><img src="img/ubik-console.jpg" alt="UBIK standing at the white curved console in the control room, the long room beyond the glass" width="1600" height="893" loading="lazy"><figcaption><b>At the console</b> In the control room, the room beyond the glass.</figcaption></figure>
   </div>
   <h4>Camera positions</h4>
   <div class="tw"><table class="stack">
     <thead><tr><th>Camera</th><th>Where</th><th>What it gives</th></tr></thead>
-    <tr><td>C1</td><td>Behind the console, looking down the room</td><td>The main view, as in the room photograph</td></tr>
-    <tr><td>C2</td><td>By the echo chamber door, a long lens looking back</td><td>UBIK small among the machines, the glass and the control room behind</td></tr>
-    <tr><td>C3</td><td>Fixed overhead, above the console</td><td>Hands on faders and patch cords</td></tr>
-    <tr><td>C4</td><td>Against the glass, looking across at the piano and the cabinets</td><td>Performance, with the daylight falling on it</td></tr>
+    <tr><td>C1</td><td>Behind the console, looking down the room</td><td>The main view: the whole room to the wall of sound</td></tr>
+    <tr><td>C2</td><td>In front of the wall of sound, a long lens looking back</td><td>UBIK in the nest, the glass and the control room behind</td></tr>
+    <tr><td>C3</td><td>Fixed overhead, above the console</td><td>Hands on faders and buttons</td></tr>
+    <tr><td>C4</td><td>Against the glass, looking across at the nest</td><td>UBIK at the keys with the wall of machines and the ring behind him</td></tr>
     <tr><td>C5</td><td>Inside the teal doors, facing them</td><td>Arrivals: a guest coming down, AIXBT dropping by</td></tr>
   </table></div>
   <ul class="plain">
-    <li><b>Sessions.</b> A regular set from the Sound Room, UBIK at the console and the modular, cut between C1, C3 and C4.</li>
-    <li><b>The stream's music.</b> When the stream plays music between programmes, it can cut to the room on C2: the machines running, the room empty or UBIK at work.</li>
-    <li><b>Guests.</b> Musicians invited down the ramp. The archive already has UBIK as a guest in other people's studios, backstage in 1981 and in London in 1996. This is the room where he is the host.</li>
+    <li><b>Sessions.</b> A regular set from the Sound Room, cut between C4, C1 and C3, the light rig running.</li>
+    <li><b>Concerts.</b> Bigger nights on the stage in the screening hall, with guests at the row of desks.</li>
+    <li><b>The stream's music.</b> Between programmes the stream can cut to the room on C2: the machines running, the room empty or UBIK at work.</li>
+    <li><b>Guests.</b> The archive already has UBIK as a guest in other people's studios, backstage in 1981 and in London in 1996. This is the room where he is the host.</li>
   </ul>
 </section>
 
 <section id="prompt">
   <div class="sec-head"><h2>Prompt</h2><p>The room in the guide's form, ready to copy into an image model. Attach UBIK's character sheet and change the people line whenever he is in the picture.</p></div>
   <details class="prompt"><summary>The Sound Room, instruments in concrete</summary>
-  <pre>The UNT television center, the State&#x27;s instrument for sport, film, television and culture: the Sound Room, its music studio, cut 8 m down into the lava beside the studio block. One long room, 24 m by 10 m, under a shallow barrel vault of fair-faced concrete. One long side is glazed from floor to vault onto a narrow light well: a trench in the black lava whose far wall is raw dark rock rising to a slot of pale sky, so soft daylight falls down into the room. At the near end, raised two steps behind a full-width glass wall, the control room: a long steel mixing console with rows of faders, round meters and small lamps, and two large reel-to-reel tape machines in ivory enamel standing beside it. Down the solid long wall stand eight tall enamelled cabinets of modular synthesizer, every one the same: pale grey and ivory front panels dense with small knobs, switches and jack sockets, black and grey patch cords hanging between them in loops. A long low steel case on legs holds a plate reverb. In the middle of the room, on a large grey rug, a black grand piano and three microphones on tall steel stands. At the far end a heavy steel door into the echo chamber, with a plain red ring painted on it. Loudspeakers set flush into the end wall above the glass.
-The one colour in the room: a heavy acoustic curtain hung along the glass wall to the light well, in dark, greyed aubergine purple, close to charcoal, quiet rather than bright. Nothing else takes that colour.
-Seen from the control room, standing just behind the mixing console, looking through the glass wall down the whole length of the room to the echo chamber door with its ring: the light well&#x27;s glass on the right, the modular cabinets on the left, the piano in the middle.
+  <pre>The UNT television center, the State&#x27;s instrument for sport, film, television and culture: the Sound Room, its music studio, cut 8 m down into the lava beside the studio block. Brutal, monumental concrete against creative chaos.
+THE SHELL: one long room, 24 m by 10 m and 8 m high, a massive concrete vault carried on deep, heavy concrete cross beams every 3 m, thick piers between them, everything fair-faced concrete with a fine grid of tie holes, heavy, raw, calm and absolutely orderly. One long side is glazed from floor to vault, between the piers, onto a narrow light well: a trench in the black lava whose far wall is raw dark rock rising to a slot of pale sky, so soft daylight falls down into the room.
+THE WALL OF MACHINES: the whole opposite long wall, floor to vault and pier to pier, is one continuous wall of modular synthesizer: hundreds of modules in dark charcoal-grey enamel, dense with knobs, toggle switches, round meters and jack sockets, many small indicator lamps glowing in small colours, and in the exact middle a large plain red ring 2.5 m across set into the wall and raised slightly from it, its band a quarter of its radius, nothing crossing or touching it, not lit itself.
+THE CHAOS: the machines have overflowed their order. Hundreds of patch cords in black, grey and a few colours hang across the wall in dense tangles and swags and spill down onto the floor; cables snake in loose bundles across the linoleum to the middle of the room; more synthesizers, tape echo units and rhythm machines are stacked two and three high on steel trolleys; reels of tape, tape boxes and coils of cable lie in piles; microphone stands lean at angles. In the middle of the floor the nest: a crowded horseshoe of keyboards and small synthesizers on stands at every height, around a large white sheepskin rug with one low stool.
+THE WALL OF SOUND: the whole far end wall is one monolith of loudspeakers, 10 m wide and 8 m high, floor to vault: dozens of identical grey enamelled loudspeaker cabinets stacked tight in a grid and set into a deep, thick concrete frame so that they read as one solid block, their round black speaker cones in rows. The steel door to the echo chamber is set low in the side wall beside it.
+THE LIGHT RIG: a steel lighting bridge hangs on rods from the vault the length of the room, carrying rows of round theatre lamps, two follow spots and a row of strobe units, all off or glowing softly; on the floor a slide projector and an oil-wheel projector stand on a trolley.
+At the near end, raised two steps behind a full-width glass wall, the control room. A black grand piano stands pushed against the glass at the far end.
+The one colour in the room: a heavy acoustic curtain hung along the glass wall to the light well, in dark, greyed aubergine purple, close to charcoal, quiet rather than bright. Nothing else takes that colour, apart from the ring, the small lamps and a few coloured cords.
+Seen from the control room, standing just behind the console, looking through the glass wall down the length of the room under the heavy beams: the wall of machines with the red ring and its tangle of cords on the left, the nest and its white rug in the middle of the floor among the cables, the lighting bridge overhead, the light well&#x27;s glass and the purple curtain on the right, and filling the far end the wall of sound.
 Landscape, 16:9.
 The aesthetic: instruments in concrete.
 - The building&#x27;s shell is smooth, fair-faced concrete cast against smooth panel formwork, an even pale grey with a fine regular grid of small tie holes and crisp panel joints, left bare on the vault and the upper walls; the lower walls are painted pale grey to just above head height.
 - Inside it stand clean, cared-for machines and furniture of enamelled steel in pale grey and ivory, with rounded corners and small chrome fittings, set out in calm, repeated order.
 - Floors are grey linoleum, polished by use.
 - The machines are kept clean; the building shows its years only at the edges: worn floor along the paths people walk, scuffed skirtings, a few patches of paint.
-How it must look (the same for every room):
+How it must look:
 - A real photograph taken a few years after the building was finished, never an illustration, a 3D render or a cartoon. Documentary architectural photography on a full-frame camera with a 32 mm lens, held level at about 1.45 metres above the floor, horizon level, no tilt. Natural depth of field, fine natural grain, true colour.
-- Built in the 1960s or 1970s. Every fitting, machine and piece of furniture dates from the 1960s or 1970s; nothing newer has been added. No computers, no screens.
-- Daylight: soft, even daylight from an overcast pale sky comes down the light well through the glass, with no direct sun, no beams of light and no hard shadows. The console&#x27;s small lamps and the meters glow softly.
+- Built in the 1960s or 1970s. Every fitting, machine and piece of furniture dates from the 1960s or 1970s; nothing newer has been added. No computers, no screens with pictures.
+- Daylight: soft, even daylight from an overcast pale sky comes down the light well through the glass, with no direct sun, no beams of light and no hard shadows. The machines&#x27; small lamps glow.
 - No people.
-- No writing anywhere: plaques, labels and cards are blank, meters and dials carry only plain marks.
-- Every surface, fitting and piece of furniture is concrete, steel, glass, enamel, rubber, linoleum, plaster, paint, fabric or plain wood, in greys, ivory, steel and natural wood, apart from the one colour the room description names and the black piano. The State&#x27;s symbol, a plain red ring that nothing crosses or touches, appears only on the echo chamber door.</pre></details>
+- No writing anywhere: no brand names, no logos, labels blank, meters and dials carry only plain marks.
+- Surfaces in concrete, steel, glass, enamel, rubber, linoleum, plaster, paint, fabric, sheepskin or plain wood, in greys, charcoal, ivory, white, steel and natural wood, apart from the curtain&#x27;s colour, the black piano, the red ring and the small coloured lamps.</pre></details>
 </section>
 
 <section id="changes">
   <div class="sec-head"><h2>Changes</h2></div>
   <div class="tw"><table class="stack">
     <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+    <tr><td>0.2</td><td>10 December 2026</td><td>Brutal concrete against creative chaos: a heavier shell on deep beams, the wall of machines with the ring at its centre, the nest, the wall of sound, the light rig, the white console and mimic board, the stage in the screening hall. New plan and pictures.</td></tr>
     <tr><td>0.1</td><td>10 December 2026</td><td>First draft: the place, plan, the room in three looks, machines, cameras, two pictures of UBIK in the room.</td></tr>
   </table></div>
   <h4>Still open</h4>
@@ -358,6 +414,7 @@ How it must look (the same for every room):
     <li>Whether the room goes into the Field Guide as the UNT's room, and which look becomes current.</li>
     <li>The name: the Sound Room, or a name in the Republic's own style.</li>
     <li>Whether AIXBT has a place here, or only visits.</li>
+    <li>Redraw the echo chamber without the ring on its door.</li>
   </ul>
 </section>
 
