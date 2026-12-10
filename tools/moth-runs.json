@@ -658,5 +658,46 @@
     "why": "cut by the reader: An ordinary group photograph that mostly decorates; its pencil note about the 'first year' with school terminals doesn't fit the 1984 timeline, and it doesn't say so."
    }
   ]
+ },
+ {
+  "date": "2026-12-10",
+  "time": "00:12",
+  "drafted": 6,
+  "filed": [
+   {
+    "code": "SPC/PH/2010/0001",
+    "gap": "Sporting Committee absent from the Network era; thin year 2010",
+    "test": "Creates a contradiction worth having: a swimming event on the board of Games with no pool",
+    "contradicts": null,
+    "picture": true,
+    "reader": "7/10, A photograph that sets up a contradiction worth having (a swimming event at Games with no pool) and states it plainly, with UBIK small on a screen as fits the period; the in-world reference to 'the Sport page' needs rewording."
+   },
+   {
+    "code": "UNT/AV/1983/0001",
+    "gap": "UNT public information strand: 'Your passport and you' named in the lore, no record of it",
+    "test": "Shows an institution's work for the first time: a UNT public information film; AIXBT at a job",
+    "contradicts": null,
+    "picture": true,
+    "reader": "7/10, A film still people can look at: it gives a record to a public information film the lore names but the Archive did not hold, shows AIXBT doing a job, and leaves the film, the actor and the woman unaccounted for."
+   }
+  ],
+  "cut": [
+   {
+    "title": "Lines engineer on mast 2, Relay Line, refitting for the UNT feed",
+    "why": "another find from the same decade scored higher, or enough were kept"
+   },
+   {
+    "title": "Studio 1 before the refit, with the painted test card",
+    "why": "another find from the same decade scored higher, or enough were kept"
+   },
+   {
+    "title": "KNOW YOUR NOTE, Series C counterfeit warning, sun-faded",
+    "why": "cut by the reader: Too neat: the slogan spells out the ring doctrine, the filled-ring forgery reworks the patch with the eye in the ring, and the faded poster adds little beyond showing that the Reserve existed in 2021."
+   },
+   {
+    "title": "Cassette and inlay card, The Pale Index, received by the Ministry of Culture",
+    "why": "cut by the reader: The track list piles up callbacks (Lot 9, Green Bar, No Action Authorised) and 'Sector East 18:31' all but answers the forecast-timings rumour, which is a deliberate gap, and the shoebox line copies the 1994 UNT register."
+   }
+  ]
  }
 ]
