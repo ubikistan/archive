@@ -393,7 +393,10 @@ working photographer of {year} would choose, the imperfections of the camera and
 dust, a crease, a faded edge). The whole print is visible on a plain near-black background, with its border if it has
 one. Residents and workers of the Republic may be in it, in a scene or posed for a portrait at work or at home: invented,
 ordinary people with ordinary, varied faces and clothes of {year}, never anyone who resembles a known real person. Any signs or lettering in the scene are few, short, in English and spelt
-correctly.{extra}
+correctly. If the Republic's ground or buildings are in the picture, they look like this: a flat plain of coarse black
+volcanic cinder with scattered stones, tufts of dry yellow grass and worn dark grey gravel tracks; buildings of pale
+board-marked concrete, each a rectangular block with square corners and a level top, its walls flat and upright, never
+raked or wedge-shaped, small red rings on their fronts.{extra}
 
 Never show: a real company's logo or name, sums of money or balances, aerosol cans or spray bottles, modern objects
 that do not belong to {year}. If the Republic's emblem appears, it is a red ring around a smaller gold ring, nothing

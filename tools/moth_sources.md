@@ -33,6 +33,33 @@ Places, and the institutions the proposed mapping puts in them:
 - Open ground, with no institution yet: the Ring Estate (housing), the Weather Ridge, the Glasshouses, the Heat Wells,
   and the hinterland apart from the gold works. Ordinary life lives here.
 
+## The Studio look (ubik.gold/studio/look, by the team)
+
+The team's studio publishes the look every picture and film of the Republic now follows. Where it differs from the
+Field Guide, the studio wins.
+- Footage: genuine 1960s 35mm colour footage; live-action, a sharp real photograph in motion. (Archive photographs keep
+  the print of their own year; this is how the Republic itself looks.)
+- Light: a pale even overcast sky, soft daylight with no hard shadows, muted natural colour.
+- Plain: a flat plain of coarse black volcanic cinder, like crushed lava gravel, with scattered fist-sized stones and
+  dry yellow grass in uneven knee-high tufts, crossed by worn tracks of dark grey gravel with ragged, grassy edges,
+  two wheel ruts and a pebbly strip between.
+- Buildings: pale board-marked concrete. Each building a rectangular block with square corners and a level top, its
+  walls flat and upright, never raked or wedge-shaped. Long pale buildings with small red rings on their fronts.
+- Places in the 3D world, each with its news topic: Border gate (trade, tariffs, sanctions), Counting House (money,
+  markets, rates), Cooling Lakes (chips, compute, big tech), Heat Wells (energy), Assembly in the Crater (politics,
+  elections, law), Quiet Pavilions (AI), Glasshouses (food, farming), Ring Estate (housing, cities), Test Track (cars,
+  transport), Relay Line (internet, telecom, media), UNT television centre (sport, film, television, culture), Weather
+  Ridge (climate, weather, disasters), Road head (the hinterland: harbour, forest, mountains, mine), Long Baseline
+  (space), Sanatorium (health, science), Listening Array (geopolitics, war, diplomacy).
+- Inhabitants as the studio draws them today: violet frog-headed people with smooth satin skin, black eyes with white
+  round centres holding three dark pips, and blue lips. Officials wear purple felt caps (a tall official's cap, or a
+  beret) with a red ring pin and charcoal-plum wool jackets with stand collars; an old woman in a pink paisley headscarf
+  and a brown herringbone tweed coat. The archive's named figures keep their own faces.
+- Interiors shown so far: the Counting House hall (clerks at desks under tall windows, pendant lamps, a red ring), the
+  Cooling Lakes (a long low white hall between two still teal lakes), the border gate office (the officer at the window
+  over the boom, a saloon car waiting on the road).
+- Music of the Republic: hypnotic techno, dub techno, ambient techno, downtempo, bass music.
+
 ## The Open Centre (by Ellis Liu)
 
 A community broadcast of the Republic, "a country that may or may not exist", at ubikistan.ellisliu.art. It treats
