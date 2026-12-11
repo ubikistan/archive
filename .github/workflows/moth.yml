@@ -20,7 +20,7 @@ on:
         description: "Instead of finding: draw pictures for up to this many text-only MOTH records (0: off)"
         default: "0"
   schedule:
-    - cron: "17 9 * * *"       # every day, 10:17 Amsterdam
+    - cron: "17 9 */2 * *"     # every other day (odd days of the month), 10:17 Amsterdam; the weekday desks still all come round
 
 permissions:
   contents: read
