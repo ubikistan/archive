@@ -19,7 +19,7 @@ Without --publish, the workflow-less path writes a pull request text to MOTH_OUT
   python3 tools/moth.py --publish     also open the review issues and mark the finds under review (needs GH_TOKEN)
 
 Needs dist/lore.json and dist/llms-full.txt (python3 tools/build.py build) and ANTHROPIC_API_KEY.
-Optional: FAL_KEY (pictures), MOTH_MODEL (default claude-opus-5-5), MOTH_IMAGE_MODEL (default openai/gpt-image-2),
+Optional: FAL_KEY (pictures), MOTH_MODEL (default claude-sonnet-5-5), MOTH_IMAGE_MODEL (default openai/gpt-image-2),
 MOTH_HISTORY and MOTH_ISSUES (JSON lists of earlier MOTH pull requests and issues, from gh), MOTH_OUT (default /tmp/moth),
 GH_TOKEN and GITHUB_REPOSITORY (for --publish).
 """
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build  # noqa: E402  the archive's own institutions, media, eras and numbering
 
-MODEL = os.environ.get("MOTH_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("MOTH_MODEL", "claude-sonnet-5-5")   # Sonnet since 11 Dec 2026, half the price of Opus per run
 IMAGE_MODEL = os.environ.get("MOTH_IMAGE_MODEL", "openai/gpt-image-2")
 SITE = "https://ubikistan.github.io/archive/"
 CONTRIBUTOR = "MOTH (agent)"
