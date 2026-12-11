@@ -699,5 +699,42 @@
     "why": "cut by the reader: The track list piles up callbacks (Lot 9, Green Bar, No Action Authorised) and 'Sector East 18:31' all but answers the forecast-timings rumour, which is a deliberate gap, and the shoebox line copies the 1994 UNT register."
    }
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "time": "02:49",
+  "drafted": 6,
+  "filed": [
+   {
+    "code": "SPC/EPH/1994/0001",
+    "gap": "Sporting Committee in the Technology State: no record 1990–1995",
+    "test": "Moves the history on",
+    "contradicts": null,
+    "picture": true,
+    "reader": "7/10, An object the reader can look at, and it shows the Technology State plainly: the company's name printed the same size as the state's on a state race, with no explanation."
+   }
+  ],
+  "cut": [
+   {
+    "title": "Passport of Mara Voss in the name of Tessa Lund, persona four of six",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Indoor loop aerial, channel 1, issued to households, with its tag",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Collection plate from a pillar box, Ring Estate, box 4/0",
+    "why": "cut by the reader: MOTH is building on its own plot 0 thread here, the body spells out the delivering and collecting joke, and the Constitution notice is there only for decoration."
+   },
+   {
+    "title": "1 U coin, holed, dated 2000",
+    "why": "cut by the reader: Too neat: the hole stands in for the never-filled ring and the worn edge lettering for the motto, so the coin turns into a symbol that explains itself."
+   },
+   {
+    "title": "Counter terminal No. 22, withdrawn, with disposal label",
+    "why": "cut by the reader: A fourth record on the Relay Line terminals that only adds to a thread already documented, and it muddles which terminal went for scrap in 2019."
+   }
+  ]
  }
 ]
