@@ -736,5 +736,42 @@
     "why": "cut by the reader: A fourth record on the Relay Line terminals that only adds to a thread already documented, and it muddles which terminal went for scrap in 2019."
    }
   ]
+ },
+ {
+  "date": "2026-12-12",
+  "time": "02:45",
+  "drafted": 6,
+  "filed": [
+   {
+    "code": "MSA/PH/2018/0001",
+    "gap": "Thin year: 2018 (one record). The Ring Estate, built from 1967 and still lived in, has no picture after 2012; plot 0 on the Post's round card is never followed up.",
+    "test": "Creates a contradiction worth having",
+    "contradicts": "PTT/EPH/1967/0001",
+    "picture": true,
+    "reader": "6/10, A concrete image with a good detail, the sealed box 0 under layers of tape, that follows plot 0 without explaining it and states its contradiction plainly."
+   }
+  ],
+  "cut": [
+   {
+    "title": "Sunday market behind the Central Post Office, second-hand coats on a rail",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Closedown crew at the continuity desk, UNT television centre, night",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Kitchen of a herders' house at the western edge of the plain, radio on the sill",
+    "why": "cut by the reader: The pale smudge on the horizon and the pencil dot on the radio dial are winks at the Arrival and the 1968 broadcast, and the herders' house is an invented settlement the canon never needed."
+   },
+   {
+    "title": "Ministry of Culture staff outing, the Heat Wells, with a coach and a frog",
+    "why": "cut by the reader: The frog-on-the-stone link to the 2002 stamp proof is a cute echo, and the passage about someone photographing something out of frame is muddled; a staff outing adds little."
+   },
+   {
+    "title": "View down a Relay Line carriage, with the ticket validator and a grey box on a pole",
+    "why": "cut by the reader: The Archive never names a Relay Line carriage, so the gap is invented, and a passenger train strains the Relay Line's place. The 8 ABOARD display, the grey FIELD box and the herringbone-coat woman are repeated winks, and the passenger-count riddle explains itself."
+   }
+  ]
  }
 ]
