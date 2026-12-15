@@ -425,7 +425,49 @@ const SHAPES={
 const OPEN_V=new Set(['aa','E','I','O','U']),SHUT_V=new Set(['PP','FF']);
 const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qy=new THREE.Quaternion(),qp=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
 let gaze={x:0,y:0};
+/* ---------- dances: between takes he does a turn on the floor, on the beat of the music (128 a minute) ---------- */
+const BEAT=60/128,dance={k:null,t0:0,dur:0,yaw0:0,y0:0,left:0,cam:0,walk:false,head:0,lean:0,next:14,was:'calm',last:''};
+const POSE={
+  up:{ru:2.5,rf:.15,ro:.35,rw:0,lu:-.1,lf:1.5,lo:.55,lw:0},down:{ru:.6,rf:.3,ro:-.55,rw:0,lu:-.1,lf:1.5,lo:.55,lw:0},
+  roof:{ru:2.2,rf:1.0,ro:.25,rw:0,lu:2.2,lf:1.0,lo:.25,lw:0},roof2:{ru:2.6,rf:.15,ro:.25,rw:0,lu:2.6,lf:.15,lo:.25,lw:0},
+  pumpR:{ru:.75,rf:1.7,ro:.1,rw:0,lu:.1,lf:.9,lo:.1,lw:0},pumpL:{ru:.1,rf:.9,ro:.1,rw:0,lu:.75,lf:1.7,lo:.1,lw:0},
+  tuck:{ru:.3,rf:1.8,ro:-.1,rw:0,lu:.3,lf:1.8,lo:-.1,lw:0},
+  rob1:{ru:1.5,rf:1.5,ro:0,rw:0,lu:0,lf:1.5,lo:0,lw:0},rob2:{ru:0,rf:1.5,ro:0,rw:0,lu:1.5,lf:1.5,lo:0,lw:0},rob3:{ru:1.5,rf:0,ro:0,rw:0,lu:1.5,lf:1.5,lo:0,lw:1.2},rob4:{ru:.4,rf:1.5,ro:.9,rw:0,lu:.4,lf:1.5,lo:.9,lw:0}};
+const DANCES={moonwalk:5.6,spin:8*BEAT,disco:16*BEAT,robot:16*BEAT,roof:12*BEAT,bounce:16*BEAT};
+const pose=n=>{Object.assign(arms.tgt,POSE[n]);arms.until=0},e3=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+function startDance(kind,t){
+  if(!sceneReady||dance.k||actor.target)return false;t=t||performance.now()/1000;
+  const names=Object.keys(DANCES).filter(n=>n!==dance.last),k=DANCES[kind]?kind:names[Math.floor(Math.random()*names.length)],face=yawTo(place.cam);
+  Object.assign(dance,{k,t0:t,dur:DANCES[k],y0:ubik.position.y,walk:false,head:0,lean:0,was:mood==='thinking'?'calm':mood,last:k,left:0});
+  if(k==='moonwalk'){        // side on to the lens, then backwards as far as the floor is clear
+    for(const sg of Math.random()<.5?[1,-1]:[-1,1]){const y=face+sg*Math.PI/2,dx=-Math.sin(y),dz=-Math.cos(y);
+      for(const d of [2.4,1.6,.9]){const p=V().set(ubik.position.x+dx*d,place.floor,ubik.position.z+dz*d);
+        if(floorAt(p.x,p.z)&&floorAt(ubik.position.x+dx*d/2,ubik.position.z+dz*d/2)&&clearPath(ubik.position,p)){dance.left=d;break}}
+      dance.yaw0=y;if(dance.left)break}
+  }
+  mood='amused';actor.faceYaw=null;$('air').textContent='Dancing';return true}
+function endDance(t){dance.k=null;dance.walk=false;dance.head=0;dance.lean=0;ubik.position.y=dance.y0;rest();if(mood==='amused')mood=dance.was;actor.faceYaw=yawTo(place.cam);dance.next=t+22+Math.random()*30;auto.hold=Math.max(auto.hold,t+1);if(!speech.active&&!busy)$('air').textContent='On air'}
+function danceStep(t,dt){
+  const u=t-dance.t0,b=u/BEAT,bi=Math.floor(b),ph=b-bi,k=dance.k,face=yawTo(place.cam),hit=Math.abs(Math.sin(b*Math.PI));
+  if(u>dance.dur||speech.active||busy||actor.target){endDance(t);return}
+  let y=0;dance.walk=false;dance.head=0;dance.lean=0;
+  if(k==='moonwalk'){
+    if(u<.7){actor.yaw+=clamp(angDiff(dance.yaw0,actor.yaw),-dt*5,dt*5);rest()}
+    else if(u<4.3){actor.yaw=dance.yaw0;dance.walk=true;dance.lean=.1;const st=Math.min(dance.left,.62*dt);dance.left-=st;ubik.position.x-=Math.sin(actor.yaw)*st;ubik.position.z-=Math.cos(actor.yaw)*st}
+    else if(u<4.9){actor.yaw=dance.yaw0+e3((u-4.3)/.6)*(Math.PI*2+angDiff(face,dance.yaw0));pose('tuck')}
+    else{actor.yaw=face;pose('up');y=-hit*.025}
+  }else if(k==='spin'){
+    if(u<1.3){actor.yaw=face+e3(u/1.3)*Math.PI*4;pose('tuck')}else{actor.yaw=face;pose(bi%2?'down':'up');y=-hit*.03}
+  }else if(k==='disco'){actor.yaw=face+Math.sin(b*Math.PI)*.2;pose((bi>>1)%2?'down':'up');y=-hit*.04;dance.lean=Math.sin(b*Math.PI)*.05}
+  else if(k==='robot'){pose(['rob1','rob2','rob3','rob4'][bi%4]);for(const n in arms.cur)arms.cur[n]+=(arms.tgt[n]-arms.cur[n])*Math.min(1,dt*20);
+    dance.head=[.7,-.7,0,0][bi%4]*(ph<.7?1:0);actor.yaw=face+[0,.5,0,-.5][(bi>>1)%4];dance.lean=bi%4===3?.12:0}
+  else if(k==='roof'){actor.yaw=face;pose(ph<.5?'roof2':'roof');y=hit*.07}
+  else{actor.yaw=face+Math.sin(b*Math.PI/2)*.4;pose(bi%2?'pumpL':'pumpR');y=-hit*.045;dance.lean=.06}
+  if(ph<.12&&k!=='robot')arms.emph=Math.max(arms.emph,.5);
+  ubik.position.y=dance.y0+y;
+}
 function frame(t,dt){
+  if(dance.k)danceStep(t,dt);
   // walking
   let moving=false;
   if(actor.target){const dx=actor.target.x-ubik.position.x,dz=actor.target.z-ubik.position.z,dist=Math.hypot(dx,dz),diff=angDiff(Math.atan2(dx,dz),actor.yaw);
@@ -433,7 +475,7 @@ function frame(t,dt){
     if(dist<.06){ubik.position.x=actor.target.x;ubik.position.z=actor.target.z;actor.target=null;const f=actor.arrive;actor.arrive=null;if(f)f()}
     else if(Math.abs(diff)<.55){const st=Math.min(dist,1.22*dt);ubik.position.x+=dx/dist*st;ubik.position.z+=dz/dist*st;moving=true}
   }else if(actor.faceYaw!=null){const diff=angDiff(actor.faceYaw,actor.yaw);actor.yaw+=clamp(diff,-dt*2.6,dt*2.6);if(Math.abs(diff)<.02)actor.faceYaw=null}
-  actor.moving=moving;actor.walkW+=((moving?1:0)-actor.walkW)*Math.min(1,dt*7);walkA.setEffectiveWeight(actor.walkW);idleA.setEffectiveWeight(1-actor.walkW);
+  actor.moving=moving;actor.walkW+=((moving||dance.walk?1:0)-actor.walkW)*Math.min(1,dt*7);walkA.setEffectiveWeight(actor.walkW);idleA.setEffectiveWeight(1-actor.walkW);
   ubik.rotation.y=actor.yaw;
   mixer.update(dt);
   // where he looks: at the viewer's pointer when it is over the screen, otherwise at the lens with small drifts
@@ -453,6 +495,7 @@ function frame(t,dt){
   arms.nod+=((speech.active?Math.sin(t*3.1)*.03:0)+arms.emph*.11-arms.nod)*Math.min(1,dt*10);
   const tiltT=speech.active?(mood==='skeptical'||mood==='dry'?.12:mood==='concerned'?-.1:Math.sin(t*.7)*.05):0;arms.tilt+=(tiltT-arms.tilt)*Math.min(1,dt*3);
   turnLocal(bones.neck_01,gaze.x*.16+sp-toCam*.4,-gaze.y*.07+arms.nod*.4,arms.tilt*.4);turnLocal(bones.Head,gaze.x*.2+sp-toCam*.5,-gaze.y*.1+(poke>0?-.05:0)+arms.nod,arms.tilt);
+  if(dance.k){if(dance.head)turnLocal(bones.Head,dance.head,0,0);if(dance.lean)turnLocal(bones.spine_02,0,dance.lean,0)}
   moveArms(t,dt);
   // face
   const T={};Object.assign(T,MOODS[mood]||{});
@@ -477,7 +520,8 @@ function frame(t,dt){
   const d=Math.max(.9,Math.hypot(P.x-camera.position.x,P.z-camera.position.z)),far=clamp((d-2.2)/2.6,0,1),w=far*far*(3-2*far);
   arms.wide+=((Math.max(arms.cur.rf,arms.cur.lf)>.5?1:0)-arms.wide)*Math.min(1,dt*2);
   const vh=(.97+.22*arms.wide+(2.5-.97)*w)*(framing===1?(.74+.26*w):1)*(speech.active&&w>.5?.6:1);
-  const fov=clamp(2*Math.atan(vh/(2*d))*180/Math.PI,7,42),ly=place.floor+1.5-.08*arms.wide-.5*w+(speech.active&&w>.5?.35:0)+(framing===1&&w<.5?.1:0);
+  dance.cam+=((dance.k?1:0)-dance.cam)*Math.min(1,dt*2.5);const dc=dance.cam;   // pull back to show all of him while he dances
+  const fov=clamp(2*Math.atan((vh+(2.75-vh)*dc)/(2*d))*180/Math.PI,7,42+22*dc),ly=(place.floor+1.5-.08*arms.wide-.5*w+(speech.active&&w>.5?.35:0)+(framing===1&&w<.5?.1:0))*(1-dc)+(place.floor+1.08)*dc;
   if(camSnap){camLook.set(P.x,ly,P.z);camFov=fov;camSnap=false}
   else{const k=1-Math.exp(-dt*3.2);camLook.x+=(P.x-camLook.x)*k;camLook.y+=(ly-camLook.y)*k;camLook.z+=(P.z-camLook.z)*k;camFov+=(fov-camFov)*(1-Math.exp(-dt*2.2))}
   if(Math.abs(camera.fov-camFov)>.01){camera.fov=camFov;camera.updateProjectionMatrix()}
@@ -720,7 +764,10 @@ function localAnswer(q){           // used when this view has no line to Claude
 }
 const COPY={not_granted:'Chat is off because Claude was not allowed for this page. The buttons still work.',sampling_disabled:'Claude is not available for this account here.',rate_limited:'Too many questions at once, or a usage limit was reached. Try again in a little while.',session_expired:'Sign in to Claude again, then ask once more.',refused:'Claude declined that one. Try asking it differently.'};
 async function ask(q){
-  if(busy||!DATA)return;q=q.trim();if(!q)return;busy=true;$('send').disabled=true;stopAll();
+  if(busy||!DATA)return;q=q.trim();if(!q)return;
+  {const dk=q.split(/\s+/).length<=7&&(/moon\s?walk/i.test(q)?'moonwalk':/robot/i.test(q)?'robot':/\bspin\b/i.test(q)?'spin':/disco/i.test(q)?'disco':/\bdanc(e|ing)\b/i.test(q)?'any':null);   // "do the moonwalk"
+    if(dk&&sceneReady){stopAll();actor.target=null;addMsg('me','You',q);addMsg('ubik','UBIK',['Fine. Once.','Watch closely, I will not repeat it.','Chat asked for this. Remember that.'][Math.floor(Math.random()*3)]);startDance(dk,performance.now()/1000);return}}
+  busy=true;$('send').disabled=true;stopAll();
   addMsg('me','You',q);const {m,t}=addMsg('ubik','UBIK','…');mood='thinking';$('air').textContent='Thinking';toMark();auto.hold=performance.now()/1000+12;
   if(!sampleTried){sampleTried=true;try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sample=null}}
   let out=null;
@@ -783,11 +830,12 @@ function sayBit(){
 }
 function director(t){
   scan.look+=((scan.busy?Math.sin(t*.9)*.5:0)-scan.look)*.05;
-  if(!auto.on||!sceneReady||!DATA||busy||speech.active||actor.target||t<auto.hold)return;
+  if(!auto.on||!sceneReady||!DATA||busy||speech.active||actor.target||dance.k||t<auto.hold)return;
   if(t>auto.nextBit){                       // time to say something: usually from the mark, sometimes from where he stands
     if(atMark()||Math.random()<.35){actor.faceYaw=yawTo(place.cam);sayBit()}
     else if(!toMark(()=>{auto.hold=0}))sayBit();
     auto.hold=t+.6;return}
+  if(!reduced&&t>dance.next&&t<auto.nextBit+4&&startDance(null,t))return;   // now and then a turn on the floor between takes
   const pts=place.pts;                       // otherwise wander: pick a reachable spot, go, look about
   if(pts.length){for(let i=0;i<5;i++){const p=pts[Math.floor(Math.random()*pts.length)];
       if(p.distanceTo(ubik.position)>1.5&&walkTo(p,()=>{actor.faceYaw=Math.random()<.55?yawTo(place.cam):actor.yaw+(Math.random()-.5)*2.4;auto.hold=performance.now()/1000+1.5+Math.random()*3.5}))return}}
@@ -917,7 +965,7 @@ apiReady.then(api=>{API=api;
 })();
 
 /* ---------- start ---------- */
-window.__ubik={music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{speech.tick(t);frame(t,dt)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
+window.__ubik={dance:startDance,danceState:dance,music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{speech.tick(t);frame(t,dt)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
 if(innerWidth>=1100)openDrawer(true);
 if(!window.claude&&location.pathname.includes('/on-air'))$('disc').hidden=false;
 loadData().catch(()=>{addMsg('note','','The ledger file did not load, so UBIK has nothing to read from.')});

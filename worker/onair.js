@@ -50,6 +50,14 @@ function timings(chars, a, b) {                     // character timings -> word
 // One line of speech. With ELEVEN_API_KEY and ELEVEN_VOICE_ID set, a cloned ElevenLabs voice (trained on ubik-voice.wav) speaks it;
 // otherwise "Liam" through fal. Returns { buf, words, chars } or throws a status number.
 async function synth(env, text) {
+  if (env.ELEVEN_API_KEY && env.ELEVEN_VOICE_ID) {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${String(env.ELEVEN_VOICE_ID).trim()}/with-timestamps`, { method: "POST",
+      headers: { "xi-api-key": String(env.ELEVEN_API_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: env.ELEVEN_MODEL || "eleven_v4" }) });
+    if (!r.ok) throw r.status;
+    const j = await r.json(), al = j.alignment || {}, bin = atob(j.audio_base64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return { buf: u.buffer, ...timings(al.characters || [], al.character_start_times_seconds || [], al.character_end_times_seconds || []) };
+  }
   const r = await fetch(FAL_TTS, { method: "POST", headers: { Authorization: "Key " + String(env.FAL_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: VOICE_ID, timestamps: true }) });
   if (!r.ok) throw r.status;
   const j = await r.json(), a = await fetch(j.audio.url);
@@ -67,6 +75,13 @@ export async function handle(req, url, env, cors, origin, allowed) {
     if (req.method === "GET" && url.pathname === "/onair/status") {
       const [c, n] = await Promise.all([num(env, `oa:c:${d}`), num(env, `oa:n:${d}`)]);
       return reply(200, { ok: true, clone, voice: voice && c < DAY_CHARS, chat: talk && n < DAY_CHATS, left: { chars: Math.max(0, DAY_CHARS - c), chats: Math.max(0, DAY_CHATS - n) } });
+    }
+    if (req.method === "GET" && url.pathname === "/onair/aloud") {       // the edition read aloud, passed on from ubik.gold so the page may analyse its sound
+      const p = url.searchParams.get("p") || "";
+      if (!/^\/aloud\/[\w.-]+(\?[\w=&.-]*)?$/.test(p)) return reply(400, { error: "Bad request." });
+      const r = await fetch("https://ubik.gold" + p, { cf: { cacheTtl: 3600, cacheEverything: true } });
+      if (!r.ok) return reply(502, { error: "ubik.gold answered " + r.status + "." });
+      return new Response(r.body, { status: 200, headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=3600" } });
     }
     if (req.method !== "POST") return reply(404, { error: "Not found." });
     if (!allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });

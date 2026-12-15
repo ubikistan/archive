@@ -1,5 +1,11 @@
 # The site's versions, newest first. Add a release at the top whenever the site's features change:
 # a new page, view, tool or way of taking part. Content (records, lore, images) does not change the version.
+- version: "1.40"
+  date: 2026-12-15
+  title: "UBIK on air: dances and a truer mouth"
+  changes:
+    - "Between takes UBIK now dances: a moonwalk, a spin, a robot and a few others. Ask him for one in the chat (\"do the moonwalk\")."
+    - "His mouth follows the sounds of each word and closes when the sound stops; his voice is less muffled."
 - version: "1.39"
   date: 2026-12-15
   title: UBIK on air
