@@ -16,7 +16,7 @@ const FAL_TTS = "https://fal.run/elevenlabs/tts/eleven-v4";
 const CHAT_MODEL = "claude-haiku-5-5";
 const DAY_CHARS = 30000;                            // new characters of speech per day, everyone together
 const DAY_CHATS = 300;                              // chat replies per day, everyone together
-const HOUR_LINES = 90;                              // spoken lines per visitor per hour (cached ones included)
+const HOUR_LINES = 150;                             // newly spoken lines per visitor per hour (lines already recorded are free and not counted)
 const HOUR_CHATS = 25;                              // chat replies per visitor per hour
 const MAX_LINE = 420, MAX_INPUT = 90000;
 
@@ -92,10 +92,10 @@ export async function handle(req, url, env, cors, origin, allowed) {
       if (!voice) return reply(503, { error: "No voice key.", code: "off" });
       const text = String(body.text || "").trim().slice(0, MAX_LINE);
       if (!text) return reply(400, { error: "Nothing to say." });
-      if (!await perHour(env, "t:" + ip, HOUR_LINES)) return reply(429, { error: "That is a lot of talking. Try again in an hour.", code: "rate_limited" });
       const h = await sha((clone ? String(env.ELEVEN_VOICE_ID).trim() : VOICE_ID) + "|v2|" + text);
       const [hit, hw] = await Promise.all([env.KV.get("oa:a:" + h, { type: "arrayBuffer" }), env.KV.get("oa:w:" + h, { type: "json" })]);
       if (hit && hw) return reply(200, { words: hw.words, chars: hw.chars, audio: b64(hit), cached: true });
+      if (!await perHour(env, "t:" + ip, HOUR_LINES)) return reply(429, { error: "That is a lot of talking. Try again in an hour.", code: "rate_limited" });
       const used = await num(env, `oa:c:${d}`);
       if (used + text.length > DAY_CHARS) return reply(429, { error: "Today's voice allowance is used up.", code: "allowance" });
       await env.KV.put(`oa:c:${d}`, String(used + text.length), { expirationTtl: 3 * 86400 });
