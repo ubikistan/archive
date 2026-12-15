@@ -571,7 +571,7 @@ function voiceChain(){
   const ws=actx.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.23)/Math.tanh(1.23)}ws.curve=cv;       // +1.8 dB drive
   const co=actx.createDynamicsCompressor();co.threshold.value=-25;co.ratio.value=2.1;co.attack.value=.01;co.release.value=.11;co.knee.value=6;
   const hp2=actx.createBiquadFilter();hp2.type='highpass';hp2.frequency.value=110;
-  const out=actx.createGain();out.gain.value=1.5;
+  const out=actx.createGain();out.gain.value=1.1;
   hp.connect(lp);lp.connect(ws);ws.connect(co);co.connect(hp2);hp2.connect(out);out.connect(actx.destination);
   const len=Math.floor(actx.sampleRate*1.4),ir=actx.createBuffer(2,len,actx.sampleRate);                                                                  // room: 1.4 s decay, 25 ms pre-delay, sent at -24 dB
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
@@ -581,21 +581,29 @@ function voiceChain(){
 }
 const VOICE_TAG={amused:'dry',skeptical:'dry',concerned:'measured',firm:'plain',surprised:'plain'};
 const voiceText=s=>s.replace(new RegExp('\\[('+TAGS+')\\]','gi'),(m,x)=>'['+(VOICE_TAG[x.toLowerCase()]||x.toLowerCase())+']');
+const ttsMemo=new Map();
+const unb64=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
+function ttsLine(t){          // one line of his voice; asked for once, so a line fetched ahead is ready when he gets to it
+  if(!ttsMemo.has(t)){const p=fetch(API.ttsUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw (j.code==='allowance'?'today\'s voice allowance is used up':j.code==='rate_limited'?'too many lines this hour':'status '+r.status);return j})
+      .then(async j=>({words:j.words,raw:j.audio?unb64(j.audio):await (await fetch('api/audio/'+j.id)).arrayBuffer()}));
+    p.catch(()=>ttsMemo.delete(t));ttsMemo.set(t,p);if(ttsMemo.size>60)ttsMemo.delete(ttsMemo.keys().next().value)}
+  return ttsMemo.get(t);
+}
+const linesOf=text=>(text.match(/[^.!?…]+[.!?…]+["')]*|[^.!?…]+$/g)||[text]).map(s=>s.trim()).filter(s=>untag(s));
+function warmVoice(text){if(falVoice&&voice!=='off'&&API)for(const l of linesOf(text))ttsLine(voiceText(l)).catch(()=>{})}
 async function speakUbik(lines,text,fin){
   const my=++speakSeq;voiceChain();
   await Promise.race([actx.resume().catch(()=>{}),new Promise(r=>setTimeout(r,350))]);
   if(actx.state!=='running'){if(!clickTold){clickTold=true;addMsg('note','','Click anywhere on the page to switch his voice on.')}if(my===speakSeq)silent(text,fin);return}
-  const unb64=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
-  const post=t=>fetch(API.ttsUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw (j.code==='allowance'?'today\'s voice allowance is used up':j.code==='rate_limited'?'too many lines this hour':'status '+r.status);return j})
-    .then(async j=>({words:j.words,buf:await actx.decodeAudioData(j.audio?unb64(j.audio):await (await fetch('api/audio/'+j.id)).arrayBuffer())}));
-  const segs=lines.map(l=>post(voiceText(l)));segs.forEach(p=>p.catch(()=>{}));
-  try{for(let i=0;i<lines.length;i++){const seg=await segs[i];if(my!==speakSeq)return;
+  const segs=lines.map(l=>ttsLine(voiceText(l)).then(async x=>({words:x.words,buf:x.buf||(x.buf=await actx.decodeAudioData(x.raw.slice(0)))})));segs.forEach(p=>p.catch(()=>{}));
+  const was=mood;mood='thinking';$('stop').hidden=false;       // his eyes glow while the line is on its way
+  try{for(let i=0;i<lines.length;i++){const seg=await segs[i];if(my!==speakSeq)return;if(i===0)mood=was;
       const tag=lines[i].match(new RegExp('\\[('+TAGS+')\\]','i')),md=tag?tag[1].toLowerCase():null;
       await new Promise(res=>{const src=actx.createBufferSource();src.buffer=seg.buf;src.connect(voiceBus);const t0=actx.currentTime+.04;src.start(t0);curSrc=src;
         speech.start(seg.words.map(([a,b,w])=>[a*1000,b*1000,w,md]),()=>(actx.currentTime-t0)*1000,null);src.onended=res});
       if(my!==speakSeq)return}
     fin();
-  }catch(e){if(my===speakSeq){if(!voiceTold){voiceTold=true;addMsg('note','','His voice did not come through ('+e+'). Lines continue as captions.')}if(/allowance/.test(String(e)))falVoice=false;silent(text,fin)}}
+  }catch(e){if(my===speakSeq){mood=was;if(!voiceTold){voiceTold=true;addMsg('note','','His voice did not come through ('+e+'). Lines continue as captions.')}if(/allowance/.test(String(e)))falVoice=false;silent(text,fin)}}
 }
 function silent(text,fin){const t0=performance.now();speech.start(wordsFromText(text),()=>performance.now()-t0,fin)}
 
@@ -721,7 +729,7 @@ function sayBit(){
   while(log.children.length>80)log.firstChild.remove();
   if(b.headline){auto.strap=b.headline;$('identline').textContent=b.headline}
   auto.bits++;
-  speak(b.text,b.mood,()=>{bitEnd();const now=performance.now()/1000;auto.nextBit=now+5+Math.random()*8;auto.hold=now+1.5;
+  speak(b.text,b.mood,()=>{bitEnd();const nx=auto.queue[0]||auto.local[0];if(nx)warmVoice(nx.text);const now=performance.now()/1000;auto.nextBit=now+5+Math.random()*8;auto.hold=now+1.5;
     if(auto.bits%5===0&&!reduced){const o=SETS.filter(x=>x!==setNow);goTo(o[Math.floor(Math.random()*o.length)])}});
 }
 function director(t){
