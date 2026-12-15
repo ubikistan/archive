@@ -50,14 +50,6 @@ function timings(chars, a, b) {                     // character timings -> word
 // One line of speech. With ELEVEN_API_KEY and ELEVEN_VOICE_ID set, a cloned ElevenLabs voice (trained on ubik-voice.wav) speaks it;
 // otherwise "Liam" through fal. Returns { buf, words, chars } or throws a status number.
 async function synth(env, text) {
-  if (env.ELEVEN_API_KEY && env.ELEVEN_VOICE_ID) {
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${String(env.ELEVEN_VOICE_ID).trim()}/with-timestamps`, { method: "POST",
-      headers: { "xi-api-key": String(env.ELEVEN_API_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: env.ELEVEN_MODEL || "eleven_v4" }) });
-    if (!r.ok) throw r.status;
-    const j = await r.json(), al = j.alignment || {}, bin = atob(j.audio_base64), u = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    return { buf: u.buffer, ...timings(al.characters || [], al.character_start_times_seconds || [], al.character_end_times_seconds || []) };
-  }
   const r = await fetch(FAL_TTS, { method: "POST", headers: { Authorization: "Key " + String(env.FAL_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: VOICE_ID, timestamps: true }) });
   if (!r.ok) throw r.status;
   const j = await r.json(), a = await fetch(j.audio.url);
