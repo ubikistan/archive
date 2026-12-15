@@ -1,5 +1,11 @@
 # The site's versions, newest first. Add a release at the top whenever the site's features change:
 # a new page, view, tool or way of taking part. Content (records, lore, images) does not change the version.
+- version: "1.39"
+  date: 2026-12-15
+  title: UBIK on air
+  changes:
+    - "A new page, UBIK on air (prototypes/on-air/): UBIK stands in the Ubikistan world in 3D, walks the rooms, and comments on the day's edition and his settled forecasts without being asked. You can move him between six places, have him read the edition aloud, and ask the standing questions."
+    - "The page reads the edition and the forecast ledger from ubik.gold when it opens. It shows no figure for open forecasts and no token prices."
 - version: "1.38"
   date: 2026-11-20
   title: MOTH's page
