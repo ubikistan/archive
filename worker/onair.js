@@ -5,7 +5,9 @@
  *   POST /onair/tts  {text}     one line in UBIK's voice: ElevenLabs "Liam" on Eleven v4 through fal, with word timings
  *   POST /onair/chat {input}    UBIK's reply to a viewer, from the Anthropic API
  *
- * Both spend the archive's own keys (FAL_KEY, ANTHROPIC_API_KEY), so both are capped: a daily allowance for
+ *   GET  /onair/aloud?p=/aloud/…  ubik.gold's recording of the edition, passed on with CORS
+ *
+ * Both spend the archive's own keys (FAL_KEY, or ELEVEN_API_KEY with ELEVEN_VOICE_ID for a cloned voice, and ANTHROPIC_API_KEY), so both are capped: a daily allowance for
  * everyone together and an hourly one per visitor, kept in KV. Every spoken line is cached for 30 days, so a
  * line many visitors hear is paid for once. Only pages on the archive's own origins may call.
  */
@@ -31,30 +33,55 @@ async function sha(text) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
 }
 function b64(buf) { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
-function wordsFrom(ts) {                             // fal gives character timings; join them into [start, end, word], dropping [tags]
-  const out = []; let cur = "", s0 = 0, e0 = 0, tag = false;
-  for (const c of ts || []) {
-    const ch = c.characters || [], a = c.character_start_times_seconds || [], b = c.character_end_times_seconds || [];
-    for (let i = 0; i < ch.length; i++) {
-      if (ch[i] === "[") tag = true;
-      if (tag) { if (ch[i] === "]") tag = false; continue; }
-      if (/\s/.test(ch[i])) { if (cur) { out.push([+s0.toFixed(3), +e0.toFixed(3), cur]); cur = ""; } continue; }
-      if (!cur) s0 = a[i];
-      cur += ch[i]; e0 = b[i];
-    }
+function timings(chars, a, b) {                     // character timings -> words [start, end, word] and chars [char, start, end], dropping [tags]
+  const words = [], out = []; let cur = "", s0 = 0, e0 = 0, tag = false;
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === "[") tag = true;
+    if (tag) { if (ch === "]") tag = false; continue; }
+    out.push([ch, +a[i].toFixed(3), +b[i].toFixed(3)]);
+    if (/\s/.test(ch)) { if (cur) { words.push([+s0.toFixed(3), +e0.toFixed(3), cur]); cur = ""; } continue; }
+    if (!cur) s0 = a[i];
+    cur += ch; e0 = b[i];
   }
-  if (cur) out.push([+s0.toFixed(3), +e0.toFixed(3), cur]);
-  return out;
+  if (cur) words.push([+s0.toFixed(3), +e0.toFixed(3), cur]);
+  return { words, chars: out };
+}
+// One line of speech. With ELEVEN_API_KEY and ELEVEN_VOICE_ID set, a cloned ElevenLabs voice (trained on ubik-voice.wav) speaks it;
+// otherwise "Liam" through fal. Returns { buf, words, chars } or throws a status number.
+async function synth(env, text) {
+  if (env.ELEVEN_API_KEY && env.ELEVEN_VOICE_ID) {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${String(env.ELEVEN_VOICE_ID).trim()}/with-timestamps`, { method: "POST",
+      headers: { "xi-api-key": String(env.ELEVEN_API_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: env.ELEVEN_MODEL || "eleven_v4" }) });
+    if (!r.ok) throw r.status;
+    const j = await r.json(), al = j.alignment || {}, bin = atob(j.audio_base64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return { buf: u.buffer, ...timings(al.characters || [], al.character_start_times_seconds || [], al.character_end_times_seconds || []) };
+  }
+  const r = await fetch(FAL_TTS, { method: "POST", headers: { Authorization: "Key " + String(env.FAL_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: VOICE_ID, timestamps: true }) });
+  if (!r.ok) throw r.status;
+  const j = await r.json(), a = await fetch(j.audio.url);
+  if (!a.ok) throw a.status;
+  let ch = [], s = [], e = [];
+  for (const c of j.timestamps || []) { ch = ch.concat(c.characters || []); s = s.concat(c.character_start_times_seconds || []); e = e.concat(c.character_end_times_seconds || []); }
+  return { buf: await a.arrayBuffer(), ...timings(ch, s, e) };
 }
 
 export async function handle(req, url, env, cors, origin, allowed) {
   const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
   try {
     if (!env.KV) return reply(503, { error: "Not switched on." });
-    const voice = !!env.FAL_KEY, talk = !!env.ANTHROPIC_API_KEY, d = day();
+    const clone = !!(env.ELEVEN_API_KEY && env.ELEVEN_VOICE_ID), voice = !!env.FAL_KEY || clone, talk = !!env.ANTHROPIC_API_KEY, d = day();
     if (req.method === "GET" && url.pathname === "/onair/status") {
       const [c, n] = await Promise.all([num(env, `oa:c:${d}`), num(env, `oa:n:${d}`)]);
-      return reply(200, { ok: true, voice: voice && c < DAY_CHARS, chat: talk && n < DAY_CHATS, left: { chars: Math.max(0, DAY_CHARS - c), chats: Math.max(0, DAY_CHATS - n) } });
+      return reply(200, { ok: true, clone, voice: voice && c < DAY_CHARS, chat: talk && n < DAY_CHATS, left: { chars: Math.max(0, DAY_CHARS - c), chats: Math.max(0, DAY_CHATS - n) } });
+    }
+    if (req.method === "GET" && url.pathname === "/onair/aloud") {       // the edition read aloud, passed on from ubik.gold so the page may analyse its sound
+      const p = url.searchParams.get("p") || "";
+      if (!/^\/aloud\/[\w.-]+(\?[\w=&.-]*)?$/.test(p)) return reply(400, { error: "Bad request." });
+      const r = await fetch("https://ubik.gold" + p, { cf: { cacheTtl: 3600, cacheEverything: true } });
+      if (!r.ok) return reply(502, { error: "ubik.gold answered " + r.status + "." });
+      return new Response(r.body, { status: 200, headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=3600" } });
     }
     if (req.method !== "POST") return reply(404, { error: "Not found." });
     if (!allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });
@@ -66,19 +93,16 @@ export async function handle(req, url, env, cors, origin, allowed) {
       const text = String(body.text || "").trim().slice(0, MAX_LINE);
       if (!text) return reply(400, { error: "Nothing to say." });
       if (!await perHour(env, "t:" + ip, HOUR_LINES)) return reply(429, { error: "That is a lot of talking. Try again in an hour.", code: "rate_limited" });
-      const h = await sha(VOICE_ID + "|" + text);
+      const h = await sha((clone ? String(env.ELEVEN_VOICE_ID).trim() : VOICE_ID) + "|v2|" + text);
       const [hit, hw] = await Promise.all([env.KV.get("oa:a:" + h, { type: "arrayBuffer" }), env.KV.get("oa:w:" + h, { type: "json" })]);
-      if (hit && hw) return reply(200, { words: hw, audio: b64(hit), cached: true });
+      if (hit && hw) return reply(200, { words: hw.words, chars: hw.chars, audio: b64(hit), cached: true });
       const used = await num(env, `oa:c:${d}`);
       if (used + text.length > DAY_CHARS) return reply(429, { error: "Today's voice allowance is used up.", code: "allowance" });
       await env.KV.put(`oa:c:${d}`, String(used + text.length), { expirationTtl: 3 * 86400 });
-      const r = await fetch(FAL_TTS, { method: "POST", headers: { Authorization: "Key " + String(env.FAL_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: VOICE_ID, timestamps: true }) });
-      if (!r.ok) return reply(502, { error: "The voice service answered " + r.status + ".", code: "upstream_error" });
-      const j = await r.json(), a = await fetch(j.audio.url);
-      if (!a.ok) return reply(502, { error: "The recording could not be fetched.", code: "upstream_error" });
-      const buf = await a.arrayBuffer(), words = wordsFrom(j.timestamps);
-      await Promise.all([env.KV.put("oa:a:" + h, buf, { expirationTtl: 30 * 86400 }), env.KV.put("oa:w:" + h, JSON.stringify(words), { expirationTtl: 30 * 86400 })]);
-      return reply(200, { words, audio: b64(buf) });
+      let out;
+      try { out = await synth(env, text); } catch (e) { return reply(502, { error: "The voice service answered " + e + ".", code: "upstream_error" }); }
+      await Promise.all([env.KV.put("oa:a:" + h, out.buf, { expirationTtl: 30 * 86400 }), env.KV.put("oa:w:" + h, JSON.stringify({ words: out.words, chars: out.chars }), { expirationTtl: 30 * 86400 })]);
+      return reply(200, { words: out.words, chars: out.chars, audio: b64(out.buf) });
     }
 
     if (url.pathname === "/onair/chat") {

@@ -221,7 +221,7 @@ async function liveData(base){        // on the open web: read the edition and l
   const c=meta.counts;
   return {read_at:new Date().toISOString(),counts:{all:c.all,open:c.open,settled:c.settled,right:c.right,wrong:c.wrong},score,markets:base.markets,markets_at:base.read_at,
     edition:{date:syn.meta.edition,title:(prose.split('\n').find(l=>l.startsWith('# '))||'').slice(2).trim(),prose:prose.split('\n').filter(l=>!l.startsWith('# ')).join('\n').trim(),
-      audio:al.audio?'https://ubik.gold'+al.audio:null,seconds:al.seconds,words:al.words||[]},forecasts};
+      audio:al.audio?DESK+'/aloud?p='+encodeURIComponent(al.audio):null,seconds:al.seconds,words:al.words||[]},forecasts};
 }
 async function loadData(){
   const r=await fetch('data/ubik.json');let d0=await r.json();
@@ -405,7 +405,24 @@ function gesture(t,big){const g=GESTURES[Math.floor(Math.random()*GESTURES.lengt
 function rest(){for(const k in arms.tgt)arms.tgt[k]=0}
 
 let mood='calm',nextBlink=2,blinkT=-1,sacc={x:0,y:0,next:0};
-const SHAPES={aa:{viseme_aa:.95,jawOpen:.22},oh:{viseme_oh:.95,jawOpen:.14},ee:{viseme_ee:.9,jawOpen:.07},mm:{viseme_mm:1},c:{viseme_ee:.28,jawOpen:.1},_:{}};
+// Mouth shapes by sound class (visemes), as targets on his face rig. Closures carry no jaw so they can shut the mouth.
+const SHAPES={
+  PP:{viseme_mm:1,mouthPressLeft:.3,mouthPressRight:.3,jawOpen:0},
+  FF:{mouthRollLower:.75,mouthUpperUpLeft:.35,mouthUpperUpRight:.35,jawOpen:.04},
+  TH:{jawOpen:.12,tongueOut:.35,viseme_ee:.2},
+  DD:{jawOpen:.1,viseme_ee:.3,mouthLowerDownLeft:.2,mouthLowerDownRight:.2},
+  NN:{jawOpen:.08,viseme_ee:.2},
+  KK:{jawOpen:.16,viseme_aa:.25},
+  CH:{mouthFunnel:.7,mouthPucker:.25,jawOpen:.1},
+  SS:{viseme_ee:.55,jawOpen:.03,mouthStretchLeft:.3,mouthStretchRight:.3},
+  RR:{mouthPucker:.45,mouthFunnel:.3,jawOpen:.1},
+  aa:{viseme_aa:1,jawOpen:.3},
+  E:{viseme_ee:.6,viseme_aa:.3,jawOpen:.18},
+  I:{viseme_ee:1,jawOpen:.06},
+  O:{viseme_oh:1,jawOpen:.2},
+  U:{viseme_oh:.5,mouthPucker:.6,mouthFunnel:.4,jawOpen:.06},
+};
+const OPEN_V=new Set(['aa','E','I','O','U']),SHUT_V=new Set(['PP','FF']);
 const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qy=new THREE.Quaternion(),qp=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
 let gaze={x:0,y:0};
 function frame(t,dt){
@@ -449,7 +466,9 @@ function frame(t,dt){
   if(poke>0){poke-=dt;T.eyeWideLeft=.6;T.eyeWideRight=.6;T.browOuterUpLeft=.6;T.browOuterUpRight=.6}
   if(t>nextBlink&&blinkT<0){blinkT=0;nextBlink=t+(Math.random()<.2?.32:1.6+Math.random()*3.6)}
   if(blinkT>=0){blinkT+=dt;const b=blinkT<.07?blinkT/.07:Math.max(0,1-(blinkT-.07)/.11);T.eyeBlinkLeft=b;T.eyeBlinkRight=b;if(blinkT>.2)blinkT=-1}
-  const sh=speech.shape(t);if(sh)for(const k in SHAPES[sh])T[k]=Math.max(T[k]||0,SHAPES[sh][k]);
+  const sh=speech.shape(t);
+  if(speech.active){const keep=sh?(SHUT_V.has(sh)?.12:.3):.6;for(const k in T)if(/^(mouth|jaw|viseme|cheekPuff|tongue)/.test(k))T[k]*=keep}   // moods step back from the mouth while he talks
+  if(sh){const g=speech.gate(),S=SHAPES[sh],open=OPEN_V.has(sh);for(const k in S)T[k]=S[k]*(open?(.45+.55*g):1);if(open)T.jawOpen=(T.jawOpen||0)+g*.1}
   for(const k in face.cur)if(!(k in T))T[k]=0;
   for(const k in T){const fast=k.startsWith('viseme')||k==='jawOpen'||k.startsWith('eyeBlink');const c=face.cur[k]||0;const n=c+(T[k]-c)*Math.min(1,dt*(fast?26:7));face.cur[k]=n;setMorph(k,n)}
   // camera: stays on its tripod, follows him, goes wide when he walks off and close when he is on his mark
@@ -499,7 +518,7 @@ function moveArms(t,dt){
 }
 
 let last=0;
-function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;frame(t,dt);speech.tick(t);director(t)}
+function loop(ms){requestAnimationFrame(loop);if(document.hidden)return;const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;speech.tick(t);frame(t,dt);director(t)}
 
 /* ---------- speech: captions and mouth, driven by real audio, by the Claude voice, or silently ---------- */
 function wordsFromText(text){     // estimated timing when there is no recording; a [mood] tag colours the words after it
@@ -509,16 +528,46 @@ function wordsFromText(text){     // estimated timing when there is no recording
 }
 const untag=s=>s.replace(new RegExp('\\s*\\[('+TAGS+')\\]\\s*','gi'),' ').replace(/\s+/g,' ').trim();
 
-function shapesFor(words){         // [startMs,endMs,shape]
-  const ev=[];for(const [a,b,w] of words){const s=w.toLowerCase().replace(/[^a-z0-9%]/g,'');if(!s)continue;
-    const seq=[];for(const ch of /^\d|%/.test(s)?'aee':s){const k='a'===ch?'aa':'ouw'.includes(ch)?'oh':'eiy'.includes(ch)?'ee':'mbp'.includes(ch)?'mm':'c';if(seq[seq.length-1]!==k)seq.push(k)}
-    const n=Math.min(seq.length,Math.max(1,Math.round((b-a)/70))),step=(b-a)/n;
-    for(let i=0;i<n;i++)ev.push([a+i*step,a+(i+1)*step,seq[Math.floor(i*seq.length/n)]])}
+// Spelling to sounds, by rule: digraphs first, then single letters. Returns [viseme, letters used].
+const G3=[['ough','O'],['augh','O'],['igh','aa'],['tch','CH'],['dge','CH'],['eau','O'],['tio','CH'],['sio','CH']];
+const G2=[['th','TH'],['sh','CH'],['ch','CH'],['ph','FF'],['wh','U'],['ck','KK'],['gh',null],['kn','NN'],['wr','RR'],['ng','NN'],['qu','KK'],['oo','U'],['ou','aa'],['ow','O'],['ee','I'],['ea','I'],['ai','E'],['ay','E'],['oa','O'],['oi','O'],['oy','O'],['au','O'],['aw','O'],['ie','I'],['er','RR'],['ir','RR'],['ur','RR'],['ar','aa'],['or','O'],['ll','NN'],['ss','SS'],['tt','DD'],['pp','PP'],['mm','PP'],['nn','NN'],['ff','FF']];
+const G1={a:'aa',e:'E',i:'I',o:'O',u:'U',y:'I',m:'PP',b:'PP',p:'PP',f:'FF',v:'FF',t:'DD',d:'DD',n:'NN',l:'NN',k:'KK',g:'KK',c:'KK',q:'KK',x:'KK',s:'SS',z:'SS',j:'CH',r:'RR',w:'U',h:null};
+function g2v(w){const out=[];let i=0;const n=w.length;
+  while(i<n){const c=w[i];
+    if(/\d/.test(c)){out.push([i%2?'I':'E',1]);i++;continue}
+    const t3=G3.find(g=>w.startsWith(g[0],i));if(t3){out.push([t3[1],t3[0].length]);i+=t3[0].length;continue}
+    const t2=G2.find(g=>w.startsWith(g[0],i));if(t2){out.push([t2[1],2]);i+=2;continue}
+    if(c==='e'&&i===n-1&&n>2&&!'aeiouy'.includes(w[i-1])){out.push([null,1]);i++;continue}      // silent final e
+    if(c==='c'&&'eiy'.includes(w[i+1]||'')){out.push(['SS',1]);i++;continue}
+    out.push([G1[c]===undefined?null:G1[c],1]);i++}
+  return out;
+}
+function eventsFor(letters){        // letters: [char, startMs, endMs] of one word -> [startMs, endMs, viseme]
+  const w=letters.map(l=>l[0].toLowerCase()).join(''),ev=[];let i=0;
+  for(const [v,k] of g2v(w)){const a=letters[i][1],b=letters[Math.min(i+k,letters.length)-1][2];i+=k;if(!v)continue;
+    const last=ev[ev.length-1];if(last&&last[2]===v&&a-last[1]<30)last[1]=b;else ev.push([a,b,v])}
   return ev;
 }
-const speech={active:false,ev:[],words:[],clock:null,i:0,wi:-1,done:null,
-  start(words,clock,done){this.words=words;this.ev=shapesFor(words);this.clock=clock;this.i=0;this.wi=-1;this.active=true;this.done=done||null;cutAt=0;$('stop').hidden=false},
-  shape(){if(!this.active)return null;const ms=this.clock();while(this.i<this.ev.length&&this.ev[this.i][1]<ms)this.i++;const e=this.ev[this.i];return e&&e[0]<=ms?e[2]:null},
+function shapesFor(words,chars){     // with real character timings when the voice service gives them, else letters spread over each word
+  const ev=[];
+  if(chars&&chars.length){let cur=[];const flush=()=>{if(cur.length)ev.push(...eventsFor(cur));cur=[]};
+    for(const [c,a,b] of chars){if(/[\p{L}\p{N}]/u.test(c))cur.push([c,a*1000,b*1000]);else if(/\s/.test(c))flush()}flush();return ev}
+  for(const [a,b,w] of words){const L=[...w].filter(c=>/[\p{L}\p{N}]/u.test(c));if(!L.length)continue;
+    const wt=L.map(c=>'aeiouy'.includes(c.toLowerCase())?1.6:/\d/.test(c)?3:1),sum=wt.reduce((x,y)=>x+y,0);let t=a;
+    ev.push(...eventsFor(L.map((c,k)=>{const d=(b-a)*wt[k]/sum,r=[c,t,t+d];t+=d;return r})))}
+  return ev;
+}
+// Loudness of what he is saying right now, when the sound runs through this page: it opens the jaw with the voice and shuts the mouth in silences.
+let actx=null,voiceAn=null,anBuf=null,env=0;
+function audioCtx(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;actx=new C();voiceAn=actx.createAnalyser();voiceAn.fftSize=1024;anBuf=new Float32Array(1024);voiceAn.connect(actx.destination)}return actx}
+function loud(){if(!voiceAn)return 0;voiceAn.getFloatTimeDomainData(anBuf);let q=0;for(let i=0;i<anBuf.length;i++)q+=anBuf[i]*anBuf[i];const r=Math.sqrt(q/anBuf.length);env=r>env?r:env*.8+r*.2;return env}
+const LOOK=()=>40-(actx?((actx.outputLatency||actx.baseLatency||0)*1000):0);     // lips lead the sound slightly, less whatever the sound card adds
+const speech={active:false,ev:[],words:[],clock:null,i:0,wi:-1,done:null,gated:false,quiet:0,
+  gate(){if(!this.gated)return 1;return clamp((loud()-.006)/.05,0,1)},
+  start(words,clock,done,chars,gated){this.gated=!!gated;this.quiet=0;this.words=words;this.ev=shapesFor(words,chars);this.clock=clock;this.i=0;this.wi=-1;this.active=true;this.done=done||null;cutAt=0;$('stop').hidden=false},
+  shape(){if(!this.active)return null;const ms=this.clock()+(this.gated?LOOK():0);while(this.i<this.ev.length&&this.ev[this.i][1]<ms)this.i++;const e=this.ev[this.i];
+    if(this.gated){if(loud()<.004)this.quiet++;else this.quiet=0;if(this.quiet>4)return null}       // no sound for a few frames: mouth shut, whatever the timings say
+    return e&&e[0]<=ms?e[2]:null},
   tick(){if(!this.active)return;const ms=this.clock();let wi=this.wi;while(wi+1<this.words.length&&this.words[wi+1][0]<=ms)wi++;
     if(wi!==this.wi){this.wi=wi;caption(this.words,wi);const w=this.words[wi],now=performance.now()/1000;if(w){
         if(w[3])mood=w[3];const x=w[2],first=wi===0||/[.!?…]["')]*$/.test(this.words[wi-1][2]);
@@ -531,7 +580,8 @@ function caption(words,wi){    // show the sentence being spoken, the current wo
   let a=wi,b=wi;while(a>0&&!/[.!?…]["')]*$/.test(words[a-1][2])&&wi-a<16)a--;while(b<words.length-1&&!/[.!?…]["')]*$/.test(words[b][2])&&b-a<22)b++;
   const cap=$('cap');cap.replaceChildren();for(let i=a;i<=b;i++){cap.append(i===wi?el('u',null,words[i][2]):words[i][2],' ')}
 }
-const audio=new Audio();audio.preload='none';
+const audio=new Audio();audio.preload='none';audio.crossOrigin='anonymous';let audioWired=false;
+function wireAudio(){if(audioWired)return true;try{audioCtx();actx.resume().catch(()=>{});actx.createMediaElementSource(audio).connect(voiceAn);audioWired=true}catch(e){}return audioWired}
 let tts=null,ttsPos={line:0,ms:0,at:0},voice=store.get('ubik.voice')==='off'?'off':'buttery';
 function stopAll(){bitEnd();speakSeq++;try{curSrc&&curSrc.stop()}catch(e){}try{audio.pause()}catch(e){}try{tts&&tts.stop()}catch(e){}if(ctl)ctl.abort();speech.stop();mood='calm';$('air').textContent='On air'}
 $('stop').onclick=stopAll;
@@ -541,7 +591,8 @@ function readEdition(){
   const w=DATA.edition.words.map(([a,b,x])=>[a*1000,b*1000,x]);
   addMsg('ubik','UBIK reads the edition of '+fmtDay(DATA.edition.date),DATA.edition.title+'\n\n'+DATA.edition.prose);
   audio.src=DATA.edition.audio;mood='measured';$('air').textContent='Reading';
-  audio.play().then(()=>speech.start(w,()=>audio.currentTime*1000,()=>{speech.stop();mood='calm';$('air').textContent='On air'}))
+  const gated=wireAudio();
+  audio.play().then(()=>speech.start(w,()=>audio.currentTime*1000,()=>{speech.stop();mood='calm';$('air').textContent='On air'},null,gated))
     .catch(()=>{addMsg('note','','The recording could not play here.');speech.stop()});
 }
 $('read').onclick=readEdition;
@@ -563,20 +614,18 @@ function speak(text,m,after){           // Claude voice if chosen and available;
 /* UBIK's own voice (local app): ElevenLabs Liam on Eleven v4 through fal, then the team's published treatment, with real word timings for his lips. */
 let voiceTold=false,clickTold=false;
 addEventListener('pointerdown',()=>{if(actx&&actx.state!=='running')actx.resume().catch(()=>{})});
-let falVoice=false,actx=null,voiceBus=null,curSrc=null,speakSeq=0;
-function voiceChain(){
-  if(voiceBus)return;const C=window.AudioContext||window.webkitAudioContext;actx=new C();
-  const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=230;
-  const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;
-  const ws=actx.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.23)/Math.tanh(1.23)}ws.curve=cv;       // +1.8 dB drive
-  const co=actx.createDynamicsCompressor();co.threshold.value=-25;co.ratio.value=2.1;co.attack.value=.01;co.release.value=.11;co.knee.value=6;
-  const hp2=actx.createBiquadFilter();hp2.type='highpass';hp2.frequency.value=110;
-  const out=actx.createGain();out.gain.value=1.1;
-  hp.connect(lp);lp.connect(ws);ws.connect(co);co.connect(hp2);hp2.connect(out);out.connect(actx.destination);
-  const len=Math.floor(actx.sampleRate*1.4),ir=actx.createBuffer(2,len,actx.sampleRate);                                                                  // room: 1.4 s decay, 25 ms pre-delay, sent at -24 dB
-  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
-  const send=actx.createGain();send.gain.value=.063;const pre=actx.createDelay(.1);pre.delayTime.value=.025;const rv=actx.createConvolver();rv.buffer=ir;const rh=actx.createBiquadFilter();rh.type='highpass';rh.frequency.value=400;
-  hp2.connect(send);send.connect(pre);pre.connect(rv);rv.connect(rh);rh.connect(actx.destination);
+let falVoice=false,voiceBus=null,curSrc=null,speakSeq=0;
+function voiceChain(){          // a light version of the published treatment: enough to sit him in the room, not a radio
+  if(voiceBus)return;audioCtx();
+  const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;
+  const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7200;lp.Q.value=.5;
+  const co=actx.createDynamicsCompressor();co.threshold.value=-22;co.ratio.value=2;co.attack.value=.01;co.release.value=.12;co.knee.value=8;
+  const out=actx.createGain();out.gain.value=1.05;
+  hp.connect(lp);lp.connect(co);co.connect(out);out.connect(voiceAn);
+  const len=Math.floor(actx.sampleRate*.7),ir=actx.createBuffer(2,len,actx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4)}
+  const send=actx.createGain();send.gain.value=.028;const pre=actx.createDelay(.1);pre.delayTime.value=.02;const rv=actx.createConvolver();rv.buffer=ir;const rh=actx.createBiquadFilter();rh.type='highpass';rh.frequency.value=400;
+  out.connect(send);send.connect(pre);pre.connect(rv);rv.connect(rh);rh.connect(actx.destination);
   voiceBus=hp;
 }
 const VOICE_TAG={amused:'dry',skeptical:'dry',concerned:'measured',firm:'plain',surprised:'plain'};
@@ -585,7 +634,7 @@ const ttsMemo=new Map();
 const unb64=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
 function ttsLine(t){          // one line of his voice; asked for once, so a line fetched ahead is ready when he gets to it
   if(!ttsMemo.has(t)){const p=fetch(API.ttsUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw (j.code==='allowance'?'today\'s voice allowance is used up':j.code==='rate_limited'?'too many lines this hour':'status '+r.status);return j})
-      .then(async j=>({words:j.words,raw:j.audio?unb64(j.audio):await (await fetch('api/audio/'+j.id)).arrayBuffer()}));
+      .then(async j=>({words:j.words,chars:j.chars,raw:j.audio?unb64(j.audio):await (await fetch('api/audio/'+j.id)).arrayBuffer()}));
     p.catch(()=>ttsMemo.delete(t));ttsMemo.set(t,p);if(ttsMemo.size>60)ttsMemo.delete(ttsMemo.keys().next().value)}
   return ttsMemo.get(t);
 }
@@ -595,12 +644,12 @@ async function speakUbik(lines,text,fin){
   const my=++speakSeq;voiceChain();
   await Promise.race([actx.resume().catch(()=>{}),new Promise(r=>setTimeout(r,350))]);
   if(actx.state!=='running'){if(!clickTold){clickTold=true;addMsg('note','','Click anywhere on the page to switch his voice on.')}if(my===speakSeq)silent(text,fin);return}
-  const segs=lines.map(l=>ttsLine(voiceText(l)).then(async x=>({words:x.words,buf:x.buf||(x.buf=await actx.decodeAudioData(x.raw.slice(0)))})));segs.forEach(p=>p.catch(()=>{}));
+  const segs=lines.map(l=>ttsLine(voiceText(l)).then(async x=>({words:x.words,chars:x.chars,buf:x.buf||(x.buf=await actx.decodeAudioData(x.raw.slice(0)))})));segs.forEach(p=>p.catch(()=>{}));
   const was=mood;mood='thinking';$('stop').hidden=false;       // his eyes glow while the line is on its way
   try{for(let i=0;i<lines.length;i++){const seg=await segs[i];if(my!==speakSeq)return;if(i===0)mood=was;
       const tag=lines[i].match(new RegExp('\\[('+TAGS+')\\]','i')),md=tag?tag[1].toLowerCase():null;
       await new Promise(res=>{const src=actx.createBufferSource();src.buffer=seg.buf;src.connect(voiceBus);const t0=actx.currentTime+.04;src.start(t0);curSrc=src;
-        speech.start(seg.words.map(([a,b,w])=>[a*1000,b*1000,w,md]),()=>(actx.currentTime-t0)*1000,null);src.onended=res});
+        speech.start(seg.words.map(([a,b,w])=>[a*1000,b*1000,w,md]),()=>(actx.currentTime-t0)*1000,null,seg.chars,true);src.onended=res});
       if(my!==speakSeq)return}
     fin();
   }catch(e){if(my===speakSeq){mood=was;if(!voiceTold){voiceTold=true;addMsg('note','','His voice did not come through ('+e+'). Lines continue as captions.')}if(/allowance/.test(String(e)))falVoice=false;silent(text,fin)}}
@@ -868,7 +917,7 @@ apiReady.then(api=>{API=api;
 })();
 
 /* ---------- start ---------- */
-window.__ubik={music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{frame(t,dt);speech.tick(t)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
+window.__ubik={music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{speech.tick(t);frame(t,dt)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
 if(innerWidth>=1100)openDrawer(true);
 if(!window.claude&&location.pathname.includes('/on-air'))$('disc').hidden=false;
 loadData().catch(()=>{addMsg('note','','The ledger file did not load, so UBIK has nothing to read from.')});
