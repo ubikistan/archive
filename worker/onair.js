@@ -67,8 +67,8 @@ export async function handle(req, url, env, cors, origin, allowed) {
       if (!text) return reply(400, { error: "Nothing to say." });
       if (!await perHour(env, "t:" + ip, HOUR_LINES)) return reply(429, { error: "That is a lot of talking. Try again in an hour.", code: "rate_limited" });
       const h = await sha(VOICE_ID + "|" + text);
-      const hit = await env.KV.getWithMetadata("oa:a:" + h, { type: "arrayBuffer" });
-      if (hit.value) return reply(200, { words: (hit.metadata || {}).words || [], audio: b64(hit.value), cached: true });
+      const [hit, hw] = await Promise.all([env.KV.get("oa:a:" + h, { type: "arrayBuffer" }), env.KV.get("oa:w:" + h, { type: "json" })]);
+      if (hit && hw) return reply(200, { words: hw, audio: b64(hit), cached: true });
       const used = await num(env, `oa:c:${d}`);
       if (used + text.length > DAY_CHARS) return reply(429, { error: "Today's voice allowance is used up.", code: "allowance" });
       await env.KV.put(`oa:c:${d}`, String(used + text.length), { expirationTtl: 3 * 86400 });
@@ -77,7 +77,7 @@ export async function handle(req, url, env, cors, origin, allowed) {
       const j = await r.json(), a = await fetch(j.audio.url);
       if (!a.ok) return reply(502, { error: "The recording could not be fetched.", code: "upstream_error" });
       const buf = await a.arrayBuffer(), words = wordsFrom(j.timestamps);
-      await env.KV.put("oa:a:" + h, buf, { expirationTtl: 30 * 86400, metadata: { words: words.slice(0, 90) } });   // KV metadata holds 1 KB: long lines keep their first words
+      await Promise.all([env.KV.put("oa:a:" + h, buf, { expirationTtl: 30 * 86400 }), env.KV.put("oa:w:" + h, JSON.stringify(words), { expirationTtl: 30 * 86400 })]);
       return reply(200, { words, audio: b64(buf) });
     }
 
@@ -103,6 +103,6 @@ export async function handle(req, url, env, cors, origin, allowed) {
     }
     return reply(404, { error: "Not found." });
   } catch (e) {
-    return reply(500, { error: "The desk tripped on that.", code: "upstream_error" });
+    return reply(500, { error: "The desk tripped on that: " + String(e && e.message || e).slice(0, 160), code: "upstream_error" });
   }
 }
