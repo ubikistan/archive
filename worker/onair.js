@@ -68,13 +68,6 @@ export async function handle(req, url, env, cors, origin, allowed) {
       const [c, n] = await Promise.all([num(env, `oa:c:${d}`), num(env, `oa:n:${d}`)]);
       return reply(200, { ok: true, clone, voice: voice && c < DAY_CHARS, chat: talk && n < DAY_CHATS, left: { chars: Math.max(0, DAY_CHARS - c), chats: Math.max(0, DAY_CHATS - n) } });
     }
-    if (req.method === "GET" && url.pathname === "/onair/aloud") {       // the edition read aloud, passed on from ubik.gold so the page may analyse its sound
-      const p = url.searchParams.get("p") || "";
-      if (!/^\/aloud\/[\w.-]+(\?[\w=&.-]*)?$/.test(p)) return reply(400, { error: "Bad request." });
-      const r = await fetch("https://ubik.gold" + p, { cf: { cacheTtl: 3600, cacheEverything: true } });
-      if (!r.ok) return reply(502, { error: "ubik.gold answered " + r.status + "." });
-      return new Response(r.body, { status: 200, headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=3600" } });
-    }
     if (req.method !== "POST") return reply(404, { error: "Not found." });
     if (!allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });
     const ip = req.headers.get("CF-Connecting-IP") || "unknown";
