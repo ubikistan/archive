@@ -58,6 +58,7 @@
 
 import * as bot from "./ripple_bot.js";
 import * as mm from "./mm.js";
+import * as onair from "./onair.js";
 
 const REPO = "ubikistan/archive";
 const SITE = "https://ubikistan.github.io/archive/";
@@ -85,6 +86,7 @@ export default {
     };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/onair/")) return onair.handle(req, url, env, cors, origin, ALLOWED_ORIGINS);   // UBIK on air: voice and chat, capped
     bot_env(env);
     if (req.method === "POST" && url.pathname.startsWith("/tg/hook/")) return bot.hook(req, env, url.pathname.slice(9));
     if (req.method === "GET" && url.pathname.startsWith("/ubik/") && (req.headers.get("CF-IPCountry") || "") === "US")

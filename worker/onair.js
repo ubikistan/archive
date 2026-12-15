@@ -1,0 +1,108 @@
+/*
+ * UBIK on air (prototypes/on-air/): the two things that page cannot do from a static site.
+ *
+ *   GET  /onair/status          what is switched on, and what is left of today's allowance
+ *   POST /onair/tts  {text}     one line in UBIK's voice: ElevenLabs "Liam" on Eleven v4 through fal, with word timings
+ *   POST /onair/chat {input}    UBIK's reply to a viewer, from the Anthropic API
+ *
+ * Both spend the archive's own keys (FAL_KEY, ANTHROPIC_API_KEY), so both are capped: a daily allowance for
+ * everyone together and an hourly one per visitor, kept in KV. Every spoken line is cached for 30 days, so a
+ * line many visitors hear is paid for once. Only pages on the archive's own origins may call.
+ */
+const VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ";            // Liam, per ubik.gold/studio/voices/ubik.json
+const FAL_TTS = "https://fal.run/elevenlabs/tts/eleven-v4";
+const CHAT_MODEL = "claude-haiku-5-5";
+const DAY_CHARS = 30000;                            // new characters of speech per day, everyone together
+const DAY_CHATS = 300;                              // chat replies per day, everyone together
+const HOUR_LINES = 90;                              // spoken lines per visitor per hour (cached ones included)
+const HOUR_CHATS = 25;                              // chat replies per visitor per hour
+const MAX_LINE = 420, MAX_INPUT = 90000;
+
+const day = () => new Date().toISOString().slice(0, 10);
+const num = async (env, k) => parseInt((await env.KV.get(k)) || "0", 10);
+async function perHour(env, key, max) {
+  const k = `oa:h:${key}:${Math.floor(Date.now() / 3600_000)}`, n = await num(env, k);
+  if (n >= max) return false;
+  await env.KV.put(k, String(n + 1), { expirationTtl: 3700 });
+  return true;
+}
+async function sha(text) {
+  const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+}
+function b64(buf) { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+function wordsFrom(ts) {                             // fal gives character timings; join them into [start, end, word], dropping [tags]
+  const out = []; let cur = "", s0 = 0, e0 = 0, tag = false;
+  for (const c of ts || []) {
+    const ch = c.characters || [], a = c.character_start_times_seconds || [], b = c.character_end_times_seconds || [];
+    for (let i = 0; i < ch.length; i++) {
+      if (ch[i] === "[") tag = true;
+      if (tag) { if (ch[i] === "]") tag = false; continue; }
+      if (/\s/.test(ch[i])) { if (cur) { out.push([+s0.toFixed(3), +e0.toFixed(3), cur]); cur = ""; } continue; }
+      if (!cur) s0 = a[i];
+      cur += ch[i]; e0 = b[i];
+    }
+  }
+  if (cur) out.push([+s0.toFixed(3), +e0.toFixed(3), cur]);
+  return out;
+}
+
+export async function handle(req, url, env, cors, origin, allowed) {
+  const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  try {
+    if (!env.KV) return reply(503, { error: "Not switched on." });
+    const voice = !!env.FAL_KEY, talk = !!env.ANTHROPIC_API_KEY, d = day();
+    if (req.method === "GET" && url.pathname === "/onair/status") {
+      const [c, n] = await Promise.all([num(env, `oa:c:${d}`), num(env, `oa:n:${d}`)]);
+      return reply(200, { ok: true, voice: voice && c < DAY_CHARS, chat: talk && n < DAY_CHATS, left: { chars: Math.max(0, DAY_CHARS - c), chats: Math.max(0, DAY_CHATS - n) } });
+    }
+    if (req.method !== "POST") return reply(404, { error: "Not found." });
+    if (!allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });
+    const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+    let body; try { body = await req.json(); } catch { return reply(400, { error: "Bad request." }); }
+
+    if (url.pathname === "/onair/tts") {
+      if (!voice) return reply(503, { error: "No voice key.", code: "off" });
+      const text = String(body.text || "").trim().slice(0, MAX_LINE);
+      if (!text) return reply(400, { error: "Nothing to say." });
+      if (!await perHour(env, "t:" + ip, HOUR_LINES)) return reply(429, { error: "That is a lot of talking. Try again in an hour.", code: "rate_limited" });
+      const h = await sha(VOICE_ID + "|" + text);
+      const hit = await env.KV.getWithMetadata("oa:a:" + h, { type: "arrayBuffer" });
+      if (hit.value) return reply(200, { words: (hit.metadata || {}).words || [], audio: b64(hit.value), cached: true });
+      const used = await num(env, `oa:c:${d}`);
+      if (used + text.length > DAY_CHARS) return reply(429, { error: "Today's voice allowance is used up.", code: "allowance" });
+      await env.KV.put(`oa:c:${d}`, String(used + text.length), { expirationTtl: 3 * 86400 });
+      const r = await fetch(FAL_TTS, { method: "POST", headers: { Authorization: "Key " + String(env.FAL_KEY).trim(), "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: VOICE_ID, timestamps: true }) });
+      if (!r.ok) return reply(502, { error: "The voice service answered " + r.status + ".", code: "upstream_error" });
+      const j = await r.json(), a = await fetch(j.audio.url);
+      if (!a.ok) return reply(502, { error: "The recording could not be fetched.", code: "upstream_error" });
+      const buf = await a.arrayBuffer(), words = wordsFrom(j.timestamps);
+      await env.KV.put("oa:a:" + h, buf, { expirationTtl: 30 * 86400, metadata: { words: words.slice(0, 90) } });   // KV metadata holds 1 KB: long lines keep their first words
+      return reply(200, { words, audio: b64(buf) });
+    }
+
+    if (url.pathname === "/onair/chat") {
+      if (!talk) return reply(503, { error: "No chat key.", code: "off" });
+      if (!await perHour(env, "c:" + ip, HOUR_CHATS)) return reply(429, { error: "That is a lot of questions. Try again in an hour.", code: "rate_limited" });
+      const n = await num(env, `oa:n:${d}`);
+      if (n >= DAY_CHATS) return reply(429, { error: "Today's chat allowance is used up.", code: "rate_limited" });
+      const turns = typeof body.input === "string" ? [{ role: "user", content: body.input }] : Array.isArray(body.input) ? body.input : [];
+      const msgs = []; let size = 0;
+      for (const t of turns) {
+        if (!t || (t.role !== "user" && t.role !== "assistant") || typeof t.content !== "string") continue;
+        size += t.content.length;
+        if (msgs.length && msgs[msgs.length - 1].role === t.role) msgs[msgs.length - 1].content += "\n\n" + t.content; else msgs.push({ role: t.role, content: t.content });
+      }
+      if (!msgs.length || msgs[msgs.length - 1].role !== "user" || size > MAX_INPUT) return reply(400, { error: "Bad request." });
+      await env.KV.put(`oa:n:${d}`, String(n + 1), { expirationTtl: 3 * 86400 });
+      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: CHAT_MODEL, max_tokens: 500, messages: msgs }) });
+      if (!r.ok) return reply(502, { error: "The model answered " + r.status + ".", code: r.status === 429 ? "rate_limited" : "upstream_error" });
+      const j = await r.json();
+      return reply(200, { text: (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim() });
+    }
+    return reply(404, { error: "Not found." });
+  } catch (e) {
+    return reply(500, { error: "The desk tripped on that.", code: "upstream_error" });
+  }
+}

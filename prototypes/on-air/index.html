@@ -195,7 +195,10 @@ const SETS=[
 ];
 // Two ways to run. Inside Claude the models are assets of the page and Claude answers. Run from its own folder with server.py,
 // the page finds api/ping: the models are local files, the chat goes to the Anthropic API and the voice is UBIK's own, through fal.
-const apiReady=window.claude?Promise.resolve(null):fetch('api/ping').then(r=>r.ok?r.json():null).catch(()=>null);
+// On the open web the archive's desk (a Cloudflare Worker) gives him his voice and his answers, within a daily allowance.
+const DESK='https://ubikistan-guest-desk.ubikistan-archive.workers.dev/onair';
+const apiReady=window.claude?Promise.resolve(null):fetch('api/ping').then(r=>r.ok?r.json():null).then(j=>j&&j.ok?{...j,local:true,chatUrl:'api/chat',ttsUrl:'api/tts'}:null).catch(()=>null)
+  .then(a=>a||fetch(DESK+'/status').then(r=>r.ok?r.json():null).then(j=>j&&j.ok?{...j,desk:true,chatUrl:DESK+'/chat',ttsUrl:DESK+'/tts'}:null).catch(()=>null));
 let API=null;
 let setNow=SETS.find(s=>s.id===store.get('ubik.set'))||SETS[0];
 
@@ -222,7 +225,7 @@ async function liveData(base){        // on the open web: read the edition and l
 }
 async function loadData(){
   const r=await fetch('data/ubik.json');let d0=await r.json();
-  if(!window.claude&&!(await apiReady)&&!window.__TEST){try{d0=await liveData(d0)}catch(e){console.warn('live ledger unavailable, using the stored copy',e)}}
+  if(!window.claude&&!((await apiReady)||{}).local&&!window.__TEST){try{d0=await liveData(d0)}catch(e){console.warn('live ledger unavailable, using the stored copy',e)}}
   DATA=d0;
   const c=DATA.counts,read=new Date(DATA.read_at);
   $('src').replaceChildren('Ledger read ',read.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+read.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),' from ',Object.assign(el('a',null,'ubik.gold'),{href:'https://ubik.gold',rel:'noopener'}),', markets from Yahoo Finance'+(DATA.markets_at?' on '+new Date(DATA.markets_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''));
@@ -554,10 +557,12 @@ function speak(text,m,after){           // Claude voice if chosen and available;
     ttsPos={line:0,ms:0,at:performance.now()};
     speech.start(all,()=>offs[ttsPos.line]+ttsPos.ms+(performance.now()-ttsPos.at)*.9,null);
     const began=performance.now();   // if the voice fails at once, carry on with captions alone
-    tts.speak(lines.map((s,i)=>({text:untag(s),voice,id:'s'+i}))).then(fin,()=>{if(performance.now()-began<1500)silent(text,fin);else fin()});
+    tts.speak(lines.map((s,i)=>({text:untag(s),voice,id:'s'+i}))).then(fin,e=>{const code=(e&&e.code)||String(e);if(code!=='viewer_stopped'&&!voiceTold){voiceTold=true;addMsg('note','','The Claude voice did not play (reason: '+code+'). Lines continue as captions.')}if(performance.now()-began<1500)silent(text,fin);else fin()});
   }else silent(text,fin);
 }
 /* UBIK's own voice (local app): ElevenLabs Liam on Eleven v4 through fal, then the team's published treatment, with real word timings for his lips. */
+let voiceTold=false,clickTold=false;
+addEventListener('pointerdown',()=>{if(actx&&actx.state!=='running')actx.resume().catch(()=>{})});
 let falVoice=false,actx=null,voiceBus=null,curSrc=null,speakSeq=0;
 function voiceChain(){
   if(voiceBus)return;const C=window.AudioContext||window.webkitAudioContext;actx=new C();
@@ -577,9 +582,12 @@ function voiceChain(){
 const VOICE_TAG={amused:'dry',skeptical:'dry',concerned:'measured',firm:'plain',surprised:'plain'};
 const voiceText=s=>s.replace(new RegExp('\\[('+TAGS+')\\]','gi'),(m,x)=>'['+(VOICE_TAG[x.toLowerCase()]||x.toLowerCase())+']');
 async function speakUbik(lines,text,fin){
-  const my=++speakSeq;voiceChain();actx.resume();
-  const post=t=>fetch('api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(async j=>({words:j.words,buf:await actx.decodeAudioData(await (await fetch('api/audio/'+j.id)).arrayBuffer())}));
+  const my=++speakSeq;voiceChain();
+  await Promise.race([actx.resume().catch(()=>{}),new Promise(r=>setTimeout(r,350))]);
+  if(actx.state!=='running'){if(!clickTold){clickTold=true;addMsg('note','','Click anywhere on the page to switch his voice on.')}if(my===speakSeq)silent(text,fin);return}
+  const unb64=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
+  const post=t=>fetch(API.ttsUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw (j.code==='allowance'?'today\'s voice allowance is used up':j.code==='rate_limited'?'too many lines this hour':'status '+r.status);return j})
+    .then(async j=>({words:j.words,buf:await actx.decodeAudioData(j.audio?unb64(j.audio):await (await fetch('api/audio/'+j.id)).arrayBuffer())}));
   const segs=lines.map(l=>post(voiceText(l)));segs.forEach(p=>p.catch(()=>{}));
   try{for(let i=0;i<lines.length;i++){const seg=await segs[i];if(my!==speakSeq)return;
       const tag=lines[i].match(new RegExp('\\[('+TAGS+')\\]','i')),md=tag?tag[1].toLowerCase():null;
@@ -587,7 +595,7 @@ async function speakUbik(lines,text,fin){
         speech.start(seg.words.map(([a,b,w])=>[a*1000,b*1000,w,md]),()=>(actx.currentTime-t0)*1000,null);src.onended=res});
       if(my!==speakSeq)return}
     fin();
-  }catch(e){if(my===speakSeq){addMsg('note','','His voice did not come through ('+e+'), so this line is captions only.');silent(text,fin)}}
+  }catch(e){if(my===speakSeq){if(!voiceTold){voiceTold=true;addMsg('note','','His voice did not come through ('+e+'). Lines continue as captions.')}if(/allowance/.test(String(e)))falVoice=false;silent(text,fin)}}
 }
 function silent(text,fin){const t0=performance.now();speech.start(wordsFromText(text),()=>performance.now()-t0,fin)}
 
@@ -821,22 +829,27 @@ canvas.addEventListener('click',()=>{poke=.7});
 
 
 /* ---------- local app: the server stands in for Claude ---------- */
-apiReady.then(api=>{if(!api){if(!window.claude)$('scan').hidden=true;return}
+apiReady.then(api=>{API=api;
+  if(!api){if(!window.claude){$('scan').hidden=true;addMsg('note','','On this page his lines are captions only. "Read edition" plays his recorded voice.')}return}
   if(api.chat){const call=async(input,opts={})=>{let r,j;
-      try{r=await fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,web:!!opts.webSearch,tier:opts.modelTier||'default'}),signal:opts.signal});j=await r.json()}
+      try{r=await fetch(api.chatUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,web:!!opts.webSearch&&!!api.local,tier:opts.modelTier||'default'}),signal:opts.signal});j=await r.json()}
       catch(e){throw {code:e&&e.name==='AbortError'?'cancelled':'upstream_error',message:String(e)}}
       if(!r.ok)throw {code:j.code||'upstream_error',message:j.error||''};
       if(opts.onText)opts.onText({text:j.text,delta:j.text});return {text:j.text,truncated:false}};
     call.json=async(input,opts)=>{const {text}=await call(input,opts);const m=text.match(/\[[\s\S]*\]|\{[\s\S]*\}/);try{return JSON.parse(m?m[0]:text)}catch(e){throw {code:'invalid_json',text}}};
-    call.limits=async()=>({webSearch:true});sample=call;sampleTried=true}
-  else addMsg('note','','No Anthropic key found, so he answers from the ledger only. Put your key in a file named .anthropic_key next to .fal_key and restart.');
-  if(api.voice){falVoice=true;const v=$('voice');v.replaceChildren();for(const [val,lab] of [['ubik','Voice: UBIK'],['off','Voice off']]){const o=el('option',null,lab);o.value=val;v.append(o)}
+    call.limits=async()=>({webSearch:!!api.local});sample=call;sampleTried=true}
+  else if(api.local)addMsg('note','','No Anthropic key found, so he answers from the ledger only. Put your key in a file named .anthropic_key next to .fal_key and restart.');
+  else addMsg('note','','Free chat is resting for today. He still answers the standing questions.');
+  if(api.desk)$('scan').hidden=true;
+  if(api.voice){falVoice=true;const v=$('voice');v.replaceChildren();for(const [val,lab] of [['ubik','Voice on'],['off','Voice off']]){const o=el('option',null,lab);o.value=val;v.append(o)}
     voice=store.get('ubik.voice')==='off'?'off':'ubik';v.value=voice;v.hidden=false;v.onchange=()=>{voice=v.value;store.set('ubik.voice',voice);if(voice==='off')stopAll()}}
+  else if(api.desk)addMsg('note','','His voice has used today\'s allowance, so lines are captions until tomorrow. "Read edition" still plays his recorded voice.');
 });
 
 /* ---------- optional capabilities: Claude voice, dictation ---------- */
 (async()=>{if(!(window.claude&&window.claude.use))return;
   try{tts=await window.claude.use('tts')}catch(e){tts=null}
+  if(!tts)addMsg('note','','Claude did not offer a voice to this page, so his lines are captions only here. His own voice runs in the Mac version.');
   if(tts){const v=$('voice');v.hidden=false;$('voicelbl').hidden=false;v.value=voice;v.onchange=()=>{voice=v.value;store.set('ubik.voice',voice);if(voice==='off')try{tts.stop()}catch(e){}};
     try{tts.onLine(({line,id})=>{const n=id?+String(id).slice(1):line;ttsPos={line:Number.isFinite(n)?n:0,ms:0,at:performance.now()}});tts.onPosition(({ms})=>{ttsPos.ms=ms;ttsPos.at=performance.now()})}catch(e){}}
   let d=null;try{d=await window.claude.use('dictation')}catch(e){}
