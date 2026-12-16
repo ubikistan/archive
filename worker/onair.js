@@ -11,13 +11,14 @@
  * everyone together and an hourly one per visitor, kept in KV. Every spoken line is cached for 30 days, so a
  * line many visitors hear is paid for once. Only pages on the archive's own origins may call.
  */
+import { PROFILE } from "./onair_profile.js";
 const VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ";            // Liam, per ubik.gold/studio/voices/ubik.json
 const FAL_TTS = "https://fal.run/elevenlabs/tts/eleven-v4";
 const CHAT_MODEL = "claude-haiku-5-5";
 const DAY_CHARS = 30000;                            // new characters of speech per day, everyone together
 const DAY_CHATS = 300;                              // chat replies per day, everyone together
 const HOUR_LINES = 150;                             // newly spoken lines per visitor per hour (lines already recorded are free and not counted)
-const HOUR_CHATS = 25;                              // chat replies per visitor per hour
+const HOUR_CHATS = 30;                              // chat replies per visitor per hour
 const MAX_LINE = 420, MAX_INPUT = 90000;
 
 const day = () => new Date().toISOString().slice(0, 10);
@@ -67,6 +68,36 @@ async function synth(env, text) {
   return { buf: await a.arrayBuffer(), ...timings(ch, s, e) };
 }
 
+// ---- the daily brief: a few times a day UBIK reads the news (a web search on the archive's Anthropic key) and writes what he would say about it.
+// Every visitor gets the same brief, so his remarks are about today and their recordings are shared.
+const BRIEF_MODEL = "claude-sonnet-5-5", BRIEF_HOURS = 8, BRIEF_RUNS_A_DAY = 4;
+const clip = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
+async function makeBrief(env) {
+  const task = `MODE: PREP. English. Today is ${day()}. No audience. Your memory blocks are empty: no thesis book and nothing on the record yet.
+
+Task, a short form of DAILY PREP for office hours. Search the web for the most important news of the last 48 hours across geopolitics, the economy, society and technology, from named outlets. Choose the ten items that matter most and make them varied: no more than four on one subject.
+Reply with only a JSON array of 10 objects and nothing else:
+{"headline": up to 60 characters, "gist": one plain sentence on what happened, naming the outlet, "status": "confirmed" (several outlets) | "reported" (one outlet) | "x-only" (circulating on X, a rumour), "source": {"title": outlet, "url": https address}, "text": what you say about it unprompted during office hours, in your own manner, three or four spoken sentences and at most 70 words, "cue": a mood and a gesture from your profile, for example "sceptical, opens hands"}.
+For "text": say what happened in a clause, then your read. Use your method as a habit and never the same way twice: sometimes the players and what each can afford, sometimes the historical case and where it breaks, sometimes your own round number with a horizon and what would move it, and in at least three items a plain take with no number at all. End about half of them on a question for the room. One touch of your country or your temperament in two or three items, no more. Do not open two items the same way.
+The limits of your profile hold for every item. Never invent a fact or a quote. Label a rumour as a rumour. No probability on the price of any asset or token, no advice on what to buy or sell, nothing on the UBIK token. No odds on a named person's death or illness.`;
+  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: BRIEF_MODEL, max_tokens: 6000, system: [{ type: "text", text: PROFILE, cache_control: { type: "ephemeral" } }],
+      tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 6 }], messages: [{ role: "user", content: task }] }) });
+  if (!r.ok) throw new Error("model " + r.status);
+  const j = await r.json(), text = (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+  const m = text.match(/\[\s*\{[\s\S]*\}\s*\]/); if (!m) throw new Error("no items (" + j.stop_reason + ")");
+  const items = [];
+  for (const x of JSON.parse(m[0])) {
+    if (!x || typeof x.text !== "string") continue;
+    const say = x.text.split("\n").filter((l) => !/^\s*(CUE|NOTE|GO)\s*:/i.test(l)).join(" "), u = x.source && typeof x.source.url === "string" && /^https:\/\/[^\s"<>]+$/.test(x.source.url) ? x.source.url.slice(0, 300) : null;
+    if (clip(say, 700).length < 40) continue;
+    items.push({ headline: clip(x.headline, 80), gist: clip(x.gist, 260), status: ["confirmed", "reported", "x-only"].includes(x.status) ? x.status : "reported",
+      source: u ? { title: clip(x.source.title, 80), url: u } : null, text: clip(say, 700), cue: clip(x.cue, 60) });
+  }
+  if (items.length < 4) throw new Error("too few items");
+  return { at: Date.now(), day: day(), items: items.slice(0, 10) };
+}
+
 export async function handle(req, url, env, cors, origin, allowed) {
   const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
   try {
@@ -82,6 +113,18 @@ export async function handle(req, url, env, cors, origin, allowed) {
       const r = await fetch("https://ubik.gold" + p, { cf: { cacheTtl: 3600, cacheEverything: true } });
       if (!r.ok) return reply(502, { error: "ubik.gold answered " + r.status + "." });
       return new Response(r.body, { status: 200, headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=3600" } });
+    }
+    if (url.pathname === "/onair/brief") {
+      const b = await env.KV.get("oa:brief", { type: "json" }), stale = !b || Date.now() - b.at > BRIEF_HOURS * 3600e3;
+      if (req.method === "GET" || !stale) return reply(200, { brief: b || null, stale: stale && talk });
+      if (req.method !== "POST" || !allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });
+      if (!talk) return reply(503, { error: "No model key.", code: "off" });
+      if (await env.KV.get("oa:brief:lock")) return reply(200, { brief: b || null, busy: true });        // someone else's visit is already fetching it
+      const runs = await num(env, `oa:b:${d}`);
+      if (runs >= BRIEF_RUNS_A_DAY) return reply(200, { brief: b || null, stale: false });
+      await Promise.all([env.KV.put("oa:brief:lock", "1", { expirationTtl: 300 }), env.KV.put(`oa:b:${d}`, String(runs + 1), { expirationTtl: 3 * 86400 })]);
+      try { const nb = await makeBrief(env); await env.KV.put("oa:brief", JSON.stringify(nb)); await env.KV.delete("oa:brief:lock"); return reply(200, { brief: nb, fresh: true }); }
+      catch (e) { await env.KV.delete("oa:brief:lock"); return reply(502, { error: "The brief did not come through: " + String(e && e.message || e).slice(0, 120), brief: b || null }); }
     }
     if (req.method !== "POST") return reply(404, { error: "Not found." });
     if (!allowed.includes(origin)) return reply(403, { error: "Use the page on the archive." });
