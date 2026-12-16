@@ -780,5 +780,46 @@
   "drafted": 0,
   "filed": [],
   "cut": []
+ },
+ {
+  "date": "2026-12-16",
+  "time": "04:34",
+  "drafted": 6,
+  "filed": [
+   {
+    "code": "MSA/PH/1974/0001",
+    "gap": "The Republic 1966–1989: MSA ordinary events thin; the 1974 State Reorganisation Act has stamps and a banknote but no picture of the people",
+    "test": "Shows a part of ordinary life not shown yet",
+    "contradicts": null,
+    "picture": true,
+    "reader": "6/10, A visible, specific picture of people at the 1974 Constitution, but the clause explaining the empty centre says too much and is trimmed."
+   },
+   {
+    "code": "MCA/PH/2007/0001",
+    "gap": "2007, a thin year: one record, and nothing of the music nights the Ministry of Culture ran",
+    "test": "Shows a part of ordinary life not shown yet, and adds a first record of Soudure before the 2008 corridor photograph",
+    "contradicts": null,
+    "picture": true,
+    "reader": "6/10, A first picture of Soudure and of a Ministry of Culture music night, with a quiet link to the 2008 corridor photograph; the suited man at the edge is a mild wink."
+   }
+  ],
+  "cut": [
+   {
+    "title": "Market stalls at a gravel crossing, autumn 1965",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Open day at the Cooling Lakes, a school class before the monitor wall",
+    "why": "cut by the reader: A school group in front of monitors adds nothing to NICC after 1990, and the dark monitor and 'ask about the dark one' is a stock hint."
+   },
+   {
+    "title": "Continuity suite, UNT television centre, midnight, channel 1",
+    "why": "cut by the reader: It reuses the 01.01.1986 clock joke from the 2000 inspection tag and adds only a cute note, so it decorates what the archive already holds."
+   },
+   {
+    "title": "Advanced Systems Group summer day, the Heat Wells",
+    "why": "cut by the reader: The unattended laptop, the frog and AIXBT not quite in frame are three winks stacked on a picnic, which makes it tidy and symbolic."
+   }
+  ]
  }
 ]
