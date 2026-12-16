@@ -19,7 +19,7 @@
 
 // Every release gets a new number and a line here, and a copy in worker/ripple_bot_versions/v<number>.js
 // (not loaded; kept so any earlier version can be put back by copying it over this file).
-export const VERSION = "2.9";
+export const VERSION = "2.10";
 const CHANGES = [
   ["1.0", "2026-11-05", "First release: reads both groups, links X accounts, finds and measures posts, morning digest, weekly leaderboard, settings."],
   ["1.1", "2026-11-05", "Watch list: core admins add X accounts with /watch and the bot scores them without anyone linking. /scan runs a search now. New accounts are searched three days back."],
@@ -41,6 +41,7 @@ const CHANGES = [
   ["2.7", "2026-11-12", "/export sends a spreadsheet (CSV) of every registered post: account, date, kind, text, views, replies, quotes, bookmarks, reposts, likes, impact, UBIK focus, node, format, fit, flag and link. Core group admins only."],
   ["2.8", "2026-11-12", "House style: fit is scored against the playbook's House style (the record and one dated case, explained like a guide, vision through culture, own work). Money framing gets its own flag; repeated posts are counted and named in the core group."],
   ["2.9", "2026-12-02", "Onboarding focus: the bot keeps a list of every X account seen posting about UBIK and spots first-time posters; it counts new faces in the chats. The morning steer gets a Newcomers section (who to welcome, which first posts to answer) and writes its topics for people who have never heard of UBIK. The weekly board and /playbook show what is new."],
+  ["2.10", "2026-12-16", "Pause switch: with paused on, the bot reads nothing on X, posts nothing and ignores the chats. In the core group an admin can still use /set paused off, /settings and /version. Paused from deploy."],
 ];
 
 const DESK = "https://ubikistan-guest-desk.ubikistan-archive.workers.dev";
@@ -55,6 +56,7 @@ const LINK_PAGE = "https://ubikistan.org/ripple/link/";
 const TZ = "Europe/Amsterdam";
 const NODES = ["Generative TV", "Characters as channels", "What the character knows", "Community first", "The lineage and the world"];
 const DEFAULTS = {
+  paused: "on",                  // on: the bot does nothing until a core admin sends /set paused off
   digest: "on", digest_hour: "9",
   board: "on", board_day: "7", board_hour: "19",
   daily_cap: "600",              // X posts read per day, at most (about $0.005 each)
@@ -204,6 +206,11 @@ async function update(env, u) {
   const chat = String(msg.chat.id), text = String(msg.text || msg.caption || "");
   const known = chat === c.core_chat || chat === c.community_chat;
   const cmd = /^\/([a-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/i.exec(text.trim());
+  if (c.paused === "on") {
+    // paused: only a core admin can look or switch it back on
+    if (!cmd || chat !== c.core_chat || !["set", "settings", "version"].includes(cmd[1].toLowerCase())) return;
+    if (!await isChatAdmin(env, chat, msg.from && msg.from.id)) return;
+  }
   if (msg.chat.type === "private") { await person(env, msg.from); return dm(env, msg, cmd, c); }
   if (cmd && cmd[1].toLowerCase() === "setup") return setupChat(env, msg, (cmd[2] || "").trim().toLowerCase(), c);
   if (!known) return;
@@ -364,7 +371,7 @@ async function groupCommand(env, msg, name, arg, c) {
     if (["daily_cap", "per_day", "keep_days"].includes(m[1]) && !(/^\d+$/.test(v) && +v >= 1 && +v <= 100000)) return r(`${m[1]} is a whole number, like /set ${m[1]} ${DEFAULTS[m[1]]}`);
     if (m[1] === "preview_min_focus" && !(/^(0(\.\d+)?|1(\.0+)?)$/.test(v))) return r("preview_min_focus is a number from 0 to 1, like 0.25");
     if (m[1] === "board_day" && !(+v >= 1 && +v <= 7)) return r("Days run from 1 (Monday) to 7 (Sunday).");
-    if (["digest", "board"].includes(m[1]) && !["on", "off"].includes(v)) return r("That one is on or off.");
+    if (["digest", "board", "paused"].includes(m[1]) && !["on", "off"].includes(v)) return r("That one is on or off.");
     if (m[1] === "focus" && !["ai", "rules", "off"].includes(v)) return r("focus is ai, rules or off.");
     if (m[1] === "team") { const hs = v.split(/[\s,]+/).map((h) => h.replace(/^@/, "").toLowerCase()).filter(Boolean); if (hs.some((h) => !/^[a-z0-9_]{1,15}$/.test(h))) return r("team is a list of X handles: /set team ubik_gold 0rxbt"); v = hs.join(" "); }
     if (m[1] === "node_start" && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(v + "T12:00:00Z").getUTCDay() === 1)) return r("node_start is a Monday, like 2026-11-02.");
@@ -1007,6 +1014,7 @@ export async function sendDigest(env, c, now_) {
 export async function tick(env) {
   if (!env.DB) return;
   const c = await cfgAll(env);
+  if (c.paused === "on") return { paused: true };
   const out = {};
   if (env.TG_BOT_TOKEN && c.hook !== await hookSecret(env)) out.setup = await setup(env);
   await env.DB.prepare("DELETE FROM tg_msgs WHERE at < ?").bind(iso(Date.now() - (parseInt(c.keep_days, 10) || 7) * 864e5)).run();
