@@ -278,7 +278,7 @@ const face={cur:{},tgt:{}};           // morph weights: current and target
 const pointer={x:0,y:0,on:false};
 let framing=0,cutAt=0,poke=0,sceneReady=false;
 const place={mark:new THREE.Vector3(),cam:new THREE.Vector3(),right:new THREE.Vector3(),dh:new THREE.Vector3(),floor:0,pts:[],near:[]};
-const actor={target:null,arrive:null,yaw:0,faceYaw:null,walkW:0,moving:false};   // where he is walking to, which way he faces
+const actor={target:null,arrive:null,yaw:0,faceYaw:null,walkW:0,moving:false,spd:0};   // where he is walking to, which way he faces
 const camLook=new THREE.Vector3();let camFov=31,camSnap=true,idleA,walkA;
 const DOWN=new THREE.Vector3(0,-1,0);
 const angDiff=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d};
@@ -392,7 +392,7 @@ const eyes={x:0,y:0,tx:0,ty:0,next:0};
 
 const TAGS='calm|dry|plain|measured|amused|concerned|surprised|firm|skeptical';
 // Arms: how far each joint is turned from the idle pose (radians), eased toward a target. u = upper arm forward, f = forearm bend, o = upper arm out, w = wrist turn.
-const arms={cur:{ru:0,rf:0,ro:0,rw:0,lu:0,lf:0,lo:0,lw:0},tgt:{ru:0,rf:0,ro:0,rw:0,lu:0,lf:0,lo:0,lw:0},until:0,beat:0,emph:0,nod:0,tilt:0,wide:0};
+const arms={cur:{ru:0,rf:0,ro:0,rw:0,lu:0,lf:0,lo:0,lw:0},tgt:{ru:0,rf:0,ro:0,rw:0,lu:0,lf:0,lo:0,lw:0},until:0,beat:0,emph:0,nod:0,tilt:0,wide:0,fing:null};
 const GESTURES=[
   {ru:.35,rf:1.35,ro:.15,rw:.5,lu:.35,lf:1.35,lo:.15,lw:.5},
   {ru:.5,rf:1.5,ro:.1,rw:.2,lu:0,lf:.15,lo:0,lw:0},
@@ -426,7 +426,7 @@ const OPEN_V=new Set(['aa','E','I','O','U']),SHUT_V=new Set(['PP','FF']);
 const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qy=new THREE.Quaternion(),qp=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
 let gaze={x:0,y:0};
 /* ---------- dances: between takes he does a turn on the floor, on the beat of the music (128 a minute) ---------- */
-const BEAT=60/128,dance={k:null,t0:0,dur:0,yaw0:0,y0:0,left:0,cam:0,walk:false,head:0,lean:0,next:14,was:'calm',last:''};
+const BEAT=60/128,dance={k:null,t0:0,dur:0,yaw0:0,y0:0,left:0,cam:0,walk:false,head:0,lean:0,sway:0,drop:0,twist:0,next:14,was:'calm',last:''};
 const POSE={
   up:{ru:2.5,rf:.15,ro:.35,rw:0,lu:-.1,lf:1.5,lo:.55,lw:0},down:{ru:.6,rf:.3,ro:-.55,rw:0,lu:-.1,lf:1.5,lo:.55,lw:0},
   roof:{ru:2.2,rf:1.0,ro:.25,rw:0,lu:2.2,lf:1.0,lo:.25,lw:0},roof2:{ru:2.6,rf:.15,ro:.25,rw:0,lu:2.6,lf:.15,lo:.25,lw:0},
@@ -446,23 +446,26 @@ function startDance(kind,t){
       dance.yaw0=y;if(dance.left)break}
   }
   mood='amused';actor.faceYaw=null;$('air').textContent='Dancing';return true}
-function endDance(t){dance.k=null;dance.walk=false;dance.head=0;dance.lean=0;ubik.position.y=dance.y0;rest();if(mood==='amused')mood=dance.was;actor.faceYaw=yawTo(place.cam);dance.next=t+22+Math.random()*30;auto.hold=Math.max(auto.hold,t+1);if(!speech.active&&!busy)$('air').textContent='On air'}
+function endDance(t){arms.fing=null;dance.k=null;dance.walk=false;dance.head=0;dance.lean=0;ubik.position.y=dance.y0;rest();if(mood==='amused')mood=dance.was;actor.faceYaw=yawTo(place.cam);dance.next=t+22+Math.random()*30;auto.hold=Math.max(auto.hold,t+1);if(!speech.active&&!busy)$('air').textContent='On air'}
 function danceStep(t,dt){
-  const u=t-dance.t0,b=u/BEAT,bi=Math.floor(b),ph=b-bi,k=dance.k,face=yawTo(place.cam),hit=Math.abs(Math.sin(b*Math.PI));
+  const u=t-dance.t0,b=u/BEAT,bi=Math.floor(b),ph=b-bi,k=dance.k,face=yawTo(place.cam),hit=Math.abs(Math.sin(b*Math.PI)),sw=Math.sin(b*Math.PI),sw2=Math.sin(b*Math.PI/2);
   if(u>dance.dur||speech.active||busy||actor.target){endDance(t);return}
-  let y=0;dance.walk=false;dance.head=0;dance.lean=0;
+  let y=0;dance.walk=false;dance.head=0;dance.lean=0;dance.sway=0;dance.drop=0;dance.twist=0;arms.fing={r:'rest',l:'rest'};
+  const groove=()=>{dance.drop=hit*.05;dance.sway=sw*1.5;dance.twist=sw*.22};
   if(k==='moonwalk'){
     if(u<.7){actor.yaw+=clamp(angDiff(dance.yaw0,actor.yaw),-dt*5,dt*5);rest()}
-    else if(u<4.3){actor.yaw=dance.yaw0;dance.walk=true;dance.lean=.1;const st=Math.min(dance.left,.62*dt);dance.left-=st;ubik.position.x-=Math.sin(actor.yaw)*st;ubik.position.z-=Math.cos(actor.yaw)*st}
-    else if(u<4.9){actor.yaw=dance.yaw0+e3((u-4.3)/.6)*(Math.PI*2+angDiff(face,dance.yaw0));pose('tuck')}
-    else{actor.yaw=face;pose('up');y=-hit*.025}
+    else if(u<4.3){actor.yaw=dance.yaw0;dance.walk=true;dance.lean=.12;const st=Math.min(dance.left,.62*dt);dance.left-=st;ubik.position.x-=Math.sin(actor.yaw)*st;ubik.position.z-=Math.cos(actor.yaw)*st}
+    else if(u<4.9){actor.yaw=dance.yaw0+e3((u-4.3)/.6)*(Math.PI*2+angDiff(face,dance.yaw0));pose('tuck');arms.fing={r:'fist',l:'fist'};dance.drop=.05}
+    else{actor.yaw=face;pose('up');arms.fing={r:'point',l:'fist'};dance.drop=hit*.03;dance.sway=-1.4;dance.twist=.18}
   }else if(k==='spin'){
-    if(u<1.3){actor.yaw=face+e3(u/1.3)*Math.PI*4;pose('tuck')}else{actor.yaw=face;pose(bi%2?'down':'up');y=-hit*.03}
-  }else if(k==='disco'){actor.yaw=face+Math.sin(b*Math.PI)*.2;pose((bi>>1)%2?'down':'up');y=-hit*.04;dance.lean=Math.sin(b*Math.PI)*.05}
-  else if(k==='robot'){pose(['rob1','rob2','rob3','rob4'][bi%4]);for(const n in arms.cur)arms.cur[n]+=(arms.tgt[n]-arms.cur[n])*Math.min(1,dt*20);
-    dance.head=[.7,-.7,0,0][bi%4]*(ph<.7?1:0);actor.yaw=face+[0,.5,0,-.5][(bi>>1)%4];dance.lean=bi%4===3?.12:0}
-  else if(k==='roof'){actor.yaw=face;pose(ph<.5?'roof2':'roof');y=hit*.07}
-  else{actor.yaw=face+Math.sin(b*Math.PI/2)*.4;pose(bi%2?'pumpL':'pumpR');y=-hit*.045;dance.lean=.06}
+    if(u<.35){actor.yaw=face;pose('tuck');dance.drop=.09;dance.twist=-.4}                          // winds up first
+    else if(u<1.5){actor.yaw=face+e3((u-.35)/1.15)*Math.PI*4;pose('tuck');arms.fing={r:'fist',l:'fist'};dance.drop=.03}
+    else{actor.yaw=face;const up=bi%2===0;pose(up?'up':'down');arms.fing={r:'point',l:'fist'};dance.drop=hit*.04;dance.sway=up?-1.5:1.3;dance.twist=up?.2:-.25}
+  }else if(k==='disco'){actor.yaw=face;const up=(bi>>1)%2===0;pose(up?'up':'down');arms.fing={r:'point',l:'fist'};dance.drop=hit*.045;dance.sway=(up?-1:1)*(1.1+.5*hit);dance.twist=up?.24:-.3;dance.lean=up?-.04:.1}
+  else if(k==='robot'){pose(['rob1','rob2','rob3','rob4'][bi%4]);arms.fing={r:'open',l:'open'};
+    dance.head=[.7,-.7,0,0][bi%4]*(ph<.7?1:0);actor.yaw=face;dance.twist=[0,.4,0,-.4][(bi>>1)%4];dance.lean=bi%4===3?.2:0;dance.sway=[0,1,0,-1][bi%4];dance.drop=bi%4===3?.07:0}
+  else if(k==='roof'){actor.yaw=face;pose(ph<.5?'roof2':'roof');arms.fing={r:'open',l:'open'};const j=Math.sin(b*Math.PI*2);dance.drop=Math.max(0,-j)*.08;y=Math.max(0,j)*.06;dance.sway=sw2*.6}   // sinks, then hops
+  else{actor.yaw=face+sw2*.18;pose(bi%2?'pumpL':'pumpR');arms.fing={r:'fist',l:'fist'};dance.drop=hit*.07;dance.sway=sw2*1.7;dance.twist=sw2*.3;dance.lean=.07}
   if(ph<.12&&k!=='robot')arms.emph=Math.max(arms.emph,.5);
   ubik.position.y=dance.y0+y;
 }
@@ -473,11 +476,12 @@ function frame(t,dt){
   if(actor.target){const dx=actor.target.x-ubik.position.x,dz=actor.target.z-ubik.position.z,dist=Math.hypot(dx,dz),diff=angDiff(Math.atan2(dx,dz),actor.yaw);
     actor.yaw+=clamp(diff,-dt*3.4,dt*3.4);
     if(dist<.06){ubik.position.x=actor.target.x;ubik.position.z=actor.target.z;actor.target=null;const f=actor.arrive;actor.arrive=null;if(f)f()}
-    else if(Math.abs(diff)<.55){const st=Math.min(dist,1.22*dt);ubik.position.x+=dx/dist*st;ubik.position.z+=dz/dist*st;moving=true}
+    else if(Math.abs(diff)<.55){actor.spd+=(Math.min(1.25,Math.max(.32,dist*2.1))-actor.spd)*Math.min(1,dt*3.2);const st=Math.min(dist,actor.spd*dt);ubik.position.x+=dx/dist*st;ubik.position.z+=dz/dist*st;moving=true}   // sets off and pulls up gradually
   }else if(actor.faceYaw!=null){const diff=angDiff(actor.faceYaw,actor.yaw);actor.yaw+=clamp(diff,-dt*2.6,dt*2.6);if(Math.abs(diff)<.02)actor.faceYaw=null}
-  actor.moving=moving;actor.walkW+=((moving||dance.walk?1:0)-actor.walkW)*Math.min(1,dt*7);walkA.setEffectiveWeight(actor.walkW);idleA.setEffectiveWeight(1-actor.walkW);
+  if(!moving)actor.spd+=(0-actor.spd)*Math.min(1,dt*6);walkA.timeScale=moving?clamp(actor.spd/1.22,.55,1.05):1;
+  actor.moving=moving;actor.walkW+=((dance.walk?1:moving?clamp(actor.spd/.9,.3,1):0)-actor.walkW)*Math.min(1,dt*6);walkA.setEffectiveWeight(actor.walkW);idleA.setEffectiveWeight(1-actor.walkW);
   ubik.rotation.y=actor.yaw;
-  mixer.update(dt);
+  mixer.update(dt);poseKeep();
   // where he looks: at the viewer's pointer when it is over the screen, otherwise at the lens with small drifts
   if(t>eyes.next){const r=Math.random(),talk=speech.active;   // mostly the lens, with glances aside and down, quicker when idle
     if(r<(talk?.72:.45)){eyes.tx=(Math.random()-.5)*.12;eyes.ty=(Math.random()-.5)*.08;eyes.next=t+.7+Math.random()*(talk?2.4:1.6)}
@@ -491,11 +495,12 @@ function frame(t,dt){
   gaze.x+=(gx-gaze.x)*Math.min(1,dt*5);gaze.y+=(gy-gaze.y)*Math.min(1,dt*5);
   const sp=speech.active?Math.sin(t*2.1)*.035:0;
   ubik.updateMatrixWorld(true);
+  moveBody(t,dt);
   const toCam=clamp(angDiff(yawTo(place.cam),actor.yaw),-1.1,1.1)*(actor.moving?.35:.8)+scan.look;   // his head finds the lens when his body faces elsewhere
   arms.nod+=((speech.active?Math.sin(t*3.1)*.03:0)+arms.emph*.11-arms.nod)*Math.min(1,dt*10);
   const tiltT=speech.active?(mood==='skeptical'||mood==='dry'?.12:mood==='concerned'?-.1:Math.sin(t*.7)*.05):0;arms.tilt+=(tiltT-arms.tilt)*Math.min(1,dt*3);
   turnLocal(bones.neck_01,gaze.x*.16+sp-toCam*.4,-gaze.y*.07+arms.nod*.4,arms.tilt*.4);turnLocal(bones.Head,gaze.x*.2+sp-toCam*.5,-gaze.y*.1+(poke>0?-.05:0)+arms.nod,arms.tilt);
-  if(dance.k){if(dance.head)turnLocal(bones.Head,dance.head,0,0);if(dance.lean)turnLocal(bones.spine_02,0,dance.lean,0)}
+  if(dance.k&&dance.head)turnLocal(bones.Head,dance.head,0,0);
   moveArms(t,dt);
   // face
   const T={};Object.assign(T,MOODS[mood]||{});
@@ -534,7 +539,8 @@ function frame(t,dt){
   bokeh.enabled=gfx.q>=2;bokeh.uniforms.focus.value=Math.hypot(P.x-camera.position.x,P.z-camera.position.z);bokeh.uniforms.maxblur.value=.0022+.0022*(1-w);
   glow+=(((mood==='thinking'||scan.busy)?1:0)-glow)*Math.min(1,dt*4);if(eyeMat)eyeMat.emissiveIntensity=glow*(2.6+Math.sin(t*5)*.7);bloom.strength=.2+glow*.5;   // his eyes light up while he thinks
   grain.uniforms.time.value=Math.floor(t*24)*1.7;
-  composer.render(dt);
+  if(!window.__skip)composer.render(dt);
+  poseBack();
   if(!window.__TEST){gfx.n++;if(dt>.034)gfx.slow++;if(gfx.n>=90){if(gfx.slow>60&&gfx.q>0){gfx.q--;resize()}gfx.n=gfx.slow=0}}   // under about 30 frames a second: drop the depth of field, then resolution
 }
 const qr=new THREE.Quaternion(),ax=new THREE.Vector3();
@@ -547,17 +553,69 @@ function turnLocal(bone,yaw,pitch,roll){ // add a turn to a bone the clip has ju
 function turnAxis(bone,axis,angle){if(!bone||!angle)return;bone.parent.getWorldQuaternion(qa);qb.copy(qa).invert();qp.setFromAxisAngle(axis,angle);bone.quaternion.premultiply(qa).premultiply(qp).premultiply(qb)}
 const aF=new THREE.Vector3(),aR=new THREE.Vector3(),aD=new THREE.Vector3(),aE=new THREE.Vector3();
 const ARM={u:-1,o:-1,f:-1,w:1};
+// The clips only write a bone when its value changes, so whatever is added on top is taken off again after the picture is drawn; otherwise it would pile up frame on frame.
+let kept=null;
+function poseKeep(){if(!kept)kept=Object.values(bones).map(b=>({b,q:new THREE.Quaternion(),p:new THREE.Vector3()}));for(const k of kept){k.q.copy(k.b.quaternion);k.p.copy(k.b.position)}}
+function poseBack(){if(kept)for(const k of kept){k.b.quaternion.copy(k.q);k.b.position.copy(k.p)}}
+/* ---------- the body: springs in place of straight easing, and every part answers the part next to it ---------- */
+const SP={};
+function spring(id,target,stiff,damp,dt){const p=SP[id]||(SP[id]={x:target,v:0});p.v+=((target-p.x)*stiff-p.v*damp)*dt;p.x+=p.v*dt;return p.x}
+function turnQ(bone,q){if(!bone)return;bone.parent.getWorldQuaternion(qa);qb.copy(qa).invert();bone.quaternion.premultiply(qa).premultiply(q).premultiply(qb)}
+const body={shift:1,next:4,yaw0:0,sh:0};
+const LEGS=[['thigh_l','calf_l','foot_l'],['thigh_r','calf_r','foot_r']].map(n=>({n,T:new THREE.Vector3(),q:new THREE.Quaternion()}));
+const iA=new THREE.Vector3(),iB=new THREE.Vector3(),iC=new THREE.Vector3(),iN=new THREE.Vector3(),iq=new THREE.Quaternion();
+function legIK(L){      // put the foot back where the clip had it after the hips have moved: knee first, then the whole leg
+  const th=bones[L.n[0]],ca=bones[L.n[1]],ft=bones[L.n[2]];if(!th||!ca||!ft)return;
+  th.getWorldPosition(iA);ca.getWorldPosition(iB);ft.getWorldPosition(iC);
+  const ab=iA.distanceTo(iB),bc=iB.distanceTo(iC),at=clamp(iA.distanceTo(L.T),Math.abs(ab-bc)+.002,(ab+bc)*.999);
+  aD.subVectors(iA,iB);aE.subVectors(iC,iB);const cur=aD.angleTo(aE),des=Math.acos(clamp((ab*ab+bc*bc-at*at)/(2*ab*bc),-1,1));
+  iN.crossVectors(aD,aE);if(iN.lengthSq()<1e-9)iN.copy(aR);else iN.normalize();
+  turnAxis(ca,iN,des-cur);
+  ft.getWorldPosition(iC);aD.subVectors(iC,iA).normalize();aE.subVectors(L.T,iA).normalize();turnQ(th,iq.setFromUnitVectors(aD,aE));
+  ft.parent.getWorldQuaternion(qa);ft.quaternion.copy(qa.invert()).multiply(L.q);
+}
+function moveBody(t,dt){
+  const P=bones.pelvis;if(!P)return;const k=1-actor.walkW,D=dance.k?dance:null,stiff=D&&D.k==='robot';
+  aF.set(Math.sin(actor.yaw),0,Math.cos(actor.yaw));aR.set(-aF.z,0,aF.x);
+  if(t>body.next){body.shift=(body.shift>0?-1:1)*(.55+Math.random()*.45);body.next=t+(speech.active?2.5:4.5)+Math.random()*5}     // he shifts his weight from one leg to the other
+  const rate=clamp(angDiff(actor.yaw,body.yaw0)/Math.max(dt,.001),-2.5,2.5);body.yaw0=actor.yaw;
+  const breath=Math.sin(t*1.3),c=arms.cur;
+  const sh=body.sh=spring('sh',D?D.sway:body.shift,D?(stiff?260:120):8,D?(stiff?30:15):4.6,dt);
+  const drop=spring('drop',D?D.drop:Math.abs(sh)*.012+arms.emph*.012+(speech.active?.004:0),stiff?260:130,stiff?30:15,dt);
+  const lean=spring('lean',(D?D.lean:0)+actor.walkW*.07+arms.emph*.06+(speech.active?.025:0),stiff?260:60,stiff?30:10,dt);
+  const twist=spring('twist',(D?D.twist:0)+(c.ru-c.lu)*.09*k+gaze.x*-.05*k,stiff?260:55,stiff?30:9.5,dt);
+  const bank=spring('bank',D?0:-rate*.035,40,9,dt);
+  if(k>.03){
+    for(const L of LEGS){const f=bones[L.n[2]];if(f){f.getWorldPosition(L.T);f.getWorldQuaternion(L.q)}}
+    P.parent.getWorldQuaternion(qa);const sc=P.parent.getWorldScale(iB).x||1;
+    iA.copy(aR).multiplyScalar(sh*.034*k).addScaledVector(UP,-drop*k).addScaledVector(aF,lean*.05*k).applyQuaternion(qb.copy(qa).invert()).divideScalar(sc);P.position.add(iA);
+    turnAxis(P,aF,-sh*.045*k);turnAxis(P,UP,twist*-.35*k);
+    P.updateMatrixWorld(true);
+    for(const L of LEGS)legIK(L);
+  }
+  const roll=sh*.036*k+bank;
+  for(const n of ['spine_01','spine_02','spine_03']){const b=bones[n];turnAxis(b,aF,roll);turnAxis(b,aR,-lean/3-(n==='spine_03'?breath*.012:0));turnAxis(b,UP,twist*.45)}
+  turnAxis(bones.neck_01,aF,-roll*1.6);turnAxis(bones.neck_01,UP,-twist*.9);turnAxis(bones.neck_01,aR,lean*.6);     // his head stays level and on the lens while the body moves under it
+}
+const CURL={open:[.05,.05],rest:[.2,.2],fist:[1.05,1.05],point:[0,1.1]},fTip=new THREE.Vector3(),fK=new THREE.Vector3();   // [index, the other three], radians a joint
 function moveArms(t,dt){
-  const k=1-actor.walkW,c=arms.cur,g=arms.tgt,e=Math.min(1,dt*6);
+  const k=1-actor.walkW,c=arms.cur,g=arms.tgt,snap=dance.k==='robot';
   if(arms.until>0&&t>arms.until){rest();arms.until=0}
-  for(const n in c)c[n]+=(g[n]-c[n])*e;
+  for(const n in c){const ch=n[1];c[n]=snap?spring('a'+n,g[n],300,34,dt):ch==='f'?spring('a'+n,g[n],46,8.2,dt):ch==='w'?spring('a'+n,g[n],38,6.5,dt):spring('a'+n,g[n],58,10.5,dt)}   // the upper arm leads, forearm and wrist follow and settle late
   arms.beat+=(0-arms.beat)*Math.min(1,dt*9);arms.emph+=(0-arms.emph)*Math.min(1,dt*4);
   aF.set(Math.sin(actor.yaw),0,Math.cos(actor.yaw));aR.set(-aF.z,0,aF.x);
-  const b=arms.beat*.22;
+  const b=arms.beat*.22,breath=Math.sin(t*1.3);
   for(const [sd,sg] of [['r',1],['l',-1]]){const U=bones['upperarm_'+sd],Fo=bones['lowerarm_'+sd],H=bones['hand_'+sd];if(!U)continue;
-    turnAxis(U,aR,-c[sd+'u']*k*ARM.u);turnAxis(U,aF,sg*c[sd+'o']*k*ARM.o);
-    turnAxis(Fo,aR,-(c[sd+'f']-(c[sd+'f']>.3?b:0))*k*ARM.f);
+    const up=c[sd+'u'],out=c[sd+'o'],fo=c[sd+'f'];
+    turnAxis(bones['clavicle_'+sd],aF,-sg*(clamp(up-.5,0,2)*.2+Math.max(0,out)*.12+breath*.012+arms.emph*.03)*(.3+.7*k));turnAxis(bones['clavicle_'+sd],UP,sg*clamp(up,0,1.2)*.1*k);   // the shoulder rises and comes round with the arm
+    turnAxis(U,aR,-up*k*ARM.u);turnAxis(U,aF,sg*out*k*ARM.o);
+    turnAxis(Fo,aR,-(fo-(fo>.3?b:0))*k*ARM.f);
     if(H&&c[sd+'w']){H.getWorldPosition(aD);Fo.getWorldPosition(aE);aD.sub(aE).normalize();turnAxis(H,aD,sg*c[sd+'w']*k*ARM.w)}
+    // fingers: loose at rest, open when he gestures, a fist or a pointing finger when a pose asks
+    const want=CURL[dance.k&&arms.fing?arms.fing[sd]||'rest':(g[sd+'f']>.4||g[sd+'u']>.4)?'open':'rest'],ci=spring('fi'+sd,want[0],70,11,dt),co=spring('fo'+sd,want[1],60,10,dt);
+    const i1=bones['index_01_'+sd],p1=bones['pinky_01_'+sd];
+    if(i1&&p1&&(ci>.02||co>.02)){i1.getWorldPosition(fK);p1.getWorldPosition(fTip);fK.sub(fTip).normalize();
+      for(const [f,v] of [['index',ci],['middle',co],['ring',co*1.05],['pinky',co*1.1]])for(const jn of ['01','02','03'])turnAxis(bones[f+'_'+jn+'_'+sd],fK,sg*v*(jn==='01'?.8:1))}
   }
 }
 
@@ -965,7 +1023,7 @@ apiReady.then(api=>{API=api;
 })();
 
 /* ---------- start ---------- */
-window.__ubik={dance:startDance,danceState:dance,music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{speech.tick(t);frame(t,dt)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
+window.__ubik={bones,body,arms,gesture,dance:startDance,danceState:dance,music,arms,ARM,gesture,director,actor,place,auto,walkTo,sayBit,frame:(t,dt)=>{speech.tick(t);frame(t,dt)},ubikPos:()=>ubik.position.toArray(),goTo:id=>goTo(SETS.find(s=>s.id===id)),speech,silent,setMood:m=>{mood=m},setFraming:f=>{framing=f},ask,get ready(){return sceneReady&&!!DATA}};
 if(innerWidth>=1100)openDrawer(true);
 if(!window.claude&&location.pathname.includes('/on-air'))$('disc').hidden=false;
 loadData().catch(()=>{addMsg('note','','The ledger file did not load, so UBIK has nothing to read from.')});
