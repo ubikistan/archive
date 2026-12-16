@@ -117,13 +117,22 @@ export async function handle(req, url, env, cors, origin, allowed) {
         size += t.content.length;
         if (msgs.length && msgs[msgs.length - 1].role === t.role) msgs[msgs.length - 1].content += "\n\n" + t.content; else msgs.push({ role: t.role, content: t.content });
       }
+      // The page sends his whole profile as the first turn. It goes to the model as its standing instructions, cached, so each reply does not pay for it in full.
+      let sys = "";
+      if (turns.length > 1 && turns[0] && turns[0].role === "user" && typeof turns[0].content === "string" && turns[0].content.length > 4000) {
+        sys = turns[0].content; msgs.length = 0;
+        for (const t of turns.slice(1)) {
+          if (!t || (t.role !== "user" && t.role !== "assistant") || typeof t.content !== "string") continue;
+          if (msgs.length && msgs[msgs.length - 1].role === t.role) msgs[msgs.length - 1].content += "\n\n" + t.content; else msgs.push({ role: t.role, content: t.content });
+        }
+      }
       if (!msgs.length || msgs[msgs.length - 1].role !== "user" || size > MAX_INPUT) return reply(400, { error: "Bad request." });
       await env.KV.put(`oa:n:${d}`, String(n + 1), { expirationTtl: 3 * 86400 });
       const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: CHAT_MODEL, max_tokens: 500, messages: msgs }) });
+        body: JSON.stringify(sys ? { model: CHAT_MODEL, max_tokens: 1500, system: [{ type: "text", text: sys, cache_control: { type: "ephemeral" } }], messages: msgs } : { model: CHAT_MODEL, max_tokens: 1500, messages: msgs }) });
       if (!r.ok) return reply(502, { error: "The model answered " + r.status + ".", code: r.status === 429 ? "rate_limited" : "upstream_error" });
       const j = await r.json();
-      return reply(200, { text: (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim() });
+      return reply(200, { text: (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim(), stop: j.stop_reason, usage: j.usage });
     }
     return reply(404, { error: "Not found." });
   } catch (e) {
