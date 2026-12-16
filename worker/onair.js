@@ -70,7 +70,7 @@ async function synth(env, text) {
 
 // ---- the daily brief: a few times a day UBIK reads the news (a web search on the archive's Anthropic key) and writes what he would say about it.
 // Every visitor gets the same brief, so his remarks are about today and their recordings are shared.
-const BRIEF_MODEL = "claude-sonnet-5-5", BRIEF_HOURS = 8, BRIEF_RUNS_A_DAY = 4;
+const BRIEF_MODEL = "claude-sonnet-5-5", BRIEF_HOURS = 8, BRIEF_RUNS_A_DAY = 6;
 const clip = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
 async function makeBrief(env) {
   const task = `MODE: PREP. English. Today is ${day()}. No audience. Your memory blocks are empty: no thesis book and nothing on the record yet.
@@ -81,7 +81,7 @@ Reply with only a JSON array of 10 objects and nothing else:
 For "text": say what happened in a clause, then your read. Use your method as a habit and never the same way twice: sometimes the players and what each can afford, sometimes the historical case and where it breaks, sometimes your own round number with a horizon and what would move it, and in at least three items a plain take with no number at all. End about half of them on a question for the room. One touch of your country or your temperament in two or three items, no more. Do not open two items the same way.
 The limits of your profile hold for every item. Never invent a fact or a quote. Label a rumour as a rumour. No probability on the price of any asset or token, no advice on what to buy or sell, nothing on the UBIK token. No odds on a named person's death or illness.`;
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: BRIEF_MODEL, max_tokens: 6000, system: [{ type: "text", text: PROFILE, cache_control: { type: "ephemeral" } }],
+    body: JSON.stringify({ model: BRIEF_MODEL, max_tokens: 16000, system: [{ type: "text", text: PROFILE, cache_control: { type: "ephemeral" } }],
       tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 6 }], messages: [{ role: "user", content: task }] }) });
   if (!r.ok) throw new Error("model " + r.status);
   const j = await r.json(), text = (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
