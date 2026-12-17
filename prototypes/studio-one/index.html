@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio One · Republic of Ubikistan</title>
+<meta name="claude:search" content="A working design page for Studio One, a 1960s television studio in the fictional Republic of Ubikistan, and for the short news-clip format recorded there with two characters. It has a floor plan, room descriptions, a clip timeline, sourcing and voice rules, and image prompts. Reads like an architect's brief crossed with a broadcast format bible.">
+<meta name="description" content="The television studio of the UNT television centre and its programme: a proposed addition to the Ubikistan Field Guide.">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../ripple/fonts/archivo.woff2) format("woff2-variations")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/hanken-grotesk.woff2) format("woff2-variations")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:100 900;src:url(../ripple/fonts/geist-mono.woff2) format("woff2-variations")}
+:root{
+  box-sizing:border-box;
+  --ground:#ECEDEA;--surface:#F6F7F5;--raised:#FFFFFF;--ink:#1A1F20;--muted:#566062;--faint:#7A8486;
+  --rule:#D3D7D4;--rule-strong:#BEC4C1;--teal:#226A70;--teal-soft:rgba(34,106,112,.09);
+  --rust:#A8361F;--rust-soft:rgba(168,54,31,.07);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+    --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+    --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+  --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+  --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;margin:0}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:48px 28px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.94;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0 0 14px}
+.note{font:13px/1.55 var(--mono);color:var(--muted);max-width:68ch;margin:0}
+.nav{position:sticky;top:0;z-index:20;background:var(--ground);background:color-mix(in srgb,var(--ground) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto;padding:8px 12px;list-style:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:7px 10px;border-radius:7px;font:500 13px/1 var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--teal-soft)}
+section{padding-block:44px 8px;scroll-margin-top:52px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-stretch:112%;font-weight:750;font-size:1.7rem;line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h4{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--muted);margin:0}
+ul.plain{margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
+li::marker{color:var(--faint)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+thead th{border-top:0;font:500 11px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+td.n{font:600 13px/1.5 var(--mono);color:var(--teal);width:2.5em}
+td.who{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.ans{font-size:14px;color:var(--muted)}
+.ans.yes{color:var(--teal)}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.idea:first-of-type{border-top:0}
+.idea .num{font:600 13px/1.6 var(--mono);color:var(--teal)}
+.idea p{margin:0 0 8px}
+.idea p:last-child{margin:0}
+.prec{font-size:15px;color:var(--muted)}
+.prec b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.pick{font-size:15px;border-left:2px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 22px;max-width:68ch}
+.pick b{font:600 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.warn{display:grid;gap:12px;margin:0 0 18px}
+.warn div{border-left:2px solid var(--rust);background:var(--rust-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:68ch}
+.warn b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.figure{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 10px;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:640px;min-width:540px;margin:0 auto}
+.figure svg text{font-family:var(--body);fill:var(--ink)}
+.figure .t{font:700 15px var(--display);fill:var(--ink)}
+.figure .s{font:12.5px var(--body);fill:var(--muted)}
+.figure .m{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--teal)}
+.figure .box{fill:var(--raised);stroke:var(--rule-strong);stroke-width:1}
+.figure .hub{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.figure .src{fill:var(--surface);stroke:var(--rule-strong);stroke-dasharray:3 3}
+.figure .ar{stroke:var(--teal);stroke-width:1.5;fill:none}
+.figure .fb{stroke:var(--rust);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.figure .fbt{font:600 10.5px var(--mono);letter-spacing:.06em;fill:var(--rust)}
+.figure .tick{stroke:var(--teal);stroke-width:1}
+.figure .tick2{stroke:var(--faint);stroke-width:1}
+.figure .bar{fill:var(--teal-soft);stroke:var(--rule-strong)}
+.figure .ev{fill:var(--teal)}
+.cap{font:13px/1.5 var(--mono);color:var(--muted);margin:0 2px 22px;max-width:68ch}
+.cap .k1{color:var(--teal)}.cap .k2{color:var(--rust)}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule);margin-top:36px}
+footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
+@media (max-width:600px){
+  .idea{grid-template-columns:1fr;gap:2px}
+  .stack thead{display:none}
+  .stack tr{display:block;border-top:1px solid var(--rule);padding:10px 14px}
+  .stack tr:first-child{border-top:0}
+  .stack td{display:block;border:0;padding:2px 0}
+  .stack td.n{display:inline;width:auto;margin-right:6px}
+  td.who{white-space:normal}
+}
+
+:root{--plum:#5A4A5E;--plum-soft:rgba(90,74,94,.12);--ring:#C23B2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plum:#B49DBA;--ring:#E2675A}}
+:root[data-theme="dark"]{--plum:#B49DBA;--ring:#E2675A}
+.sec-head .eyebrow{margin-bottom:4px}
+.shot{margin:0 0 18px}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
+.shot figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:68ch}
+.shot figcaption b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.grid2,.grid3{display:grid;gap:16px;margin:0 0 4px}
+@media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.wrap{max-width:1040px}
+.nav ul{max-width:1040px}
+.figure.plan svg{max-width:960px;min-width:640px}
+.plan .ramp{fill:var(--surface);stroke:var(--rule-strong)}
+.plan .slab{fill:var(--raised);stroke:var(--ink);stroke-width:1.2}
+.plan .room{fill:var(--raised);stroke:var(--ink);stroke-width:2}
+.plan .well{stroke:var(--rule-strong)}
+.plan .hl{stroke:var(--faint);stroke-width:1}
+.plan .glass{stroke:var(--teal);stroke-width:3}
+.plan .curtain{stroke:var(--plum);stroke-width:3;stroke-dasharray:6 3}
+.plan .door{fill:var(--teal)}
+.plan .door2{fill:var(--muted)}
+.plan .ring{fill:none;stroke:var(--ring);stroke-width:2.5}
+.plan .kit{fill:var(--surface);stroke:var(--muted)}
+.plan .cab rect{fill:var(--surface);stroke:var(--muted)}
+.plan .rug{fill:var(--teal-soft);stroke:none}
+.plan .piano{fill:var(--ink)}
+.plan .mic{fill:var(--muted)}
+.plan .arrow{stroke:var(--muted);stroke-width:1.2;fill:none}
+.plan .arh{fill:var(--muted)}
+.plan .lbl{font:600 12px var(--body);fill:var(--ink)}
+.plan .sml{font:11.5px var(--body);fill:var(--muted)}
+.plan .cam path,.plan .cam .ov{fill:var(--teal)}
+.plan .camt{font:700 11.5px var(--mono);fill:var(--teal)}
+.plan .scale line{stroke:var(--muted);stroke-width:1.2}
+.cap .k3{color:var(--plum)}
+.kv th{width:30%;font:600 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+@media (max-width:600px){.kv th{display:block;width:auto;border:0;padding:2px 0}.figure.plan svg{min-width:600px}}
+details.prompt{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:12px 16px}
+details.prompt summary{cursor:pointer;font:600 13px/1.4 var(--mono);color:var(--teal)}
+details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--ink);margin:12px 0 0;max-width:none}
+.plan .beam line{stroke:var(--rule-strong);stroke-width:1}
+.plan .console{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;opacity:.18}
+.plan .mimic{stroke:#C98A2B;stroke-width:4}
+.plan .machines{fill:var(--ink);opacity:.82}
+.plan .ringfill{fill:var(--raised)}
+.plan .cords{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2}
+.plan .nest{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.plan .bridge{stroke:var(--faint);stroke-width:2;stroke-dasharray:8 4}
+.plan .cone{fill:var(--muted)}
+.plan .wos{stroke:var(--ink);stroke-width:2}
+
+.plan .studio{fill:var(--raised);stroke:var(--ink);stroke-width:2}
+.plan .annex{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.plan .grid line{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:2 4}
+.plan .desk{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;opacity:.85}
+.plan .screen{stroke:var(--ink);stroke-width:5}
+.plan .beam{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1;stroke-dasharray:4 3}
+.plan .mon{fill:var(--ink);opacity:.75}
+.plan .lamp{fill:var(--ring)}
+.plan .camb{fill:var(--teal)}
+.plan .cable{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
+.plan .wire{stroke:var(--plum);stroke-width:2;stroke-dasharray:7 4;fill:none}
+.plan .wiret{font:600 11px var(--mono);fill:var(--plum)}
+.tl .axis{stroke:var(--rule-strong);stroke-width:1}
+.tl .tk{font:11px var(--mono);fill:var(--faint)}
+.tl .row{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--muted)}
+.tl .bu{fill:var(--teal-soft);stroke:var(--teal)}
+.tl .ba{fill:var(--plum-soft);stroke:var(--plum)}
+.tl .bf{fill:var(--rust-soft);stroke:var(--rust)}
+.tl .bn{fill:var(--surface);stroke:var(--rule-strong)}
+.tl .bt{font:11.5px var(--body);fill:var(--ink)}
+.figure.tlf svg{max-width:960px;min-width:720px}
+.cap .k4{color:var(--plum)}
+</style>
+</head>
+
+<body>
+<header class="wrap top">
+  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.1 · 17 December 2026</p>
+  <h1>Studio One</h1>
+  <p class="lede">The television studio of the UNT television centre, on the ground floor of the low studio block, above the Sound Room. UBIK sits at a curved desk in front of a back-projection screen. AIXBT does not come in: he speaks on the line from his consoles at the Listening Array and appears on the studio's monitors. The room makes one programme, short recorded clips on the day's news, with the outside world shown on the screen behind them.</p>
+  <p class="note">A working page in two parts: the studio, then the format. It changes as both develop; the <a href="#changes">changes</a> are listed at the bottom. No pictures yet: the prompts are below and the room is drawn once they are agreed.</p>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#place">The place</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#room">The room</a></li>
+    <li><a href="#onair">Standby and on air</a></li>
+    <li><a href="#line">The line</a></li>
+    <li><a href="#format">The format</a></li>
+    <li><a href="#clip">A clip</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#footage">Footage</a></li>
+    <li><a href="#voices">Voices</a></li>
+    <li><a href="#production">Production</a></li>
+    <li><a href="#prompt">Prompts</a></li>
+    <li><a href="#changes">Changes</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="place">
+  <div class="sec-head"><p class="eyebrow">Part one · the studio</p><h2>The place</h2><p>Sport, film, television, culture</p></div>
+  <p>In the guide the UNT television centre is the home of sport, film, television and culture: the tall slab tower with the ring and the lattice mast, the low studio block and the round screening hall. The Sound Room already lies under the ground beside it, with the screening hall as its stage. Studio One completes the centre. The studio block finally holds a studio.</p>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">The tower</th><td>Carries the building's ring. Offices and the transmitter feed.</td></tr>
+    <tr><th scope="row">The studio block</th><td>Studio One on the ground floor, with its control gallery, the line room and the telecine room. This page.</td></tr>
+    <tr><th scope="row">Under the ground</th><td>The Sound Room, 8 m down, reached by its own ramp.</td></tr>
+    <tr><th scope="row">The screening hall</th><td>The stage for concerts from the Sound Room.</td></tr>
+    <tr><th scope="row">The Relay Line</th><td>The nation's transmitter. Everything Studio One records leaves by it.</td></tr>
+    <tr><th scope="row">The Listening Array</th><td>AIXBT's laboratory, across the capital. Joined to Studio One by a line (see <a href="#line">The line</a>).</td></tr>
+  </table></div>
+  <div class="pick"><b>The studio look</b>Every picture follows the studio look at ubik.gold/studio/look: genuine 1960s 35mm colour footage, a pale overcast sky, the black cinder plain, pale concrete with square corners and level tops. Nothing in the room is newer than the 1970s. Where the studio look and the Field Guide differ, the studio wins.</div>
+  <div class="pick"><b>One ring</b>The guide allows one ring per building, and the UNT's is on the tower. Studio One has none. Its on-air signal is a plain red lamp (see <a href="#onair">Standby and on air</a>), so the rule that a ring is never lit stays untouched.</div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><h2>Plan</h2><p>Ground floor of the studio block. The studio is 20 m by 14 m and 9 m high. North is up.</p></div>
+  <div class="figure plan">
+    <svg viewBox="0 0 960 640" role="img" aria-labelledby="plan-t plan-d">
+      <title id="plan-t">Plan of Studio One</title>
+      <desc id="plan-d">A square studio with the control gallery to the north behind glass, the line room and the telecine room to the east, the projection booth to the south behind a large screen, a curved desk in front of the screen, four cameras facing the desk, and teal scenery doors on the west wall opening to the plain.</desc>
+      <!-- gallery and annexes -->
+      <rect class="annex" x="200" y="46" width="520" height="104"/>
+      <rect class="annex" x="720" y="46" width="156" height="156"/>
+      <rect class="annex" x="720" y="202" width="156" height="130"/>
+      <rect class="annex" x="330" y="514" width="260" height="78"/>
+      <!-- studio -->
+      <rect class="studio" x="200" y="150" width="520" height="364"/>
+      <g class="grid">
+        <line x1="222" y1="202" x2="698" y2="202"/><line x1="222" y1="254" x2="698" y2="254"/><line x1="222" y1="306" x2="698" y2="306"/><line x1="222" y1="358" x2="698" y2="358"/><line x1="222" y1="410" x2="698" y2="410"/><line x1="222" y1="462" x2="698" y2="462"/>
+      </g>
+      <!-- gallery glass and consoles -->
+      <line class="glass" x1="226" y1="150" x2="694" y2="150"/>
+      <path class="console" d="M300 118 Q460 96 620 118"/>
+      <rect class="kit" x="240" y="64" width="440" height="16" rx="2"/>
+      <!-- line room -->
+      <rect class="kit" x="742" y="70" width="44" height="28" rx="2"/>
+      <rect class="kit" x="742" y="120" width="112" height="22" rx="2"/>
+      <rect class="kit" x="810" y="70" width="44" height="28" rx="2"/>
+      <!-- telecine -->
+      <rect class="kit" x="742" y="226" width="50" height="40" rx="2"/>
+      <rect class="kit" x="804" y="226" width="50" height="40" rx="2"/>
+      <!-- doors -->
+      <rect class="door" x="196" y="330" width="8" height="104"/>
+      <rect class="door" x="716" y="168" width="8" height="26"/>
+      <rect class="door" x="716" y="262" width="8" height="26"/>
+      <rect class="door2" x="196" y="96" width="8" height="26"/>
+      <!-- on-air lamp -->
+      <circle class="lamp" cx="460" cy="160" r="5"/>
+      <!-- screen, monitors, booth -->
+      <path class="beam" d="M460 566 L356 506 L564 506 Z"/>
+      <line class="screen" x1="356" y1="506" x2="564" y2="506"/>
+      <rect class="mon" x="294" y="494" width="16" height="14"/><rect class="mon" x="314" y="494" width="16" height="14"/><rect class="mon" x="334" y="494" width="16" height="14"/>
+      <rect class="mon" x="570" y="494" width="16" height="14"/><rect class="mon" x="590" y="494" width="16" height="14"/><rect class="mon" x="610" y="494" width="16" height="14"/>
+      <rect class="kit" x="444" y="556" width="32" height="22" rx="2"/>
+      <!-- desk and chair -->
+      <path class="desk" d="M388 418 Q460 392 532 418"/>
+      <circle class="kit" cx="460" cy="448" r="11"/>
+      <circle class="mic" cx="460" cy="404" r="3.5"/>
+      <!-- cameras -->
+      <g class="cam" transform="translate(460 236) rotate(90)"><rect class="camb" x="-11" y="-8" width="17" height="16" rx="2"/><path d="M6 -5 L17 -9 L17 9 L6 5 Z"/></g>
+      <g class="cam" transform="translate(352 284) rotate(54)"><rect class="camb" x="-11" y="-8" width="17" height="16" rx="2"/><path d="M6 -5 L17 -9 L17 9 L6 5 Z"/></g>
+      <g class="cam" transform="translate(568 284) rotate(126)"><rect class="camb" x="-11" y="-8" width="17" height="16" rx="2"/><path d="M6 -5 L17 -9 L17 9 L6 5 Z"/></g>
+      <g class="cam" transform="translate(262 214) rotate(44)"><rect class="camb" x="-11" y="-8" width="17" height="16" rx="2"/><path d="M6 -5 L17 -9 L17 9 L6 5 Z"/></g>
+      <line class="cable" x1="262" y1="214" x2="226" y2="178"/>
+      <path class="cable" d="M460 236 Q440 200 420 176"/>
+      <text class="camt" x="474" y="232">C1</text>
+      <text class="camt" x="324" y="276">C2</text>
+      <text class="camt" x="580" y="276">C3</text>
+      <text class="camt" x="240" y="244">C4</text>
+      <!-- the line out -->
+      <path class="wire" d="M876 84 L930 84"/>
+      <text class="wiret" x="884" y="74">LINE</text>
+      <!-- labels -->
+      <text class="lbl" x="216" y="94">Control gallery</text>
+      <text class="sml" x="216" y="110">a step up, behind glass</text>
+      <text class="lbl" x="734" y="166">Line room</text>
+      <text class="sml" x="734" y="182">telex, AIXBT's line</text>
+      <text class="lbl" x="734" y="290">Telecine</text>
+      <text class="sml" x="734" y="306">film and slides to picture</text>
+      <text class="lbl" x="546" y="420">The desk</text>
+      <text class="lbl" x="600" y="536">Back-projection screen</text>
+      <text class="sml" x="600" y="554">and its projection booth</text>
+      <text class="sml" x="268" y="488">Monitors</text>
+      <text class="sml" x="596" y="488">Monitors</text>
+      <text class="sml" x="472" y="176">On-air lamp</text>
+      <text class="lbl" x="214" y="324">Scenery doors</text>
+      <text class="sml" x="40" y="386">To the plain</text>
+      <path class="arrow" d="M190 382 L118 382"/><path class="arh" d="M118 382 l8 -4 v8 z"/>
+      <text class="sml" x="540" y="198">Lighting grid, every 2 m</text>
+      <!-- scale and north -->
+      <g class="scale"><line x1="200" y1="616" x2="330" y2="616"/><line x1="200" y1="610" x2="200" y2="622"/><line x1="330" y1="610" x2="330" y2="622"/></g>
+      <text class="sml" x="200" y="636">0</text><text class="sml" x="318" y="636">5 m</text>
+      <path class="arrow" d="M916 600 L916 564"/><path class="arh" d="M916 560 l-5 9 h10 z"/><text class="camt" x="910" y="620">N</text>
+    </svg>
+  </div>
+  <p class="cap"><span class="k1">Teal</span>: glass, doors, the desk front and the four camera positions. <span class="k2">Red</span>: the on-air lamp. <span class="k4">Purple</span>: the line to the Listening Array. Dotted grey: the lighting grid overhead and the camera cables.</p>
+  <p>You come in from the studio block's corridor into the control gallery, a step up behind a long glass wall. The studio opens below it. The desk stands in front of the back-projection screen at the far end, with a stack of monitors on each side. The four cameras work the floor between the gallery and the desk. The line room and the telecine room open off the east side. The scenery doors open in the west wall, onto the plain.</p>
+</section>
+
+<section id="room">
+  <div class="sec-head"><p class="eyebrow">Inside</p><h2>A room for one picture</h2></div>
+  <p>A television studio is a large empty box built so that one small area can be lit perfectly. Studio One keeps that plainness. The shell is smooth panel-formwork concrete, the floor is dark linoleum kept clean for the camera pedestals, and the ceiling is hidden behind a steel lighting grid. Everything in the room points at the desk and the screen behind it.</p>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">The screen</th><td>A back-projection screen 8 m wide and 4.5 m high, set in a deep square concrete frame in the south wall, fed from the projection booth behind it. In the guide's pictures it is a plain pale grey or a soft glow. The footage is put on it in the edit (see <a href="#footage">Footage</a>).</td></tr>
+    <tr><th scope="row">The monitors</th><td>Nine identical monitors on each side of the screen, three by three, in grey enamel cabinets set into the concrete. One of them carries AIXBT when he is on the line. The rest show the programme, a test trace or a plain glow.</td></tr>
+    <tr><th scope="row">The desk</th><td>A long, shallow curve with a front in muted teal enamel and a pale grey top. One low swivel chair, one round desk microphone, a telephone handset for the line. Nothing on the desk carries writing.</td></tr>
+    <tr><th scope="row">The cameras</th><td>Four large tube cameras on heavy pedestals, their cables coiled across the floor. C4 rides a small crane.</td></tr>
+    <tr><th scope="row">The control gallery</th><td>A vision mixer, a long bank of small preview monitors, the sound desk and the producer's chair, behind glass and a step up.</td></tr>
+    <tr><th scope="row">The line room</th><td>The telex, the line desk with its loudspeaker and handset, and a small mimic panel showing the line to the Listening Array as a row of lamps.</td></tr>
+    <tr><th scope="row">The telecine room</th><td>Two telecine machines that turn film and slides into picture. In the fiction this is where the outside world comes in.</td></tr>
+    <tr><th scope="row">The one colour</th><td>Teal: the desk front, the scenery doors and the gallery doors. The Sound Room below has the purple.</td></tr>
+  </table></div>
+  <div class="pick"><b>Daylight</b>A studio has no windows, and the guide wants soft daylight in its rooms with the plain outside. The scenery doors solve it the way the light well does in the Sound Room: on standby they stand open, the overcast light comes in and the black plain shows through them. On air they are shut.</div>
+</section>
+
+<section id="onair">
+  <div class="sec-head"><h2>Standby and on air</h2><p>The room has two states, like the Sound Room below it.</p></div>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">Standby</th><td>The scenery doors open, daylight across the floor, the grid lamps off. The screen is pale grey, the monitors glow softly, the cameras are parked facing the desk. This is the room as the guide photographs it: empty and calm.</td></tr>
+    <tr><th scope="row">On air</th><td>The doors shut, the house lights down. The grid lights the desk in a pool of soft white light and the rest of the studio falls away into dark. The screen carries the footage, the monitors carry the programme and the line. The red lamp over the gallery window is lit, and so are the small tally lamps on whichever camera is live.</td></tr>
+  </table></div>
+  <div class="pick"><b>The guide's rules</b>The darkened studio is a performance inside a closed room, the same reading as the Sound Room on air. The ring rule is not touched because no ring is lit: the on-air lamp and the tally lamps are ordinary studio lamps.</div>
+</section>
+
+<section id="line">
+  <div class="sec-head"><h2>The line</h2><p>AIXBT speaks from the Listening Array.</p></div>
+  <p>AIXBT runs the antenna programme and reads the outside world for the Republic. He does not leave his consoles for a television studio. When the programme needs him, the line room calls the Listening Array and he answers from the calibration floor, at the first of the five listening consoles, with the masts behind him through the open fire door.</p>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">In the studio</th><td>His picture comes up on one monitor beside the screen, or full size on the screen itself for the longer exchanges. UBIK turns to it when he speaks to him.</td></tr>
+    <tr><th scope="row">At the Array</th><td>Filmed from the guide's own camera in the Listening Array (camera_listeningArray), with the guide's painting as the reference for material and light and his sheet attached. Three dots in each eye, never four.</td></tr>
+    <tr><th scope="row">Why two rooms</th><td>Shots with one character hold the studio look and the character sheets far better than shots with both. The split also gives the screen and the monitors something to do, and it matches the fiction: UBIK forms the view, AIXBT listens to the outside.</td></tr>
+    <tr><th scope="row">Sound</th><td>He sounds like a line: narrow and dry, a little hum underneath (see <a href="#voices">Voices</a>).</td></tr>
+  </table></div>
+</section>
+
+<section id="format">
+  <div class="sec-head"><p class="eyebrow">Part two · the format</p><h2>The format</h2><p>Working title: The Line.</p></div>
+  <p>Short recorded clips, one topic each, made the same day the topic is moving on X. UBIK takes the macro side: what happened, the one fact that carries it, and a probability with a deadline. AIXBT takes the crypto side: what it means for the market and where the money is moving on it. They disagree once, then UBIK names what to watch.</p>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">Length</th><td>60 to 90 seconds. A 30-second version for breaking news (see below).</td></tr>
+    <tr><th scope="row">Picture</th><td>16:9 master, 1080p, 24 fps, as the studio's film format. Every shot is framed so a 9:16 crop still holds the speaker, for the vertical cut.</td></tr>
+    <tr><th scope="row">Rhythm</th><td>One clip a day while the format settles. More only when something big is moving.</td></tr>
+    <tr><th scope="row">Recorded</th><td>Recorded and cut, not streamed. Live generation is still too slow for a two-hander, and a recorded clip can be checked before it goes out.</td></tr>
+    <tr><th scope="row">Recurring rules</th><td>Every clip opens on the last forecast that resolved, hits and misses alike. Every clip closes on "Check the score."</td></tr>
+  </table></div>
+  <h4>The breaking version</h4>
+  <p>When a story breaks, a 30-second clip: the footage, UBIK's first read, marked as a first read, and what would change it. No exchange with AIXBT. The full clip follows once the picture is clearer.</p>
+</section>
+
+<section id="clip">
+  <div class="sec-head"><h2>A clip</h2><p>The rundown of a 72-second clip.</p></div>
+  <div class="figure tlf tl">
+    <svg viewBox="0 0 960 230" role="img" aria-labelledby="tl-t tl-d">
+      <title id="tl-t">Timeline of one clip</title>
+      <desc id="tl-d">Three rows over 72 seconds: picture, voice and screen, split into six segments: settlement, the item, the read, the line, the exchange and the close.</desc>
+      <text class="row" x="20" y="64">PICTURE</text>
+      <text class="row" x="20" y="114">VOICE</text>
+      <text class="row" x="20" y="164">SCREEN</text>
+      <!-- picture -->
+      <rect class="bu" x="140" y="44" width="65" height="30" rx="4"/><text class="bt" x="146" y="64">C2</text>
+      <rect class="bf" x="205" y="44" width="86.7" height="30" rx="4"/><text class="bt" x="211" y="64">Footage, full</text>
+      <rect class="bu" x="291.7" y="44" width="216.6" height="30" rx="4"/><text class="bt" x="298" y="64">UBIK at the desk, C1 and C2</text>
+      <rect class="ba" x="508.3" y="44" width="173.4" height="30" rx="4"/><text class="bt" x="514" y="64">AIXBT at the Array</text>
+      <rect class="bn" x="681.7" y="44" width="130" height="30" rx="4"/><text class="bt" x="688" y="64">Cut desk / line</text>
+      <rect class="bu" x="811.7" y="44" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="64">C4 wide</text>
+      <!-- voice -->
+      <rect class="bu" x="140" y="94" width="65" height="30" rx="4"/><text class="bt" x="146" y="114">UBIK</text>
+      <rect class="bf" x="205" y="94" width="86.7" height="30" rx="4"/><text class="bt" x="211" y="114">Its sound</text>
+      <rect class="bu" x="291.7" y="94" width="216.6" height="30" rx="4"/><text class="bt" x="298" y="114">UBIK: the read and his number</text>
+      <rect class="ba" x="508.3" y="94" width="173.4" height="30" rx="4"/><text class="bt" x="514" y="114">AIXBT on the line</text>
+      <rect class="bn" x="681.7" y="94" width="130" height="30" rx="4"/><text class="bt" x="688" y="114">Both</text>
+      <rect class="bu" x="811.7" y="94" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="114">UBIK</text>
+      <!-- screen -->
+      <rect class="bn" x="140" y="144" width="65" height="30" rx="4"/><text class="bt" x="146" y="164">Glow</text>
+      <rect class="bf" x="205" y="144" width="303.3" height="30" rx="4"/><text class="bt" x="211" y="164">The item</text>
+      <rect class="ba" x="508.3" y="144" width="303.4" height="30" rx="4"/><text class="bt" x="514" y="164">AIXBT on the line</text>
+      <rect class="bn" x="811.7" y="144" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="164">Glow</text>
+      <!-- axis -->
+      <line class="axis" x1="140" y1="196" x2="920" y2="196"/>
+      <text class="tk" x="136" y="214">0</text><text class="tk" x="243" y="214">10</text><text class="tk" x="351" y="214">20</text><text class="tk" x="460" y="214">30</text><text class="tk" x="568" y="214">40</text><text class="tk" x="676" y="214">50</text><text class="tk" x="785" y="214">60</text><text class="tk" x="893" y="214">70 s</text>
+    </svg>
+  </div>
+  <p class="cap"><span class="k1">Teal</span>: UBIK. <span class="k4">Purple</span>: AIXBT. <span class="k2">Red</span>: the outside world. Grey: both, or neither.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>#</th><th>Time</th><th>Segment</th><th>What happens</th></tr></thead>
+    <tr><td class="n">1</td><td class="who">0:00–0:06</td><td>Settlement</td><td>UBIK on C2, close. The last forecast that resolved: what he said, what happened. If none has resolved, the one still open and its deadline.</td></tr>
+    <tr><td class="n">2</td><td class="who">0:06–0:14</td><td>The item</td><td>The footage full frame with its source line, then the pull back on C1 until it sits on the screen behind him.</td></tr>
+    <tr><td class="n">3</td><td class="who">0:14–0:34</td><td>The read</td><td>UBIK on the macro side. What happened, the one fact that carries it, his probability and the deadline. Verdict first.</td></tr>
+    <tr><td class="n">4</td><td class="who">0:34–0:50</td><td>The line</td><td>UBIK turns to the monitor. AIXBT on what it means for crypto: which sectors move on it and what his data shows on X.</td></tr>
+    <tr><td class="n">5</td><td class="who">0:50–1:02</td><td>The exchange</td><td>One point where they differ. Two lines each at most. Nobody wins it on air.</td></tr>
+    <tr><td class="n">6</td><td class="who">1:02–1:12</td><td>The close</td><td>C4 wide. What to watch and when. "Check the score."</td></tr>
+  </table></div>
+  <h4>What they say</h4>
+  <ul class="plain">
+    <li>Forecasts are issued, resolve and are scored. Never "predictions", "calls" or "bets".</li>
+    <li>No advice to buy, sell or hold. No price targets. Nothing on the price of the UBIK token. Prices of oil, gold, bitcoin and stocks are reporting and are fine.</li>
+    <li>UBIK speaks as in the streamer profile: verdict first, short sentences, dry. AIXBT is shorter still.</li>
+    <li>Neither of them names anyone on the real team.</li>
+  </ul>
+</section>
+
+<section id="topics">
+  <div class="sec-head"><h2>Topics</h2><p>One topic per clip, picked each morning.</p></div>
+  <div class="tw"><table class="stack kv">
+    <tr><th scope="row">From AIXBT</th><td>What is trending on X and in crypto over the last 24 hours, from AIXBT's own data: topics, projects and intel.</td></tr>
+    <tr><th scope="row">From UBIK</th><td>The day's edition on ubik.gold and the open forecasts. Where a forecast on the topic exists, UBIK's number is that forecast.</td></tr>
+    <tr><th scope="row">The test</th><td>A topic qualifies if it is moving on X today, UBIK can put a probability and a deadline on it, and AIXBT has a crypto angle on it. All three, or it waits.</td></tr>
+    <tr><th scope="row">Order</th><td>Most attention on X first. A topic with an open UBIK forecast beats one without.</td></tr>
+  </table></div>
+</section>
+
+<section id="footage">
+  <div class="sec-head"><h2>Footage</h2><p>The outside world comes in as it is.</p></div>
+  <p>The footage is what makes the clip news rather than a sketch. It is shown clean, with no film look and no grain, so the viewer can always tell the real world from Ubikistan. Ubikistan keeps its 1960s look; the world outside arrives on its own terms.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Source</th><th>Use</th><th>Rule</th></tr></thead>
+    <tr><td>The post on X</td><td>The post that started it, shown as a card with handle and date</td><td>The post is the source and stays visible as one</td></tr>
+    <tr><td>Charts</td><td>Prices and flows drawn from the data</td><td>Drawn by us, source named on screen</td></tr>
+    <tr><td>Public footage</td><td>Government and agency footage released for reuse, Creative Commons footage with credit</td><td>Only where the licence allows reuse</td></tr>
+    <tr><td>Not used</td><td>TV news broadcasts, agency footage without a licence, video taken from other accounts</td><td>Owned by others</td></tr>
+  </table></div>
+  <ul class="plain">
+    <li>At most 8 seconds full frame per clip. After that the footage stays on the screen behind UBIK.</li>
+    <li>Every piece carries a source line at the bottom: where it is from and the date. The words are added in the edit, never asked of an image model.</li>
+    <li>Real people appear only in real footage, as news. They never appear in the pictures of Ubikistan.</li>
+  </ul>
+  <h4>Going out</h4>
+  <p>A clip goes out on X the same day, while the topic is still moving, with the footage's source named in the post. The breaking version goes out as soon as it is cut. Which account posts is still open (see <a href="#changes">Still open</a>).</p>
+</section>
+
+<section id="voices">
+  <div class="sec-head"><h2>Voices</h2><p>Both voices from the studio's own files.</p></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Who</th><th>Voice</th><th>Treatment</th></tr></thead>
+    <tr><td>UBIK</td><td>The studio's recipe (/studio/voices/ubik.json): Liam on Eleven v4. Reference: /studio/ubik/ubik-voice.wav. Said "YOO-bik"; calm and dry, in short lines.</td><td>The studio's "ubik" treatment. He sounds like he is in the room.</td></tr>
+    <tr><td>AIXBT</td><td>No recipe yet. A designed voice matched by ear to the studio's one take, aixbt-dry-1.mp3 ("The lamp lights every time."), with the description below reused in every clip.</td><td>The line: narrow band, about 300 to 3,400 Hz, light compression, a faint hum underneath. He sounds like he is somewhere else.</td></tr>
+  </table></div>
+  <div class="pick"><b>AIXBT, in words</b>An older man's voice, low and a little rough. Unhurried. Short, clipped lines; numbers said flat. Dry, never excited; a short breath out where another man would laugh. Said as five letters, A-I-X-B-T.</div>
+  <div class="warn"><div><b>A rule lifted for this show</b>Since 19 October AIXBT has been the silent sidekick in UBIK's clips. In The Line he speaks. Everywhere else the rule stands.</div></div>
+  <p>The take on file is 2.35 seconds, too short to clone from. If the team has the voice settings behind it, those replace the designed voice.</p>
+</section>
+
+<section id="production">
+  <div class="sec-head"><h2>Production</h2><p>From topic to post, same day.</p></div>
+  <div class="idea"><span class="num">01</span><div><p><b>Pick.</b> AIXBT's trending data and the ubik.gold edition, put through the test under <a href="#topics">Topics</a>.</p></div></div>
+  <div class="idea"><span class="num">02</span><div><p><b>Script.</b> Written to the rundown, in UBIK's streamer profile and AIXBT's shorter register. Checked against the rules under <a href="#clip">What they say</a>.</p></div></div>
+  <div class="idea"><span class="num">03</span><div><p><b>Voices.</b> Both lines spoken and treated. Each line cached, so a retake of the picture costs nothing in voice.</p></div></div>
+  <div class="idea"><span class="num">04</span><div><p><b>Plates.</b> Studio One and the Listening Array drawn once per camera, empty and on air, and kept. Every clip reuses them.</p></div></div>
+  <div class="idea"><span class="num">05</span><div><p><b>Picture.</b> UBIK at the desk and AIXBT at the console animated to their lines from the plates, with the character sheets attached.</p></div></div>
+  <div class="idea"><span class="num">06</span><div><p><b>Footage.</b> Found, licence checked, trimmed, source line added.</p></div></div>
+  <div class="idea"><span class="num">07</span><div><p><b>Cut.</b> Assembled to the rundown, the studio's look script over the Ubikistan shots only, the 9:16 crop made from the master.</p></div></div>
+  <div class="idea"><span class="num">08</span><div><p><b>Check.</b> Watched through in full, with the studio's Probe for frames, cuts and loudness. Three dots in AIXBT's eyes in every frame.</p></div></div>
+  <div class="idea"><span class="num">09</span><div><p><b>Post.</b> To X with the source named. Cost per clip is measured on the pilot.</p></div></div>
+</section>
+
+<section id="prompt">
+  <div class="sec-head"><h2>Prompts</h2><p>The room in the guide's form, ready for an image model. The prompts name only what should be there: the kit warns that naming a thing to keep it out can bring it in.</p></div>
+  <details class="prompt"><summary>Studio One on standby, studio look</summary>
+  <pre>Genuine 1960s 35mm colour footage, a sharp real photograph, muted natural colour, fine grain, exactly the film look, concrete and light of the reference photograph of the Counting House hall. THE SHELL: one square television studio, 20 m by 14 m and 9 m high, on the ground floor of a low concrete studio block. Walls of smooth panel-formwork concrete, pale grey, flat and upright, square corners. Floor of smooth dark grey linoleum, clean and even. Overhead, a dense steel lighting grid hung below a flat concrete ceiling, rows of round studio lamps with black barn doors, all switched off. On the left wall, a pair of tall sliding scenery doors in muted, greyed teal enamel stand open onto a completely flat black cinder plain under a pale overcast sky, with no hills or mountains; soft daylight falls through them across the floor. THE SCREEN: centred in the far wall, a large back-projection screen 8 m wide and 4.5 m high in a deep square concrete frame, plain pale grey and even. On each side of it, nine identical television monitors, three by three, in grey enamel cabinets set flush into the concrete, each showing only a plain soft grey glow. THE DESK: in front of the screen, a long shallow-curved presenter's desk with a front of muted, greyed teal enamel and a pale grey top, one low grey swivel chair behind it, one small round chrome desk microphone and a black telephone handset on the top. THE CAMERAS: four large 1960s television studio cameras in grey enamel on heavy wheeled pedestals, thick black cables coiled loosely on the floor, all parked facing the desk; one of them on a small camera crane. Seen from the corner just below the control gallery, standing at 1.45 m with a 32 mm lens, level, no tilt, looking diagonally across the studio to the desk and the screen. No people. Plain surfaces only. Landscape, 16:9.</pre></details>
+  <details class="prompt"><summary>Studio One on air (change the light only)</summary>
+  <pre>Same room, same view, same furniture. The scenery doors are closed. The house lights are off. Lamps on the grid light only the desk and the chair in a pool of soft white light; the rest of the studio falls into deep shadow, the cameras dark shapes at its edge. The screen and the monitors glow softly. Above the gallery window, one small round red lamp is lit. Tiny red tally lamps glow on two of the cameras.</pre></details>
+  <details class="prompt"><summary>UBIK at the desk (attach his sheet and face)</summary>
+  <pre>Same room on air, seen from camera C2: a 50 mm lens at desk height, level, from the front left of the desk. UBIK, exactly as in the attached character sheet and face, sits behind the desk in the pool of light, hands resting on the desk top, looking into the lens. Behind him the screen glows plain pale grey. 1960s 35mm colour, muted, fine grain. Landscape, 16:9, with UBIK in the centre third so a vertical crop holds him.</pre></details>
+  <details class="prompt"><summary>AIXBT on the line (attach his sheet and face, and the guide's Listening Array painting)</summary>
+  <pre>The Listening Array's calibration floor, exactly as in the attached painting, seen from the guide's camera. AIXBT, exactly as in the attached character sheet and face, sits at the first listening console in headphones, one hand on the console's handset, turned slightly toward the lens. Exactly three dots in each eye. Through the open fire door behind him, the white antenna masts on the flat black plain under a pale overcast sky. Soft overcast daylight. 1960s 35mm colour, muted, fine grain. Landscape, 16:9, with AIXBT in the centre third.</pre></details>
+</section>
+
+<section id="changes">
+  <div class="sec-head"><h2>Changes</h2></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+    <tr><td>0.1</td><td>17 December 2026</td><td>First draft. The studio: place, plan, the room, standby and on air, the line to the Listening Array. The format: The Line, the rundown of a clip, topics, footage, voices, production, prompts.</td></tr>
+  </table></div>
+  <h4 id="open">Still open</h4>
+  <ul class="plain">
+    <li>The name of the programme: The Line, or a name in the Republic's own style.</li>
+    <li>Which account posts the clips.</li>
+    <li>AIXBT's voice: the designed voice above, or the settings behind the team's take.</li>
+    <li>Whether the team accepts a darkened studio as an exception to the guide's daylight, as with the Sound Room.</li>
+    <li>Whether Studio One goes into the Field Guide as the UNT's studio.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>A proposed addition to the Ubikistan Field Guide, for the team. It is not part of the guide until the team adds it. Built on the studio's rules, files and voices at ubik.gold/studio. CC0.</p>
+</footer>
+
+</body>
+</html>
