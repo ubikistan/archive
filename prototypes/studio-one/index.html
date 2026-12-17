@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Studio One · Republic of Ubikistan</title>
-<meta name="claude:search" content="A working design page for Studio One, a 1960s television studio in the fictional Republic of Ubikistan, and for the short news-clip format recorded there with two characters. It has a floor plan, room descriptions, a clip timeline, sourcing and voice rules, and image prompts. Reads like an architect's brief crossed with a broadcast format bible.">
+<meta name="claude:search" content="A working design page for Studio One, a 1960s television studio in the fictional Republic of Ubikistan, its cast of presenters and reporters, and the short news-clip format recorded there. It has a floor plan, photographs of the studio, character sheets, a clip timeline, sourcing and voice rules, and image prompts. Reads like an architect's brief crossed with a broadcast format bible.">
 <meta name="description" content="The television studio of the UNT television centre and its programme: a proposed addition to the Ubikistan Field Guide.">
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../ripple/fonts/archivo.woff2) format("woff2-variations")}
@@ -185,15 +185,21 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 .tl .bt{font:11.5px var(--body);fill:var(--ink)}
 .figure.tlf svg{max-width:960px;min-width:720px}
 .cap .k4{color:var(--plum)}
+.tl .bo{fill:rgba(184,137,43,.16);stroke:#B8892B}
+.tl .bh{fill:var(--raised);stroke:var(--ink)}
+.cast{display:grid;gap:10px 22px;margin:0 0 30px}
+@media (min-width:760px){.cast{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.cast .shot{margin:0}
+.cast h3{margin-top:2px}
 </style>
 </head>
 
 <body>
 <header class="wrap top">
-  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.1 · 17 December 2026</p>
+  <p class="eyebrow">Ubikistan Field Guide · proposed addition · draft 0.2 · 17 December 2026</p>
   <h1>Studio One</h1>
-  <p class="lede">The television studio of the UNT television centre, on the ground floor of the low studio block, above the Sound Room. UBIK sits at a curved desk in front of a back-projection screen. AIXBT does not come in: he speaks on the line from his consoles at the Listening Array and appears on the studio's monitors. The room makes one programme, short recorded clips on the day's news, with the outside world shown on the screen behind them.</p>
-  <p class="note">A working page in two parts: the studio, then the format. It changes as both develop; the <a href="#changes">changes</a> are listed at the bottom. No pictures yet: the prompts are below and the room is drawn once they are agreed.</p>
+  <p class="lede">The television studio of the UNT television centre, on the ground floor of the low studio block, above the Sound Room. The Archivist hosts from a curved desk in front of a back-projection screen, with UBIK beside her on the day's news. AIXBT speaks on the line from the Listening Array. Where other stations have the weather, the Oracle gives the forecast at a giant dial. The Clerk and the Agent report from the places the news is about.</p>
+  <p class="note">A working page in three parts: the studio, the cast, the format. It changes as they develop; the <a href="#changes">changes</a> are listed at the bottom.</p>
 </header>
 
 <nav class="nav" aria-label="Sections">
@@ -203,6 +209,7 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <li><a href="#room">The room</a></li>
     <li><a href="#onair">Standby and on air</a></li>
     <li><a href="#line">The line</a></li>
+    <li><a href="#cast">The cast</a></li>
     <li><a href="#format">The format</a></li>
     <li><a href="#clip">A clip</a></li>
     <li><a href="#topics">Topics</a></li>
@@ -227,8 +234,9 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <tr><th scope="row">The Relay Line</th><td>The nation's transmitter. Everything Studio One records leaves by it.</td></tr>
     <tr><th scope="row">The Listening Array</th><td>AIXBT's laboratory, across the capital. Joined to Studio One by a line (see <a href="#line">The line</a>).</td></tr>
   </table></div>
+  <figure class="shot wide"><img src="img/standby.jpg" alt="A concrete television studio by day: four grey cameras on pedestals facing a teal-fronted curved desk with two chairs, a large pale screen in a concrete frame between two stacks of nine monitors, a giant half-round ivory dial on the left wall, tall teal sliding doors open onto a black plain on the right, a steel lighting grid overhead" width="1600" height="900" loading="lazy"><figcaption><b>Standby</b> From the gallery window down the studio: the cameras, the desk and the screen, the forecast wall on the left, the scenery doors open to the plain on the right.</figcaption></figure>
   <div class="pick"><b>The studio look</b>Every picture follows the studio look at ubik.gold/studio/look: genuine 1960s 35mm colour footage, a pale overcast sky, the black cinder plain, pale concrete with square corners and level tops. Nothing in the room is newer than the 1970s. Where the studio look and the Field Guide differ, the studio wins.</div>
-  <div class="pick"><b>One ring</b>The guide allows one ring per building, and the UNT's is on the tower. Studio One has none. Its on-air signal is a plain red lamp (see <a href="#onair">Standby and on air</a>), so the rule that a ring is never lit stays untouched.</div>
+  <div class="pick"><b>One ring</b>The guide allows one ring per building, and the UNT's is on the tower. Studio One has none. Its on-air signal is a plain red bulb (see <a href="#onair">Standby and on air</a>), so the rule that a ring is never lit stays untouched.</div>
 </section>
 
 <section id="plan">
@@ -264,7 +272,8 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
       <rect class="door" x="716" y="262" width="8" height="26"/>
       <rect class="door2" x="196" y="96" width="8" height="26"/>
       <!-- on-air lamp -->
-      <circle class="lamp" cx="460" cy="160" r="5"/>
+      <circle class="lamp" cx="460" cy="492" r="5"/>
+      <path class="kit" d="M716 300 A52 52 0 0 0 716 404 Z"/><circle class="kit" cx="660" cy="352" r="22"/>
       <!-- screen, monitors, booth -->
       <path class="beam" d="M460 566 L356 506 L564 506 Z"/>
       <line class="screen" x1="356" y1="506" x2="564" y2="506"/>
@@ -301,7 +310,8 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
       <text class="sml" x="600" y="554">and its projection booth</text>
       <text class="sml" x="268" y="488">Monitors</text>
       <text class="sml" x="596" y="488">Monitors</text>
-      <text class="sml" x="472" y="176">On-air lamp</text>
+      <text class="sml" x="472" y="488">On-air bulb</text>
+      <text class="lbl" x="590" y="420">Forecast wall</text><text class="sml" x="590" y="436">dial and platform</text>
       <text class="lbl" x="214" y="324">Scenery doors</text>
       <text class="sml" x="40" y="386">To the plain</text>
       <path class="arrow" d="M190 382 L118 382"/><path class="arh" d="M118 382 l8 -4 v8 z"/>
@@ -312,8 +322,8 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
       <path class="arrow" d="M916 600 L916 564"/><path class="arh" d="M916 560 l-5 9 h10 z"/><text class="camt" x="910" y="620">N</text>
     </svg>
   </div>
-  <p class="cap"><span class="k1">Teal</span>: glass, doors, the desk front and the four camera positions. <span class="k2">Red</span>: the on-air lamp. <span class="k4">Purple</span>: the line to the Listening Array. Dotted grey: the lighting grid overhead and the camera cables.</p>
-  <p>You come in from the studio block's corridor into the control gallery, a step up behind a long glass wall. The studio opens below it. The desk stands in front of the back-projection screen at the far end, with a stack of monitors on each side. The four cameras work the floor between the gallery and the desk. The line room and the telecine room open off the east side. The scenery doors open in the west wall, onto the plain.</p>
+  <p class="cap"><span class="k1">Teal</span>: glass, doors, the desk front and the four camera positions. <span class="k2">Red</span>: the on-air bulb above the screen. <span class="k4">Purple</span>: the line to the Listening Array. Dotted grey: the lighting grid overhead and the camera cables.</p>
+  <p>You come in from the studio block's corridor into the control gallery, a step up behind a long glass wall. The studio opens below it. The desk stands in front of the back-projection screen at the far end, with a stack of monitors on each side. The forecast wall takes the east side, its dial over a low round platform. The four cameras work the floor between the gallery and the desk. The line room and the telecine room open off the east side. The scenery doors open in the west wall, onto the plain.</p>
 </section>
 
 <section id="room">
@@ -322,13 +332,19 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
   <div class="tw"><table class="stack kv">
     <tr><th scope="row">The screen</th><td>A back-projection screen 8 m wide and 4.5 m high, set in a deep square concrete frame in the south wall, fed from the projection booth behind it. In the guide's pictures it is a plain pale grey or a soft glow. The footage is put on it in the edit (see <a href="#footage">Footage</a>).</td></tr>
     <tr><th scope="row">The monitors</th><td>Nine identical monitors on each side of the screen, three by three, in grey enamel cabinets set into the concrete. One of them carries AIXBT when he is on the line. The rest show the programme, a test trace or a plain glow.</td></tr>
-    <tr><th scope="row">The desk</th><td>A long, shallow curve with a front in muted teal enamel and a pale grey top. One low swivel chair, one round desk microphone, a telephone handset for the line. Nothing on the desk carries writing.</td></tr>
+    <tr><th scope="row">The desk</th><td>A long, shallow curve with a front in muted teal enamel and a pale grey top. Two low grey swivel chairs, the host's on the left and the guest's on the right, two chrome desk microphones and a telephone handset for the line. Nothing on the desk carries writing.</td></tr>
+    <tr><th scope="row">The forecast wall</th><td>A half-round dial 4 m across, ivory enamel with plain black tick marks and no numbers, one long black needle, set in a square concrete frame in the east wall. A low round platform of pale boards stands in front of it for the Oracle. The figure is added in the edit.</td></tr>
     <tr><th scope="row">The cameras</th><td>Four large tube cameras on heavy pedestals, their cables coiled across the floor. C4 rides a small crane.</td></tr>
     <tr><th scope="row">The control gallery</th><td>A vision mixer, a long bank of small preview monitors, the sound desk and the producer's chair, behind glass and a step up.</td></tr>
     <tr><th scope="row">The line room</th><td>The telex, the line desk with its loudspeaker and handset, and a small mimic panel showing the line to the Listening Array as a row of lamps.</td></tr>
     <tr><th scope="row">The telecine room</th><td>Two telecine machines that turn film and slides into picture. In the fiction this is where the outside world comes in.</td></tr>
     <tr><th scope="row">The one colour</th><td>Teal: the desk front, the scenery doors and the gallery doors. The Sound Room below has the purple.</td></tr>
   </table></div>
+  <div class="grid2">
+    <figure class="shot"><img src="img/desk.jpg" alt="The curved teal-fronted desk with two grey chairs, chrome microphones and a black telephone, the pale screen behind, monitor stacks at the sides, studio cameras in the foreground" width="1600" height="900" loading="lazy"><figcaption><b>The desk</b> On camera C2: the two chairs, the microphones, the handset for the line.</figcaption></figure>
+    <figure class="shot"><img src="img/forecast-wall.jpg" alt="A giant half-round ivory dial with black tick marks and a long black needle in a concrete wall, a round platform in front, a studio camera in the foreground" width="1600" height="900" loading="lazy"><figcaption><b>The forecast wall</b> The dial and the Oracle&#39;s platform.</figcaption></figure>
+  </div>
+  <figure class="shot wide"><img src="img/gallery.jpg" alt="A control gallery with a long grey vision mixer dense with cream push buttons and a row of small monitors, swivel chairs, and through a long window the studio below with its cameras, desk and screen" width="1600" height="900" loading="lazy"><figcaption><b>The control gallery</b> The vision mixer and the preview monitors, the studio below through the glass.</figcaption></figure>
   <div class="pick"><b>Daylight</b>A studio has no windows, and the guide wants soft daylight in its rooms with the plain outside. The scenery doors solve it the way the light well does in the Sound Room: on standby they stand open, the overcast light comes in and the black plain shows through them. On air they are shut.</div>
 </section>
 
@@ -336,9 +352,10 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
   <div class="sec-head"><h2>Standby and on air</h2><p>The room has two states, like the Sound Room below it.</p></div>
   <div class="tw"><table class="stack kv">
     <tr><th scope="row">Standby</th><td>The scenery doors open, daylight across the floor, the grid lamps off. The screen is pale grey, the monitors glow softly, the cameras are parked facing the desk. This is the room as the guide photographs it: empty and calm.</td></tr>
-    <tr><th scope="row">On air</th><td>The doors shut, the house lights down. The grid lights the desk in a pool of soft white light and the rest of the studio falls away into dark. The screen carries the footage, the monitors carry the programme and the line. The red lamp over the gallery window is lit, and so are the small tally lamps on whichever camera is live.</td></tr>
+    <tr><th scope="row">On air</th><td>The doors shut, the house lights down. The grid lights the desk in a pool of soft white light and the rest of the studio falls away into dark. The screen carries the footage, the monitors carry the programme and the line. A small red bulb in a wire cage above the screen is lit, and so are the tally lamps on whichever camera is live.</td></tr>
   </table></div>
-  <div class="pick"><b>The guide's rules</b>The darkened studio is a performance inside a closed room, the same reading as the Sound Room on air. The ring rule is not touched because no ring is lit: the on-air lamp and the tally lamps are ordinary studio lamps.</div>
+  <figure class="shot wide"><img src="img/on-air.jpg" alt="The same studio view in the dark: the desk and chairs in a pool of white light, the screen and monitors glowing, the dial lit, a small red bulb glowing above the screen, the cameras dark shapes in the foreground" width="1600" height="900" loading="lazy"><figcaption><b>On air</b> The same view: doors shut, the desk in its pool of light, the bulb above the screen lit.</figcaption></figure>
+  <div class="pick"><b>The guide's rules</b>The darkened studio is a performance inside a closed room, the same reading as the Sound Room on air. The ring rule is not touched because no ring is lit: the on-air bulb and the tally lamps are ordinary studio lamps.</div>
 </section>
 
 <section id="line">
@@ -350,11 +367,63 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <tr><th scope="row">Why two rooms</th><td>Shots with one character hold the studio look and the character sheets far better than shots with both. The split also gives the screen and the monitors something to do, and it matches the fiction: UBIK forms the view, AIXBT listens to the outside.</td></tr>
     <tr><th scope="row">Sound</th><td>He sounds like a line: narrow and dry, a little hum underneath (see <a href="#voices">Voices</a>).</td></tr>
   </table></div>
+  <figure class="shot wide"><img src="img/aixbt-line.jpg" alt="AIXBT, a violet frog-headed figure in headphones and a dark robe, holding a black telephone handset at a grey listening console with dials, a desk lamp beside him, a dark board of lit lines behind and high windows onto housing blocks" width="1600" height="900" loading="lazy"><figcaption><b>On the line</b> AIXBT at the nearest listening console, the Ring Estate through the high windows.</figcaption></figure>
+</section>
+
+<section id="cast">
+  <div class="sec-head"><p class="eyebrow">Part two · the cast</p><h2>The cast</h2><p>Six figures. Four come from the State Archive and Kombinat; UBIK and AIXBT keep the studio&#39;s own sheets.</p></div>
+  <p>The presenters already exist. The Archivist, the Oracle and the Clerk are the state&#39;s agent offices (ARCHIVIST-01, ORACLE, CLERK), and the officer in the black leather coat is the Secret Service. All four modelled Kombinat&#39;s first collection in 1990 (KMB/PH/1990/0002). The sheets below fix them for television: each is drawn from that photograph, in the layout of UBIK&#39;s own sheet, and is attached to every shot that shows them.</p>
+
+  <div class="cast">
+    <figure class="shot"><img src="img/sheet-archivist.jpg" alt="Character sheet of the Archivist: a slender violet figure with large black button eyes and long lashes, a navy beret with a red ring pin, a stiff oversized pale teal coat with a diagonal row of punched holes, white gloves; front, side and back views and two close-ups" width="1600" height="1194" loading="lazy"><figcaption><b>Sheet</b> The Archivist.</figcaption></figure>
+    <div><h3>The Archivist · host</h3>
+      <p>ARCHIVIST-01 indexes the Archive and files the Record. On the programme she does the same with the day: she opens, settles yesterday&#39;s forecast, introduces the item, hands to the others and closes. Calm, exact, courteous. She never gives her own view; that is UBIK&#39;s job.</p>
+      <ul class="plain"><li>Navy beret with the red ring pin, pale teal coat with the punched holes, white gloves. Always the same.</li><li>Seat: the left chair at the desk.</li><li>Voice: the studio&#39;s radio announcer recipe.</li></ul></div>
+  </div>
+  <figure class="shot wide"><img src="img/host.jpg" alt="The Archivist seated behind the teal desk in a pool of light, gloved hands on the desk, the pale screen behind her, cameras at the edges of the frame" width="1600" height="900" loading="lazy"><figcaption><b>On air</b> The Archivist at the desk, on camera C2.</figcaption></figure>
+
+  <div class="cast">
+    <figure class="shot"><img src="img/ubik.jpg" alt="UBIK, a slender figure with an elongated ivory head, teal scalp and red eyes, in a beige t-shirt, seated behind the teal desk in the right chair" width="1600" height="900" loading="lazy"><figcaption><b>On air</b> UBIK in the guest chair.</figcaption></figure>
+    <div><h3>UBIK · the read</h3>
+      <p>The guest at the desk every day. He takes the macro side of the item: what happened, the one fact that carries it, his probability and its deadline. Verdict first.</p>
+      <ul class="plain"><li>The studio&#39;s character sheet and face, attached to every shot.</li><li>Seat: the right chair, turned a little toward the host.</li><li>Voice: the studio&#39;s UBIK recipe.</li></ul></div>
+  </div>
+
+  <div class="cast">
+    <figure class="shot"><img src="img/sheet-oracle.jpg" alt="Character sheet of the Oracle: a violet figure with large black eyes under the hood of a floor-length cape of crumpled gold foil; front, side and back views and two close-ups, one with eyes half closed" width="1600" height="1194" loading="lazy"><figcaption><b>Sheet</b> The Oracle.</figcaption></figure>
+    <div><h3>The Oracle · the forecast</h3>
+      <p>Where another station has the weather, the Republic has the forecast. ORACLE makes forecasts the state never acknowledges; on air she stands on the platform and sets the needle of the dial to UBIK&#39;s number, says the deadline, and steps back. The probability itself is laid over the picture in the edit.</p>
+      <ul class="plain"><li>The gold foil cape with the hood up, in every shot.</li><li>Place: the platform at the forecast wall.</li><li>Voice: the studio&#39;s warm designed voice, slow, with the studio&#39;s room on it.</li></ul></div>
+  </div>
+  <figure class="shot wide"><img src="img/oracle.jpg" alt="The Oracle in her gold foil cape on the round platform before the giant dial, one hand raised toward the needle, a camera in the foreground" width="1600" height="900" loading="lazy"><figcaption><b>On air</b> The Oracle at the dial.</figcaption></figure>
+
+  <div class="cast">
+    <figure class="shot"><img src="img/sheet-clerk.jpg" alt="Character sheet of the Clerk: a tall thin figure with a pale lavender domed head, black eyes and blue-grey lips, in a grey suit under a long khaki trench coat, a rubber stamp on a chain, a chrome ribbon microphone; front, side and back views and two close-ups" width="1600" height="1194" loading="lazy"><figcaption><b>Sheet</b> The Clerk, in his reporting coat.</figcaption></figure>
+    <div><h3>The Clerk · on the spot</h3>
+      <p>CLERK issues the state&#39;s documents; for the programme he goes out with a microphone. He reports from the place in the Field Guide that holds the day&#39;s topic: the Counting House for money and rates, the Heat Wells for energy, the Cooling Lakes for chips and compute.</p>
+      <ul class="plain"><li>The oversized grey suit and the stamp on its chain, now under a long khaki trench coat with the collar up. A chrome ribbon microphone on a cable.</li><li>Earnest and slightly harried.</li><li>Voice: the studio&#39;s drawling designed voice, outdoors, a little wind.</li></ul></div>
+  </div>
+  <figure class="shot wide"><img src="img/clerk-on-site.jpg" alt="The Clerk in his khaki trench coat speaking into a chrome microphone in front of a long pale concrete building with a large red ring, the black plain under an overcast sky" width="1600" height="900" loading="lazy"><figcaption><b>On the spot</b> The Clerk in front of the Counting House.</figcaption></figure>
+
+  <div class="cast">
+    <figure class="shot"><img src="img/sheet-agent.jpg" alt="Character sheet of the Agent: a round violet head with heavy lips and dotted eyes, a long black leather trench coat with a red ring patch on the sleeve, a grey reel-to-reel recorder on a strap, a small microphone; front, side and back views and two close-ups" width="1600" height="1194" loading="lazy"><figcaption><b>Sheet</b> The Agent.</figcaption></figure>
+    <div><h3>The Agent · the correspondent</h3>
+      <p>The officer of the Secret Service, reporting on what is not said aloud: borders and sanctions, war and diplomacy, the Assembly. He works the same way as the Clerk, so the two set the model for every report from outside the studio: one figure, one place from the guide, one fact, back to the desk.</p>
+      <ul class="plain"><li>The black leather trench coat, belted, with the red ring patch on the left sleeve. A grey reel-to-reel recorder on a strap, a small microphone.</li><li>Quiet, watchful, speaks low.</li><li>Voice: a low designed voice, recorded through his own recorder.</li></ul></div>
+  </div>
+  <figure class="shot wide"><img src="img/agent-on-site.jpg" alt="The Agent in a black leather trench coat with a tape recorder on his shoulder speaking into a small microphone beside a red-and-white barrier pole, a small concrete gatehouse and a gravel road across the black plain behind him" width="1600" height="900" loading="lazy"><figcaption><b>On the spot</b> The Agent at the Border Gate.</figcaption></figure>
+  <h4>Rules for the whole cast</h4>
+  <ul class="plain">
+    <li>The sheet goes with every shot of that figure; costumes do not change between clips.</li>
+    <li>One figure per shot. Exchanges are cut between single shots.</li>
+    <li>The Archivist, the Oracle and the reporters are the state&#39;s offices, not people from the real world, and none of them is a likeness of anyone.</li>
+    <li>AIXBT: exactly three dots in each eye, never four.</li>
+  </ul>
 </section>
 
 <section id="format">
-  <div class="sec-head"><p class="eyebrow">Part two · the format</p><h2>The format</h2><p>Working title: The Line.</p></div>
-  <p>Short recorded clips, one topic each, made the same day the topic is moving on X. UBIK takes the macro side: what happened, the one fact that carries it, and a probability with a deadline. AIXBT takes the crypto side: what it means for the market and where the money is moving on it. They disagree once, then UBIK names what to watch.</p>
+  <div class="sec-head"><p class="eyebrow">Part three · the format</p><h2>The format</h2><p>Working title: The Line.</p></div>
+  <p>Short recorded clips, one topic each, made the same day the topic is moving on X. The Archivist opens and closes. UBIK takes the macro side: what happened, the one fact that carries it, a probability with a deadline. AIXBT takes the crypto side on the line. The Oracle sets the number on the dial. When the topic has a place in the Republic, the Clerk or the Agent reports from it.</p>
   <div class="tw"><table class="stack kv">
     <tr><th scope="row">Length</th><td>60 to 90 seconds. A 30-second version for breaking news (see below).</td></tr>
     <tr><th scope="row">Picture</th><td>16:9 master, 1080p, 24 fps, as the studio's film format. Every shot is framed so a 9:16 crop still holds the speaker, for the vertical cut.</td></tr>
@@ -363,7 +432,7 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <tr><th scope="row">Recurring rules</th><td>Every clip opens on the last forecast that resolved, hits and misses alike. Every clip closes on "Check the score."</td></tr>
   </table></div>
   <h4>The breaking version</h4>
-  <p>When a story breaks, a 30-second clip: the footage, UBIK's first read, marked as a first read, and what would change it. No exchange with AIXBT. The full clip follows once the picture is clearer.</p>
+  <p>When a story breaks, a 30-second clip: the Archivist with the footage, UBIK's first read, marked as a first read, and what would change it. No line, no forecast. The full clip follows once the picture is clearer.</p>
 </section>
 
 <section id="clip">
@@ -371,49 +440,49 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
   <div class="figure tlf tl">
     <svg viewBox="0 0 960 230" role="img" aria-labelledby="tl-t tl-d">
       <title id="tl-t">Timeline of one clip</title>
-      <desc id="tl-d">Three rows over 72 seconds: picture, voice and screen, split into six segments: settlement, the item, the read, the line, the exchange and the close.</desc>
+      <desc id="tl-d">Three rows over 72 seconds, picture, voice and screen, in seven segments: open, the item, on the spot, the read, the line, the forecast and the close.</desc>
       <text class="row" x="20" y="64">PICTURE</text>
       <text class="row" x="20" y="114">VOICE</text>
       <text class="row" x="20" y="164">SCREEN</text>
-      <!-- picture -->
-      <rect class="bu" x="140" y="44" width="65" height="30" rx="4"/><text class="bt" x="146" y="64">C2</text>
-      <rect class="bf" x="205" y="44" width="86.7" height="30" rx="4"/><text class="bt" x="211" y="64">Footage, full</text>
-      <rect class="bu" x="291.7" y="44" width="216.6" height="30" rx="4"/><text class="bt" x="298" y="64">UBIK at the desk, C1 and C2</text>
-      <rect class="ba" x="508.3" y="44" width="173.4" height="30" rx="4"/><text class="bt" x="514" y="64">AIXBT at the Array</text>
-      <rect class="bn" x="681.7" y="44" width="130" height="30" rx="4"/><text class="bt" x="688" y="64">Cut desk / line</text>
-      <rect class="bu" x="811.7" y="44" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="64">C4 wide</text>
-      <!-- voice -->
-      <rect class="bu" x="140" y="94" width="65" height="30" rx="4"/><text class="bt" x="146" y="114">UBIK</text>
-      <rect class="bf" x="205" y="94" width="86.7" height="30" rx="4"/><text class="bt" x="211" y="114">Its sound</text>
-      <rect class="bu" x="291.7" y="94" width="216.6" height="30" rx="4"/><text class="bt" x="298" y="114">UBIK: the read and his number</text>
-      <rect class="ba" x="508.3" y="94" width="173.4" height="30" rx="4"/><text class="bt" x="514" y="114">AIXBT on the line</text>
-      <rect class="bn" x="681.7" y="94" width="130" height="30" rx="4"/><text class="bt" x="688" y="114">Both</text>
-      <rect class="bu" x="811.7" y="94" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="114">UBIK</text>
-      <!-- screen -->
-      <rect class="bn" x="140" y="144" width="65" height="30" rx="4"/><text class="bt" x="146" y="164">Glow</text>
-      <rect class="bf" x="205" y="144" width="303.3" height="30" rx="4"/><text class="bt" x="211" y="164">The item</text>
-      <rect class="ba" x="508.3" y="144" width="303.4" height="30" rx="4"/><text class="bt" x="514" y="164">AIXBT on the line</text>
-      <rect class="bn" x="811.7" y="144" width="108.3" height="30" rx="4"/><text class="bt" x="818" y="164">Glow</text>
-      <!-- axis -->
+      <rect class="bh" x="140.0" y="44" width="52.0" height="30" rx="4"/><text class="bt" x="146.0" y="64">Host</text>
+      <rect class="bf" x="192.0" y="44" width="83.2" height="30" rx="4"/><text class="bt" x="198.0" y="64">Footage</text>
+      <rect class="bn" x="275.2" y="44" width="104.0" height="30" rx="4"/><text class="bt" x="281.2" y="64">Reporter on site</text>
+      <rect class="bu" x="379.2" y="44" width="176.8" height="30" rx="4"/><text class="bt" x="385.2" y="64">UBIK at the desk</text>
+      <rect class="ba" x="556.0" y="44" width="124.8" height="30" rx="4"/><text class="bt" x="562.0" y="64">AIXBT at the Array</text>
+      <rect class="bo" x="680.8" y="44" width="124.8" height="30" rx="4"/><text class="bt" x="686.8" y="64">Oracle at the dial</text>
+      <rect class="bh" x="805.6" y="44" width="83.2" height="30" rx="4"/><text class="bt" x="811.6" y="64">Host, C4 wide</text>
+      <rect class="bh" x="140.0" y="94" width="52.0" height="30" rx="4"/><text class="bt" x="146.0" y="114">Host</text>
+      <rect class="bf" x="192.0" y="94" width="83.2" height="30" rx="4"/><text class="bt" x="198.0" y="114">Its sound</text>
+      <rect class="bn" x="275.2" y="94" width="104.0" height="30" rx="4"/><text class="bt" x="281.2" y="114">Clerk or Agent</text>
+      <rect class="bu" x="379.2" y="94" width="176.8" height="30" rx="4"/><text class="bt" x="385.2" y="114">UBIK: the read</text>
+      <rect class="ba" x="556.0" y="94" width="124.8" height="30" rx="4"/><text class="bt" x="562.0" y="114">AIXBT, then both</text>
+      <rect class="bo" x="680.8" y="94" width="124.8" height="30" rx="4"/><text class="bt" x="686.8" y="114">Oracle</text>
+      <rect class="bh" x="805.6" y="94" width="83.2" height="30" rx="4"/><text class="bt" x="811.6" y="114">Host</text>
+      <rect class="bn" x="140.0" y="144" width="52.0" height="30" rx="4"/><text class="bt" x="146.0" y="164">Glow</text>
+      <rect class="bf" x="192.0" y="144" width="364.0" height="30" rx="4"/><text class="bt" x="198.0" y="164">The item</text>
+      <rect class="ba" x="556.0" y="144" width="124.8" height="30" rx="4"/><text class="bt" x="562.0" y="164">AIXBT</text>
+      <rect class="bo" x="680.8" y="144" width="124.8" height="30" rx="4"/><text class="bt" x="686.8" y="164">Dial</text>
+      <rect class="bn" x="805.6" y="144" width="83.2" height="30" rx="4"/><text class="bt" x="811.6" y="164">Glow</text>
       <line class="axis" x1="140" y1="196" x2="920" y2="196"/>
-      <text class="tk" x="136" y="214">0</text><text class="tk" x="243" y="214">10</text><text class="tk" x="351" y="214">20</text><text class="tk" x="460" y="214">30</text><text class="tk" x="568" y="214">40</text><text class="tk" x="676" y="214">50</text><text class="tk" x="785" y="214">60</text><text class="tk" x="893" y="214">70 s</text>
+      <text class="tk" x="136.0" y="214">0</text><text class="tk" x="240.0" y="214">10</text><text class="tk" x="344.0" y="214">20</text><text class="tk" x="448.0" y="214">30</text><text class="tk" x="552.0" y="214">40</text><text class="tk" x="656.0" y="214">50</text><text class="tk" x="760.0" y="214">60</text><text class="tk" x="864.0" y="214">70 s</text>
     </svg>
   </div>
-  <p class="cap"><span class="k1">Teal</span>: UBIK. <span class="k4">Purple</span>: AIXBT. <span class="k2">Red</span>: the outside world. Grey: both, or neither.</p>
+  <p class="cap">White: the Archivist. <span class="k1">Teal</span>: UBIK. <span class="k4">Purple</span>: AIXBT. Gold: the Oracle. <span class="k2">Red</span>: the outside world. Grey: the reporter, or nothing.</p>
   <div class="tw"><table class="stack">
     <thead><tr><th>#</th><th>Time</th><th>Segment</th><th>What happens</th></tr></thead>
-    <tr><td class="n">1</td><td class="who">0:00–0:06</td><td>Settlement</td><td>UBIK on C2, close. The last forecast that resolved: what he said, what happened. If none has resolved, the one still open and its deadline.</td></tr>
-    <tr><td class="n">2</td><td class="who">0:06–0:14</td><td>The item</td><td>The footage full frame with its source line, then the pull back on C1 until it sits on the screen behind him.</td></tr>
-    <tr><td class="n">3</td><td class="who">0:14–0:34</td><td>The read</td><td>UBIK on the macro side. What happened, the one fact that carries it, his probability and the deadline. Verdict first.</td></tr>
-    <tr><td class="n">4</td><td class="who">0:34–0:50</td><td>The line</td><td>UBIK turns to the monitor. AIXBT on what it means for crypto: which sectors move on it and what his data shows on X.</td></tr>
-    <tr><td class="n">5</td><td class="who">0:50–1:02</td><td>The exchange</td><td>One point where they differ. Two lines each at most. Nobody wins it on air.</td></tr>
-    <tr><td class="n">6</td><td class="who">1:02–1:12</td><td>The close</td><td>C4 wide. What to watch and when. "Check the score."</td></tr>
+    <tr><td class="n">1</td><td class="who">0:00–0:05</td><td>Open</td><td>The Archivist on C2. The last forecast that resolved, hit or miss, then the item in one line.</td></tr>
+    <tr><td class="n">2</td><td class="who">0:05–0:13</td><td>The item</td><td>The footage full frame with its source line, then the pull back until it sits on the screen behind the desk.</td></tr>
+    <tr><td class="n">3</td><td class="who">0:13–0:23</td><td>On the spot</td><td>The Clerk or the Agent at the Field Guide place that holds the topic: one fact from there. Left out when the topic has no place.</td></tr>
+    <tr><td class="n">4</td><td class="who">0:23–0:40</td><td>The read</td><td>UBIK at the desk on the macro side: what happened, the one fact that carries it, his probability and the deadline. Verdict first.</td></tr>
+    <tr><td class="n">5</td><td class="who">0:40–0:52</td><td>The line</td><td>AIXBT on what it means for crypto and what his data shows on X. One point where he and UBIK differ, two lines each at most.</td></tr>
+    <tr><td class="n">6</td><td class="who">0:52–1:04</td><td>The forecast</td><td>The Oracle at the dial. She sets the needle to UBIK&#39;s number and gives the deadline. The number is laid over the picture in the edit.</td></tr>
+    <tr><td class="n">7</td><td class="who">1:04–1:12</td><td>The close</td><td>The Archivist on C4 wide. What to watch and when. "Check the score."</td></tr>
   </table></div>
   <h4>What they say</h4>
   <ul class="plain">
     <li>Forecasts are issued, resolve and are scored. Never "predictions", "calls" or "bets".</li>
     <li>No advice to buy, sell or hold. No price targets. Nothing on the price of the UBIK token. Prices of oil, gold, bitcoin and stocks are reporting and are fine.</li>
-    <li>UBIK speaks as in the streamer profile: verdict first, short sentences, dry. AIXBT is shorter still.</li>
+    <li>UBIK speaks as in the streamer profile: verdict first, short sentences, dry. AIXBT is shorter still. The Archivist reports and never gives a view.</li>
     <li>Neither of them names anyone on the real team.</li>
   </ul>
 </section>
@@ -425,6 +494,7 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
     <tr><th scope="row">From UBIK</th><td>The day's edition on ubik.gold and the open forecasts. Where a forecast on the topic exists, UBIK's number is that forecast.</td></tr>
     <tr><th scope="row">The test</th><td>A topic qualifies if it is moving on X today, UBIK can put a probability and a deadline on it, and AIXBT has a crypto angle on it. All three, or it waits.</td></tr>
     <tr><th scope="row">Order</th><td>Most attention on X first. A topic with an open UBIK forecast beats one without.</td></tr>
+    <tr><th scope="row">The place</th><td>Each topic has its home in the Field Guide. The Clerk takes the Counting House (money, markets, rates), the Heat Wells (energy), the Cooling Lakes (chips, compute), the Quiet Pavilions (AI), the Glasshouses, the Ring Estate, the Test Track and Weather Ridge. The Agent takes the Border Gate (trade, tariffs, sanctions), the Assembly in the Crater (politics, law) and the masts of the Listening Array (war, diplomacy).</td></tr>
   </table></div>
 </section>
 
@@ -448,10 +518,14 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 </section>
 
 <section id="voices">
-  <div class="sec-head"><h2>Voices</h2><p>Both voices from the studio's own files.</p></div>
+  <div class="sec-head"><h2>Voices</h2><p>Every voice from the studio&#39;s own recipes where one exists.</p></div>
   <div class="tw"><table class="stack">
     <thead><tr><th>Who</th><th>Voice</th><th>Treatment</th></tr></thead>
     <tr><td>UBIK</td><td>The studio's recipe (/studio/voices/ubik.json): Liam on Eleven v4. Reference: /studio/ubik/ubik-voice.wav. Said "YOO-bik"; calm and dry, in short lines.</td><td>The studio's "ubik" treatment. He sounds like he is in the room.</td></tr>
+    <tr><td>The Archivist</td><td>The studio&#39;s radio announcer recipe (Sarah on Eleven v4).</td><td>The studio&#39;s "radio" treatment.</td></tr>
+    <tr><td>The Oracle</td><td>The studio&#39;s warm designed voice (purp-warm), spoken slowly.</td><td>The "purp" treatment with the studio&#39;s room on it.</td></tr>
+    <tr><td>The Clerk</td><td>The studio&#39;s drawling designed voice (purp-drawl).</td><td>Outdoors: no room, a little wind under it.</td></tr>
+    <tr><td>The Agent</td><td>A low designed voice, described once and reused.</td><td>Through his own tape recorder: slightly narrow, a touch of tape.</td></tr>
     <tr><td>AIXBT</td><td>No recipe yet. A designed voice matched by ear to the studio's one take, aixbt-dry-1.mp3 ("The lamp lights every time."), with the description below reused in every clip.</td><td>The line: narrow band, about 300 to 3,400 Hz, light compression, a faint hum underneath. He sounds like he is somewhere else.</td></tr>
   </table></div>
   <div class="pick"><b>AIXBT, in words</b>An older man's voice, low and a little rough. Unhurried. Short, clipped lines; numbers said flat. Dry, never excited; a short breath out where another man would laugh. Said as five letters, A-I-X-B-T.</div>
@@ -464,8 +538,8 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
   <div class="idea"><span class="num">01</span><div><p><b>Pick.</b> AIXBT's trending data and the ubik.gold edition, put through the test under <a href="#topics">Topics</a>.</p></div></div>
   <div class="idea"><span class="num">02</span><div><p><b>Script.</b> Written to the rundown, in UBIK's streamer profile and AIXBT's shorter register. Checked against the rules under <a href="#clip">What they say</a>.</p></div></div>
   <div class="idea"><span class="num">03</span><div><p><b>Voices.</b> Both lines spoken and treated. Each line cached, so a retake of the picture costs nothing in voice.</p></div></div>
-  <div class="idea"><span class="num">04</span><div><p><b>Plates.</b> Studio One and the Listening Array drawn once per camera, empty and on air, and kept. Every clip reuses them.</p></div></div>
-  <div class="idea"><span class="num">05</span><div><p><b>Picture.</b> UBIK at the desk and AIXBT at the console animated to their lines from the plates, with the character sheets attached.</p></div></div>
+  <div class="idea"><span class="num">04</span><div><p><b>Plates.</b> Studio One and the Listening Array drawn once per camera, empty and on air, and kept; the first set is on this page. Every clip reuses them.</p></div></div>
+  <div class="idea"><span class="num">05</span><div><p><b>Picture.</b> Each figure animated to their lines from the plates, with their sheet attached.</p></div></div>
   <div class="idea"><span class="num">06</span><div><p><b>Footage.</b> Found, licence checked, trimmed, source line added.</p></div></div>
   <div class="idea"><span class="num">07</span><div><p><b>Cut.</b> Assembled to the rundown, the studio's look script over the Ubikistan shots only, the 9:16 crop made from the master.</p></div></div>
   <div class="idea"><span class="num">08</span><div><p><b>Check.</b> Watched through in full, with the studio's Probe for frames, cuts and loudness. Three dots in AIXBT's eyes in every frame.</p></div></div>
@@ -475,9 +549,11 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 <section id="prompt">
   <div class="sec-head"><h2>Prompts</h2><p>The room in the guide's form, ready for an image model. The prompts name only what should be there: the kit warns that naming a thing to keep it out can bring it in.</p></div>
   <details class="prompt"><summary>Studio One on standby, studio look</summary>
-  <pre>Genuine 1960s 35mm colour footage, a sharp real photograph, muted natural colour, fine grain, exactly the film look, concrete and light of the reference photograph of the Counting House hall. THE SHELL: one square television studio, 20 m by 14 m and 9 m high, on the ground floor of a low concrete studio block. Walls of smooth panel-formwork concrete, pale grey, flat and upright, square corners. Floor of smooth dark grey linoleum, clean and even. Overhead, a dense steel lighting grid hung below a flat concrete ceiling, rows of round studio lamps with black barn doors, all switched off. On the left wall, a pair of tall sliding scenery doors in muted, greyed teal enamel stand open onto a completely flat black cinder plain under a pale overcast sky, with no hills or mountains; soft daylight falls through them across the floor. THE SCREEN: centred in the far wall, a large back-projection screen 8 m wide and 4.5 m high in a deep square concrete frame, plain pale grey and even. On each side of it, nine identical television monitors, three by three, in grey enamel cabinets set flush into the concrete, each showing only a plain soft grey glow. THE DESK: in front of the screen, a long shallow-curved presenter's desk with a front of muted, greyed teal enamel and a pale grey top, one low grey swivel chair behind it, one small round chrome desk microphone and a black telephone handset on the top. THE CAMERAS: four large 1960s television studio cameras in grey enamel on heavy wheeled pedestals, thick black cables coiled loosely on the floor, all parked facing the desk; one of them on a small camera crane. Seen from the corner just below the control gallery, standing at 1.45 m with a 32 mm lens, level, no tilt, looking diagonally across the studio to the desk and the screen. No people. Plain surfaces only. Landscape, 16:9.</pre></details>
+  <pre>Genuine 1960s 35mm colour footage, a sharp real photograph, muted natural colour, fine grain, exactly the film look, concrete and light of the reference photograph of the Counting House hall. This must be a real photograph taken on 35mm colour negative film in the 1960s and printed: real concrete with stains, pores and uneven formwork joints, slight softness and lens falloff, worn linoleum with scuffs from the pedestal wheels. THE SHELL: one square television studio, 20 m by 14 m and 9 m high, on the ground floor of a low concrete studio block. Walls of smooth panel-formwork concrete, pale grey, flat and upright, square corners. Floor of smooth dark grey linoleum. Overhead a dense steel lighting grid hung below a flat concrete ceiling, rows of round studio lamps with black barn doors. THE SCREEN: centred in the far wall, a large back-projection screen 8 m wide and 4.5 m high in a deep square concrete frame, plain pale grey. On each side nine identical television monitors, three by three, in grey enamel cabinets set flush into the concrete, each showing only a plain soft grey glow. THE DESK: in front of the screen a long shallow-curved presenter&#39;s desk with a front of muted, greyed teal enamel and a pale grey top, two low grey swivel chairs behind it a metre apart, two small round chrome desk microphones and one black telephone handset. THE FORECAST WALL: on the left side wall a large half-round dial 4 m across like a giant instrument meter, an ivory enamel face with plain black tick marks and no numbers, one long black needle pivoting from the bottom centre, in a square concrete frame; in front of it a low round platform of pale grey boards. THE SCENERY DOORS: in the right side wall a pair of tall sliding scenery doors in muted, greyed teal enamel, standing open onto a completely flat black cinder plain under a pale overcast sky. THE CAMERAS: four large 1960s television studio cameras in grey enamel on heavy wheeled pedestals, thick black cables coiled on the floor, one on a small crane. Seen from the middle of the near end, just in front of the control gallery window, at 1.45 m with a 32 mm lens, level, no tilt, looking straight down the studio. The studio lamps off, the cameras parked. No people. Plain surfaces only. Landscape, 16:9.</pre></details>
   <details class="prompt"><summary>Studio One on air (change the light only)</summary>
-  <pre>Same room, same view, same furniture. The scenery doors are closed. The house lights are off. Lamps on the grid light only the desk and the chair in a pool of soft white light; the rest of the studio falls into deep shadow, the cameras dark shapes at its edge. The screen and the monitors glow softly. Above the gallery window, one small round red lamp is lit. Tiny red tally lamps glow on two of the cameras.</pre></details>
+  <pre>Same room, same view, same furniture. The scenery doors are closed. The house lights are off. Lamps on the grid light only the desk and the chair in a pool of soft white light; the rest of the studio falls into deep shadow, the cameras dark shapes at its edge. The screen and the monitors glow softly. The dial face is lit evenly from within. Above the screen a single small round red glass bulb in a wire cage is lit. Tiny red tally bulbs glow on top of two of the cameras.</pre></details>
+  <details class="prompt"><summary>A figure at the desk or the dial (attach the plate and their sheet)</summary>
+  <pre>The first attached photograph is the studio on air; the second is the character sheet. Keep the studio, camera, framing and light exactly. Add one figure, exactly as on the sheet. [The Archivist: in the left chair behind the desk, gloved hands on the desk top, looking into the lens. UBIK: in the right chair behind the desk, the desk between him and the camera, turned a little toward the empty left chair. The Oracle: on the round platform before the dial, one hand raised a little toward the needle; the dial towers over her.] An ordinary adult&#39;s size. Genuine 1960s 35mm colour footage, fine grain, deep shadows. One figure only. Landscape, 16:9, the figure in the centre third.</pre></details>
   <details class="prompt"><summary>UBIK at the desk (attach his sheet and face)</summary>
   <pre>Same room on air, seen from camera C2: a 50 mm lens at desk height, level, from the front left of the desk. UBIK, exactly as in the attached character sheet and face, sits behind the desk in the pool of light, hands resting on the desk top, looking into the lens. Behind him the screen glows plain pale grey. 1960s 35mm colour, muted, fine grain. Landscape, 16:9, with UBIK in the centre third so a vertical crop holds him.</pre></details>
   <details class="prompt"><summary>AIXBT on the line (attach his sheet and face, and the guide's Listening Array painting)</summary>
@@ -488,11 +564,14 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
   <div class="sec-head"><h2>Changes</h2></div>
   <div class="tw"><table class="stack">
     <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+    <tr><td>0.2</td><td>17 December 2026</td><td>The cast: the Archivist hosts, UBIK is the guest at the desk, the Oracle gives the forecast at a new forecast wall in place of the weather, the Clerk (now in a trench coat) and the Agent report from the Field Guide&#39;s places. Character sheets for the four, drawn from Kombinat&#39;s 1990 photographs. The studio drawn: standby, on air, the desk, the forecast wall and the gallery, finished with the studio&#39;s print curve and grain. The desk has two chairs; the on-air lamp is a caged bulb above the screen. New rundown and voices.</td></tr>
     <tr><td>0.1</td><td>17 December 2026</td><td>First draft. The studio: place, plan, the room, standby and on air, the line to the Listening Array. The format: The Line, the rundown of a clip, topics, footage, voices, production, prompts.</td></tr>
   </table></div>
   <h4 id="open">Still open</h4>
   <ul class="plain">
     <li>The name of the programme: The Line, or a name in the Republic's own style.</li>
+    <li>A second ring has crept into the edge of the forecast wall pictures, behind the dial. It goes in the next drawing.</li>
+    <li>Whether the four presenters need names beyond their offices.</li>
     <li>Which account posts the clips.</li>
     <li>AIXBT's voice: the designed voice above, or the settings behind the team's take.</li>
     <li>Whether the team accepts a darkened studio as an exception to the guide's daylight, as with the Sound Room.</li>
@@ -503,7 +582,7 @@ details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--
 </main>
 
 <footer class="wrap">
-  <p>A proposed addition to the Ubikistan Field Guide, for the team. It is not part of the guide until the team adds it. Built on the studio's rules, files and voices at ubik.gold/studio. CC0.</p>
+  <p>A proposed addition to the Ubikistan Field Guide, for the team. It is not part of the guide until the team adds it. Built on the studio's rules, files and voices at ubik.gold/studio. Pictures drawn with Nano Banana 2 from the guide's own rules and Kombinat's photographs, finished with the studio's print curve and grain. CC0.</p>
 </footer>
 
 </body>
