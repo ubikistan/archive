@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Broadcast from the Future, episode 1 · Republic of Ubikistan</title>
+<meta name="claude:search" content="A shot-by-shot storyboard for the first episode of a short satirical news broadcast from the fictional Republic of Ubikistan, built on the day's real economic and crypto headlines. Each shot has a frame, camera, action, dialogue, screen content and sound, followed by vertical cuts and post copy. Reads like a television storyboard and running order.">
+<meta name="description" content="Storyboard for episode 1 of Broadcast from the Future, Studio One.">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../../ripple/fonts/archivo.woff2) format("woff2-variations")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;src:url(../../ripple/fonts/hanken-grotesk.woff2) format("woff2-variations")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:100 900;src:url(../../ripple/fonts/geist-mono.woff2) format("woff2-variations")}
+:root{
+  box-sizing:border-box;
+  --ground:#ECEDEA;--surface:#F6F7F5;--raised:#FFFFFF;--ink:#1A1F20;--muted:#566062;--faint:#7A8486;
+  --rule:#D3D7D4;--rule-strong:#BEC4C1;--teal:#226A70;--teal-soft:rgba(34,106,112,.09);
+  --rust:#A8361F;--rust-soft:rgba(168,54,31,.07);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+    --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+    --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1213;--surface:#161B1C;--raised:#1C2223;--ink:#E3E7E5;--muted:#9AA4A3;--faint:#6F7A7A;
+  --rule:#283031;--rule-strong:#364041;--teal:#69B9B8;--teal-soft:rgba(105,185,184,.12);
+  --rust:#E77A62;--rust-soft:rgba(231,122,98,.08);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;margin:0}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:48px 28px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.94;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0 0 14px}
+.note{font:13px/1.55 var(--mono);color:var(--muted);max-width:68ch;margin:0}
+.nav{position:sticky;top:0;z-index:20;background:var(--ground);background:color-mix(in srgb,var(--ground) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto;padding:8px 12px;list-style:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:7px 10px;border-radius:7px;font:500 13px/1 var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--teal-soft)}
+section{padding-block:44px 8px;scroll-margin-top:52px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-stretch:112%;font-weight:750;font-size:1.7rem;line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h4{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--muted);margin:0}
+ul.plain{margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;max-width:68ch}
+li::marker{color:var(--faint)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+thead th{border-top:0;font:500 11px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+td.n{font:600 13px/1.5 var(--mono);color:var(--teal);width:2.5em}
+td.who{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.ans{font-size:14px;color:var(--muted)}
+.ans.yes{color:var(--teal)}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.idea:first-of-type{border-top:0}
+.idea .num{font:600 13px/1.6 var(--mono);color:var(--teal)}
+.idea p{margin:0 0 8px}
+.idea p:last-child{margin:0}
+.prec{font-size:15px;color:var(--muted)}
+.prec b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.pick{font-size:15px;border-left:2px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 22px;max-width:68ch}
+.pick b{font:600 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.warn{display:grid;gap:12px;margin:0 0 18px}
+.warn div{border-left:2px solid var(--rust);background:var(--rust-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:68ch}
+.warn b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.figure{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 10px;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:640px;min-width:540px;margin:0 auto}
+.figure svg text{font-family:var(--body);fill:var(--ink)}
+.figure .t{font:700 15px var(--display);fill:var(--ink)}
+.figure .s{font:12.5px var(--body);fill:var(--muted)}
+.figure .m{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--teal)}
+.figure .box{fill:var(--raised);stroke:var(--rule-strong);stroke-width:1}
+.figure .hub{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.figure .src{fill:var(--surface);stroke:var(--rule-strong);stroke-dasharray:3 3}
+.figure .ar{stroke:var(--teal);stroke-width:1.5;fill:none}
+.figure .fb{stroke:var(--rust);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.figure .fbt{font:600 10.5px var(--mono);letter-spacing:.06em;fill:var(--rust)}
+.figure .tick{stroke:var(--teal);stroke-width:1}
+.figure .tick2{stroke:var(--faint);stroke-width:1}
+.figure .bar{fill:var(--teal-soft);stroke:var(--rule-strong)}
+.figure .ev{fill:var(--teal)}
+.cap{font:13px/1.5 var(--mono);color:var(--muted);margin:0 2px 22px;max-width:68ch}
+.cap .k1{color:var(--teal)}.cap .k2{color:var(--rust)}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule);margin-top:36px}
+footer p{font:13px/1.6 var(--mono);color:var(--muted);max-width:70ch}
+@media (max-width:600px){
+  .idea{grid-template-columns:1fr;gap:2px}
+  .stack thead{display:none}
+  .stack tr{display:block;border-top:1px solid var(--rule);padding:10px 14px}
+  .stack tr:first-child{border-top:0}
+  .stack td{display:block;border:0;padding:2px 0}
+  .stack td.n{display:inline;width:auto;margin-right:6px}
+  td.who{white-space:normal}
+}
+
+:root{--plum:#5A4A5E;--plum-soft:rgba(90,74,94,.12);--ring:#C23B2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plum:#B49DBA;--ring:#E2675A}}
+:root[data-theme="dark"]{--plum:#B49DBA;--ring:#E2675A}
+.sec-head .eyebrow{margin-bottom:4px}
+.shot{margin:0 0 18px}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
+.shot figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:68ch}
+.shot figcaption b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:8px}
+.grid2,.grid3{display:grid;gap:16px;margin:0 0 4px}
+@media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.wrap{max-width:1040px}
+.nav ul{max-width:1040px}
+.figure.plan svg{max-width:960px;min-width:640px}
+.plan .ramp{fill:var(--surface);stroke:var(--rule-strong)}
+.plan .slab{fill:var(--raised);stroke:var(--ink);stroke-width:1.2}
+.plan .room{fill:var(--raised);stroke:var(--ink);stroke-width:2}
+.plan .well{stroke:var(--rule-strong)}
+.plan .hl{stroke:var(--faint);stroke-width:1}
+.plan .glass{stroke:var(--teal);stroke-width:3}
+.plan .curtain{stroke:var(--plum);stroke-width:3;stroke-dasharray:6 3}
+.plan .door{fill:var(--teal)}
+.plan .door2{fill:var(--muted)}
+.plan .ring{fill:none;stroke:var(--ring);stroke-width:2.5}
+.plan .kit{fill:var(--surface);stroke:var(--muted)}
+.plan .cab rect{fill:var(--surface);stroke:var(--muted)}
+.plan .rug{fill:var(--teal-soft);stroke:none}
+.plan .piano{fill:var(--ink)}
+.plan .mic{fill:var(--muted)}
+.plan .arrow{stroke:var(--muted);stroke-width:1.2;fill:none}
+.plan .arh{fill:var(--muted)}
+.plan .lbl{font:600 12px var(--body);fill:var(--ink)}
+.plan .sml{font:11.5px var(--body);fill:var(--muted)}
+.plan .cam path,.plan .cam .ov{fill:var(--teal)}
+.plan .camt{font:700 11.5px var(--mono);fill:var(--teal)}
+.plan .scale line{stroke:var(--muted);stroke-width:1.2}
+.cap .k3{color:var(--plum)}
+.kv th{width:30%;font:600 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+@media (max-width:600px){.kv th{display:block;width:auto;border:0;padding:2px 0}.figure.plan svg{min-width:600px}}
+details.prompt{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:12px 16px}
+details.prompt summary{cursor:pointer;font:600 13px/1.4 var(--mono);color:var(--teal)}
+details.prompt pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:var(--ink);margin:12px 0 0;max-width:none}
+.plan .beam line{stroke:var(--rule-strong);stroke-width:1}
+.plan .console{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;opacity:.18}
+.plan .mimic{stroke:#C98A2B;stroke-width:4}
+.plan .machines{fill:var(--ink);opacity:.82}
+.plan .ringfill{fill:var(--raised)}
+.plan .cords{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2}
+.plan .nest{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.plan .bridge{stroke:var(--faint);stroke-width:2;stroke-dasharray:8 4}
+.plan .cone{fill:var(--muted)}
+.plan .wos{stroke:var(--ink);stroke-width:2}
+
+.plan .studio{fill:var(--raised);stroke:var(--ink);stroke-width:2}
+.plan .annex{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.plan .grid line{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:2 4}
+.plan .desk{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;opacity:.85}
+.plan .screen{stroke:var(--ink);stroke-width:5}
+.plan .beam{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1;stroke-dasharray:4 3}
+.plan .mon{fill:var(--ink);opacity:.75}
+.plan .lamp{fill:var(--ring)}
+.plan .camb{fill:var(--teal)}
+.plan .cable{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
+.plan .wire{stroke:var(--plum);stroke-width:2;stroke-dasharray:7 4;fill:none}
+.plan .wiret{font:600 11px var(--mono);fill:var(--plum)}
+.tl .axis{stroke:var(--rule-strong);stroke-width:1}
+.tl .tk{font:11px var(--mono);fill:var(--faint)}
+.tl .row{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--muted)}
+.tl .bu{fill:var(--teal-soft);stroke:var(--teal)}
+.tl .ba{fill:var(--plum-soft);stroke:var(--plum)}
+.tl .bf{fill:var(--rust-soft);stroke:var(--rust)}
+.tl .bn{fill:var(--surface);stroke:var(--rule-strong)}
+.tl .bt{font:11.5px var(--body);fill:var(--ink)}
+.figure.tlf svg{max-width:960px;min-width:720px}
+.cap .k4{color:var(--plum)}
+.script{border-left:2px solid var(--rule-strong);background:var(--surface);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 26px;max-width:72ch}
+.script p{margin:0 0 8px;font-size:15.5px}
+.script p:last-child{margin:0}
+.script b{font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--teal);margin-right:8px}
+.script .cue{font:12.5px/1.5 var(--mono);color:var(--muted)}
+#programmes h3{margin-top:34px;font-size:1.35rem}
+.plan .seat{fill:none;stroke:var(--muted);stroke-width:7;opacity:.55}
+.plan .grid0{fill:none;stroke:var(--rule-strong);stroke-dasharray:3 5}
+.plan .dialm{fill:none;stroke:var(--ink);stroke-width:7;opacity:.7}
+.plan .doorarc{fill:none;stroke:var(--teal);stroke-width:7}
+.tl .bo{fill:rgba(184,137,43,.16);stroke:#B8892B}
+.tl .bh{fill:var(--raised);stroke:var(--ink)}
+.cast{display:grid;gap:10px 22px;margin:0 0 30px}
+@media (min-width:760px){.cast{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.cast .shot{margin:0}
+.cast h3{margin-top:2px}
+
+.board{display:grid;gap:18px;margin:0 0 10px}
+.sc{display:grid;gap:16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:14px}
+@media (min-width:760px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.sc figure{margin:0;position:relative}
+.sc img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.sc .draw{position:absolute;top:8px;left:8px;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--rust);color:#fff;padding:5px 7px;border-radius:5px}
+.sc .fcap{font:12.5px/1.5 var(--mono);color:var(--muted);margin-top:6px}
+.sc h3{margin:0 0 6px;font-size:1.1rem}
+.sc .meta{font:600 11.5px/1.5 var(--mono);color:var(--teal);letter-spacing:.04em;margin:0 0 10px}
+.sc dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.sc dt{font:600 10.5px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sc dd{margin:0}
+.sc .line{margin:0 0 6px}
+.sc .line b{font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--teal);margin-right:6px}
+.sc .cls{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-strong);border-radius:4px;padding:3px 6px;color:var(--ink)}
+.fill{background:var(--rust-soft);color:var(--rust);border-radius:4px;padding:0 4px;font-family:var(--mono);font-size:.92em}
+@media (max-width:600px){.sc dl{grid-template-columns:1fr}.sc dt{line-height:1.4}}
+</style>
+</head>
+
+<body>
+<header class="wrap top">
+  <p class="eyebrow">Studio One · storyboard · draft 0.1 · Thursday 17 December 2026</p>
+  <h1>Broadcast from the Future, episode 1</h1>
+  <p class="lede">The first flagship, built on today&#39;s real headlines: American business slows while the bank is expected to raise again, crypto networks hurry to protect themselves against quantum computers, money leaves the Bitcoin funds, and the world runs short of computer memory. It opens on a miss: the Archivist takes off her beret.</p>
+  <p class="note">About 1:40 on X. Read and written on 17 December 2026 from the ubik.gold edition, AIXBT&#39;s topic board and CoinGecko. Figures in red are filled in at recording from ubik.gold. Back to <a href="../">Studio One</a>.</p>
+</header>
+<nav class="nav" aria-label="Sections"><ul>
+  <li><a href="#today">Today</a></li><li><a href="#board">Storyboard</a></li><li><a href="#verticals">Verticals</a></li><li><a href="#post">On X</a></li><li><a href="#draw">To draw</a></li><li><a href="#sources">Sources</a></li>
+</ul></nav>
+<main class="wrap">
+
+<section id="today">
+  <div class="sec-head"><h2>Today&#39;s dispatches</h2><p>What the episode carries, and why each item made it.</p></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Item</th><th>What happened</th><th>Who takes it</th></tr></thead>
+    <tr><td>The ledger</td><td>Taiwan&#39;s central bank raised its rate; UBIK had it at about one in six. US retail sales outside cars and petrol grew 0.7% in November; UBIK had it at 67%.</td><td>The Archivist, with the beret</td></tr>
+    <tr><td>Macro</td><td>S&amp;P Global&#39;s December flash composite fell to 51.3, the lowest since March, with costs rising faster. Retail sales were flat overall. Futures price about 80% for a Fed hike in late January, after the 9 December hike.</td><td>UBIK, The Read</td></tr>
+    <tr><td>Crypto signal</td><td>Quantum-proofing across chains: Zcash activated quantum-resistant addresses, Ethereum and Solana moved their schedules forward, Coinbase began moving Bitcoin to fresh addresses.</td><td>AIXBT</td></tr>
+    <tr><td>Crypto noise</td><td>The Bitcoin fear index sits at 5 to 6 out of 100; about a quarter of the attention it gets comes from automated feeds.</td><td>AIXBT</td></tr>
+    <tr><td>On the spot</td><td>Micron reports on 18 December after the close; ubik.gold asks whether it regains $1 trillion ($870 a share) by 31 December.</td><td>The Clerk, at the Cooling Lakes</td></tr>
+    <tr><td>The sign</td><td>US spot Bitcoin funds lost about $1.06 billion over five sessions; buy orders are stacked near $40,000. ubik.gold asks whether Bitcoin trades below $40,000 before the year ends.</td><td>The Oracle</td></tr>
+  </table></div>
+  <div class="pick"><b>Left out</b>The general news today is led by violence and its aftermath. The rules keep the rituals away from bad news about real people, so this comic broadcast takes its dispatches from the economy and crypto.</div>
+</section>
+
+<section id="board">
+  <div class="sec-head"><h2>Storyboard</h2><p>Twelve shots, about 1:40. Frames come from the studio plates; a red mark means the shot still has to be drawn.</p></div>
+  <div class="board">
+<article class="sc">
+  <figure><img src="../img/on-air.jpg" alt="Storyboard frame for shot 1: Lights up" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>1 · Lights up</h3><p class="meta">0:00–0:04 · C4, wide</p>
+  <dl><dt>Picture</dt><dd>The studio dark. The gallery window&#39;s lights come on one by one, then the grid lamps on the desk. The reverse of closedown.</dd><dt>Words</dt><dd><p class="line"><i>No words.</i></p></dd><dt>Screen</dt><dd>Plain glow.</dd><dt>Sound</dt><dd>Telex chatter from the line room, rising.</dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/host.jpg" alt="Storyboard frame for shot 2: The dispatch" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: the Clerk at the desk with the telex.</div></figure>
+  <div><h3>2 · The dispatch</h3><p class="meta">0:04–0:09 · C2</p>
+  <dl><dt>Picture</dt><dd>The Clerk walks in with a strip of telex paper, stamps it once on the desk and hands it over. The Archivist takes it with both gloved hands and inclines her head. He leaves.</dd><dt>Words</dt><dd><p class="line"><i>No words.</i></p></dd><dt>Screen</dt><dd>The first footage already up: a chart of the share of Bitcoin with exposed keys falling to about 32%.</dd><dt>Sound</dt><dd>One stamp. Telex stops.</dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/host.jpg" alt="Storyboard frame for shot 3: From the future" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>3 · From the future</h3><p class="meta">0:09–0:17 · C2, closer</p>
+  <dl><dt>Picture</dt><dd>The Archivist reads from the strip, composed.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>A dispatch has reached us from Thursday the seventeenth of December, 2026. In that year the people are moving their money to hide it from a machine that has not been built yet.</p></dd><dt>Screen</dt><dd>Coinbase&#39;s post on moving its Bitcoin to fresh addresses, as a card with handle and date.</dd><dt>Sound</dt><dd>Room tone.</dd><dt>Class</dt><dd><span class="cls">Reported</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/host.jpg" alt="Storyboard frame for shot 4: The ledger" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: the beret off, insert.</div></figure>
+  <div><h3>4 · The ledger</h3><p class="meta">0:17–0:27 · C2</p>
+  <dl><dt>Picture</dt><dd>She takes off her beret for one sentence, puts it back. Then one small nod.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>The ledger. In November we were asked whether Taiwan&#39;s bank would raise its rate. We said one chance in six.</p><p class="line"><i>(beret off)</i> It raised it. <i>(beret on)</i></p><p class="line"><b>ARCHIVIST</b>Shops in November, outside cars and petrol: we said two in three they would grow. They grew. <i>(nod)</i></p></dd><dt>Screen</dt><dd>Two forecast cards in turn: claim, our figure, outcome.</dd><dt>Sound</dt><dd>Room tone.</dd><dt>Class</dt><dd><span class="cls">Confirmed</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/host.jpg" alt="Storyboard frame for shot 5: Dispatch one" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>5 · Dispatch one</h3><p class="meta">0:27–0:34 · C2</p>
+  <dl><dt>Picture</dt><dd>She turns to the next fold of the strip.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>The businesses of the future have slowed to their lowest pace since March, and their costs are still climbing. On the ninth the bank raised the price of waiting. The markets expect it to do so again in January.</p></dd><dt>Screen</dt><dd>Chart: S&amp;P Global&#39;s flash composite, 51.3, lowest since March.</dd><dt>Sound</dt><dd>Room tone.</dd><dt>Class</dt><dd><span class="cls">Confirmed</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/ubik.jpg" alt="Storyboard frame for shot 6: The Read" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>6 · The Read</h3><p class="meta">0:34–0:52 · C3 on UBIK, C2 for the dial</p>
+  <dl><dt>Picture</dt><dd>UBIK turns to the lens for the verdict only. Eyes glow while he thinks. Before he gives his number the needle is already on it; he glances at the dial and blinks once.</dd><dt>Words</dt><dd><p class="line"><b>UBIK</b>It goes up again. Growth near one per cent, costs rising faster: the bank cannot cut into that.</p><p class="line"><b>UBIK</b>This happened in 1974. The bank raised into a slowdown, then reversed within the year.</p><p class="line"><b>UBIK</b>Who blinks: the bank needs prices to blink first. The inflation figure on the twenty-third decides it.</p><p class="line"><b>UBIK</b><span class="fill">[UBIK’s figure from ubik.gold at recording]</span> per cent the bank raises on the twenty-seventh of January. The market says eighty.</p><p class="line"><b>UBIK</b>A bank that raises into a slowdown is buying credibility. It pays with other people&#39;s jobs.</p></dd><dt>Screen</dt><dd>Rate futures: about 80% for a January hike (CME FedWatch, via Investing.com).</dd><dt>Sound</dt><dd>The dial&#39;s needle ticks.</dd><dt>Class</dt><dd><span class="cls">Reported</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/desk.jpg" alt="Storyboard frame for shot 7: Filed" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: the pneumatic tube, insert.</div></figure>
+  <div><h3>7 · Filed</h3><p class="meta">0:52–0:54 · C2</p>
+  <dl><dt>Picture</dt><dd>She rolls the strip into the brass tube in the desk.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>Filed.</p></dd><dt>Screen</dt><dd>Glow.</dd><dt>Sound</dt><dd>Pneumatic thump.</dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/aixbt-line.jpg" alt="Storyboard frame for shot 8: On the line" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>8 · On the line</h3><p class="meta">0:54–1:08 · C2, then the Listening Array</p>
+  <dl><dt>Picture</dt><dd>The desk phone rings. She lifts the receiver and holds it a full arm&#39;s length away. Cut to AIXBT at his console, never looking at the camera. On the Noise he lifts one headphone cup off his ear.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>The Listening Array.</p><p class="line"><b>AIXBT</b>Signal: quantum. Zcash switched on quantum-proof addresses. Ethereum and Solana moved their dates forward. Coinbase is moving its Bitcoin to fresh addresses. Carried by researchers and founders, not traders.</p><p class="line"><b>AIXBT</b>Noise: the fear index. Five out of a hundred. A quarter of the voices repeating it are automated feeds.</p><p class="line"><i>(click)</i></p></dd><dt>Screen</dt><dd>On the monitor: AIXBT on the line. On the big screen: Zcash&#39;s upgrade post as a card.</dd><dt>Sound</dt><dd>Phone bell, line hum, the click.</dd><dt>Class</dt><dd><span class="cls">Reported</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/desk.jpg" alt="Storyboard frame for shot 9: The receiver" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: receiver straightened, insert.</div></figure>
+  <div><h3>9 · The receiver</h3><p class="meta">1:08–1:10 · C2</p>
+  <dl><dt>Picture</dt><dd>She is still saying thank you. She replaces the receiver and straightens it until it is parallel with the edge of the desk.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>Thank you, the Listening Ar…</p></dd><dt>Screen</dt><dd>Glow.</dd><dt>Sound</dt><dd>Receiver down.</dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/clerk-on-site.jpg" alt="Storyboard frame for shot 10: On the spot: the Cooling Lakes" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: the Clerk at the Cooling Lakes.</div></figure>
+  <div><h3>10 · On the spot: the Cooling Lakes</h3><p class="meta">1:10–1:20 · On location</p>
+  <dl><dt>Picture</dt><dd>The Clerk in his trench coat by the still teal water of the Cooling Lakes, the long low white hall behind him. He stamps the railing, then, at the end, his microphone.</dd><dt>Words</dt><dd><p class="line"><b>CLERK</b>The Cooling Lakes, where the Republic keeps its arithmetic cool. The future has run short of memory. Its largest maker reports tomorrow evening. The question is whether it is worth a trillion dollars again by New Year&#39;s Eve.</p></dd><dt>Screen</dt><dd>Back in the studio, the screen carries the memory maker&#39;s share chart.</dd><dt>Sound</dt><dd>Wind. Two stamps.</dd><dt>Class</dt><dd><span class="cls">Confirmed</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/oracle.jpg" alt="Storyboard frame for shot 11: The sign" width="1600" height="900" loading="lazy"><div class="fcap">Frame from the plates.</div></figure>
+  <div><h3>11 · The sign</h3><p class="meta">1:20–1:33 · C3 on the dial</p>
+  <dl><dt>Picture</dt><dd>Three audible clicks: the lights go down. The Oracle raises both hands; the needle follows her hand. Then the Archivist walks to the dial and taps the glass twice. The needle settles.</dd><dt>Words</dt><dd><p class="line"><b>ORACLE</b>Ahn sel ubi ka. The lake has drained five mornings running. Forty steps below the gate, the buckets wait in rows.</p><p class="line"><b>ORACLE</b><span class="fill">[if UBIK’s figure is under 50:]</span> The ring stays open. <span class="fill">[if 50 or over:]</span> The ring closes before the year does.</p><p class="line"><b>ARCHIVIST</b>The transcript. Bitcoin below forty thousand dollars before the year ends: <span class="fill">[UBIK’s figure]</span> per cent. Money has left the Bitcoin funds five sessions running; buyers wait near forty thousand.</p></dd><dt>Screen</dt><dd>Chart: US spot Bitcoin fund flows, five days out, about $1.06 billion. The order wall near $40,000.</dd><dt>Sound</dt><dd>Three clicks. Cape crackle. Two taps on glass.</dd><dt>Class</dt><dd><span class="cls">Reported</span></dd></dl></div>
+</article>
+<article class="sc">
+  <figure><img src="../img/on-air.jpg" alt="Storyboard frame for shot 12: Closedown" width="1600" height="900" loading="lazy"><span class="draw">To draw</span><div class="fcap">Frame from the plates. To draw: the Censor crossing at the back.</div></figure>
+  <div><h3>12 · Closedown</h3><p class="meta">1:33–1:40 · C4, pulling back</p>
+  <dl><dt>Picture</dt><dd>Every monitor switches to the test card at once. C4 pulls back. The gallery window&#39;s lights go out one by one. In the dark at the back, the Censor crosses the frame once, without stopping.</dd><dt>Words</dt><dd><p class="line"><b>ARCHIVIST</b>That was the news from the future. Check the score.</p></dd><dt>Screen</dt><dd>Test card.</dd><dt>Sound</dt><dd>Tone. Silence.</dd></dl></div>
+</article>
+  </div>
+</section>
+
+<section id="verticals">
+  <div class="sec-head"><h2>Verticals</h2><p>9:16, cut from the master.</p></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Piece</th><th>Shots</th><th>Length</th><th>First two seconds</th></tr></thead>
+    <tr><td>The beret</td><td>2, 3, 4</td><td>about 25 s</td><td>"A dispatch has reached us from Thursday the seventeenth of December, 2026." Ends on the beret going back on.</td></tr>
+    <tr><td>Signal and Noise</td><td>8, 9</td><td>about 18 s</td><td>The phone held at arm&#39;s length. Ends on the straightened receiver.</td></tr>
+    <tr><td>The sign</td><td>11</td><td>about 15 s</td><td>Three clicks, the lights going down. The transcript at the end; the loop returns to the dark.</td></tr>
+    <tr><td>The Read</td><td>5, 6, 7</td><td>about 28 s</td><td>"It goes up again." Ends on the tube.</td></tr>
+  </table></div>
+</section>
+
+<section id="post">
+  <div class="sec-head"><h2>On X</h2><p>The master at the daily time, in the Archivist&#39;s register.</p></div>
+  <div class="script">
+    <p>A dispatch has reached us from Thursday 17 December 2026. Business is slowing, the bank may raise the price of waiting again, and the people are hiding their money from a machine nobody has built yet.</p>
+    <p class="cue">First reply: the sources, and the links to the two forecasts on ubik.gold.</p>
+  </div>
+</section>
+
+<section id="draw">
+  <div class="sec-head"><h2>To draw</h2><p>New shots for this episode. Most are rituals, drawn once for the insert library and reused.</p></div>
+  <ul class="plain"><li>Shot 2: the Clerk at the desk with the telex.</li><li>Shot 4: the beret off, insert.</li><li>Shot 7: the pneumatic tube, insert.</li><li>Shot 9: receiver straightened, insert.</li><li>Shot 10: the Clerk at the Cooling Lakes.</li><li>Shot 12: the Censor crossing at the back.</li></ul>
+  <p>Everything else cuts from the plates already on the Studio One page. Voices: the Archivist, UBIK, AIXBT, the Clerk and the Oracle, from the recipes on the Studio One page.</p>
+</section>
+
+<section id="sources">
+  <div class="sec-head"><h2>Sources</h2><p>As read on 17 December 2026.</p></div>
+  <ul class="plain">
+    <li>ubik.gold edition of 17 December 2026 (S&amp;P Global flash PMI, Census Bureau retail sales, CME FedWatch via Investing.com, Bitcoin fund flows) and its open forecasts q_20261217_01 to _03.</li>
+    <li>ubik.gold settled forecasts q_20261105_01 (Taiwan) and q_20261205_03 (US retail sales, FRED series MARTSMPCSM44W72USS).</li>
+    <li>AIXBT topic board, snapshot 17 December 2026, 11:45 UTC: Zcash NU8, Ethereum and Solana quantum work, Coinbase address rotation, Bitcoin fund outflows, fear index, bids near $40,000.</li>
+    <li>CoinGecko global market, 17 December 2026: Bitcoin about $45,700.</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap"><p>A storyboard for Studio One, for the team. Figures are as read on the day and are checked again at recording. CC0.</p></footer>
+</body>
+</html>
