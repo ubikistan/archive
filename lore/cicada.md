@@ -1,33 +1,43 @@
 ---
 title: "Cicada"
 order: 9.7
-summary: "The night operator at the Relay Line. After UNT closes, the country watches what he sends."
+summary: "The night operator at the Relay Line. He has three names, two voices and one chair, and after UNT closes the country watches what he sends."
 ---
 
-Cicada works nights at the Relay Line, the field of masts that carries UNT channel 1 out to the country. The staff list has carried him as operator 3301 since 1979. No other name is on file for him, and nobody at the Relay Line has asked for one. He signs the night log with a small drawing of a cicada.
+Cicada works nights at the Relay Line, the field of masts that carries UNT channel 1 out to the country. Since 1979 the staff list has carried him as operator 3301. The day roster has a Spiegel, who writes the relay's bulletins. The night roster has a Night Relay, who sends the reels. The canteen calls all three of them Cicada. Whether they are one man is a question the State Archive has never settled, and the Relay Line has never been asked. He signs the night log with a small drawing of a cicada.
 
 ## The night relay
 
 UNT closes at midnight. From then until six the relay is supposed to carry the test card. Since the winter of 1979 it has carried something else: the day's broadcasts cut down by Cicada into short reels, a few minutes each, with music he chose. A parade becomes forty seconds. A ministry announcement becomes one sentence and a shot of the weather. Nobody authorised the night relay and nobody has stopped it. Households on the Ring Estate leave the set on when they go to bed.
 
-The reels run without titles. Viewers name them themselves, and the names they write in to UNT are the ones the Archive uses.
+He opens every night the same way. Before the first reel he goes on the open intercom and calls out the masts one by one, by number, until every one of them has answered. Then he tells them to send it as far as it will go.
+
+## Two voices
+
+The bulletins Spiegel writes by day are careful, formal and long, full of figures and precedents from other countries, and the Ministry of State Affairs has quoted them without saying where they came from. What Night Relay says on the intercom after two in the morning is another matter. The switchboard keeps a list, pinned beside his desk, of words he is not to say on air. It has been added to every year since 1979, mostly in his own handwriting.
+
+Operators who have worked the night shift with him say he asks three questions at once and answers none of them, and that the shift goes faster when he is on it.
 
 ## The map
 
-In 1987 Cicada pinned a large map to the wall behind his desk and began tying red thread between places, with a paper tag on every pin. Each tag holds a question the Republic was waiting on: a harvest, a vote abroad, whether a road would open by spring. When a question settled he wrote the answer on the back of the tag and left it hanging. The Ministry of State Affairs borrowed the map twice, in 1993 and 1999, and returned it both times with more tags than it took away.
+In 1987 Cicada pinned a large map to the wall behind his desk and began tying red thread between places, with a paper tag on every pin. Each tag holds a question the Republic was waiting on: a harvest, a vote abroad, whether a road would open by spring, and next to it where the answer would be felt first. When a question settled he wrote the outcome on the back of the tag and left it hanging. The Ministry of State Affairs borrowed the map twice, in 1993 and 1999, and returned it both times with more tags than it took away.
 
 ## The Island
 
-For eleven weeks in 1997 the night relay ran a serial of its own, *The Island*: strangers left on an island, choosing partners every Friday and voting one another off. UNT says it never made the programme. The Relay Line says it only relayed it. The tapes are not in the Archive.
+For eleven weeks in 1997 the night relay ran a serial of its own, *The Island*: strangers left on an island, choosing partners every Friday and voting one another off. It drew more letters than anything UNT broadcast that year. UNT says it never made the programme. The Relay Line says it only relayed it. The tapes are not in the Archive.
 
-## The years
+## Underground
 
-The years in which the Archive holds anything from Cicada are 1979, 1987, 1997, 2003 and 2017. Each is a prime number. The Relay Line calls this a coincidence. Real cicadas come out of the ground in cycles of thirteen or seventeen years, also prime, and the Relay Line calls that a coincidence too.
+Every few years Cicada stops coming in. Nobody is told; the chair is simply empty, and the night relay runs on tapes he left ready. The Relay Line hangs a card on the chair that reads *reserved* and does not give the desk to anyone else. He comes back after weeks or months, without explanation, and the first night back is always the loudest of the year.
 
-He leaves numbers in other places. Viewers have found them in the test card, in the order of the reels and in the timings of the masts' warning lights. Some of them lead somewhere: to a record, to a frequency, once to a locker at the bus station. Most have not been solved.
+## The numbers
+
+The years in which the Archive holds anything from Cicada are 1979, 1987, 1997, 2003 and 2017. Each is a prime number. Real cicadas come out of the ground in cycles of thirteen or seventeen years, also prime. The Relay Line calls both of these coincidences.
+
+He leaves numbers in other places. Viewers have found them in the test card, in the order of the reels and in the timings of the masts' warning lights. Some of them lead somewhere: to a record, to a frequency, once to a locker at the bus station. Most have not been solved. He has said, on the intercom, that the people who solve them are the people he is looking for.
 
 ## What he looks like
 
-A lean violet face behind small round dark glasses, black headphones round his neck on a coiled cord, a moss-green cardigan over a dark shirt buttoned to the top, and a green and gold enamel cicada pinned to his collar. He is seldom seen in daylight.
+An ivory face with red eyes and teal rings at the temples, the same as UBIK's, behind small round wire glasses. Black headphones round his neck on a coiled cord, a moss-green cardigan over a dark shirt buttoned to the top, and a green and gold enamel cicada pinned to his collar. He is seldom seen in daylight.
 
 See his file in [Persons on file](#/characters) and the photograph of the night desk, 1979 (UNT/PH/1979/0001). The night reels filed in Culture under @NightRelay_ are the nearest thing to them that exists now.
