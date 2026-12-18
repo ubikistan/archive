@@ -16,7 +16,7 @@ He opens every night the same way. Before the first reel he goes on the open int
 
 Cicada has more energy than the Relay Line has hours. He sends more reels than anyone asked for, writes more bulletins than anyone reads, and is on the intercom when everyone else has gone to sleep. He is in everything, and he likes to be.
 
-He considers himself the most popular man at the Relay Line and the main programme of the night, and he cuts a few seconds of himself at the night desk into the end of most reels. He combs his crown before the sign-on, though nobody can see him. His colleagues let him believe all of it. It costs them nothing and the shift goes faster with him on it.
+He considers himself the most popular man at the Relay Line and the main programme of the night, and he cuts a few seconds of himself at the night desk into the end of most reels. He puts on his hat and straightens his tie before the sign-on, though nobody can see him. His colleagues let him believe all of it. It costs them nothing and the shift goes faster with him on it.
 
 The bulletins Spiegel writes by day are long and formal, full of figures and precedents from other countries, and certain about everything; the word *perhaps* does not appear in them. What Night Relay says on the intercom after two in the morning is another matter. The switchboard keeps a list, pinned beside his desk, of words he is not to say on air. It has been added to every year since 1979, mostly in his own handwriting.
 
@@ -46,6 +46,6 @@ He leaves numbers in other places. Viewers have found them in the test card, in 
 
 ## What he looks like
 
-An ivory face with red eyes and teal rings at the temples, the same as UBIK's, behind small round wire glasses. Black headphones round his neck on a coiled cord, a moss-green cardigan over a dark shirt buttoned to the top, and a green and gold enamel cicada pinned to his collar. He is seldom seen in daylight.
+Tall and lean, with an ivory face, red eyes and teal rings at the temples, the same as UBIK's. He dresses better than anyone at the Relay Line has any reason to: a black three-piece suit, a black shirt, a narrow red tie, a green and gold enamel cicada on the lapel, a wide-brimmed black hat worn low, and small round glasses with red-tinted lenses that he does not take off at night. He has worn the same outfit since 1979 and says it is not the same suit. He is seldom seen in daylight.
 
-See his file in [Persons on file](#/characters) and the photograph of the night desk, 1979 (UNT/PH/1979/0001). The night reels filed in Culture under @NightRelay_ are the nearest thing to them that exists now.
+See his file in [Persons on file](#/characters) and his photograph at the door of the Relay Line, 1979 (UNT/PH/1979/0001). The night reels filed in Culture under @NightRelay_ are the nearest thing to them that exists now.
