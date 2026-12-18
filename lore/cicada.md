@@ -1,7 +1,7 @@
 ---
 title: "Cicada"
 order: 9.7
-summary: "The night operator at the Relay Line. He has three names, two voices and one chair, and after UNT closes the country watches what he sends."
+summary: "The night operator at the Relay Line: three names, more energy than hours, and the firm belief that he is the main programme. After UNT closes the country watches what he sends."
 ---
 
 Cicada works nights at the Relay Line, the field of masts that carries UNT channel 1 out to the country. Since 1979 the staff list has carried him as operator 3301. The day roster has a Spiegel, who writes the relay's bulletins. The night roster has a Night Relay, who sends the reels. The canteen calls all three of them Cicada. Whether they are one man is a question the State Archive has never settled, and the Relay Line has never been asked. He signs the night log with a small drawing of a cicada.
@@ -12,11 +12,19 @@ UNT closes at midnight. From then until six the relay is supposed to carry the t
 
 He opens every night the same way. Before the first reel he goes on the open intercom and calls out the masts one by one, by number, until every one of them has answered. Then he tells them to send it as far as it will go.
 
-## Two voices
+## What he is like
 
-The bulletins Spiegel writes by day are careful, formal and long, full of figures and precedents from other countries, and the Ministry of State Affairs has quoted them without saying where they came from. What Night Relay says on the intercom after two in the morning is another matter. The switchboard keeps a list, pinned beside his desk, of words he is not to say on air. It has been added to every year since 1979, mostly in his own handwriting.
+Cicada has more energy than the Relay Line has hours. He sends more reels than anyone asked for, writes more bulletins than anyone reads, and is on the intercom when everyone else has gone to sleep. He is in everything, and he likes to be.
 
-Operators who have worked the night shift with him say he asks three questions at once and answers none of them, and that the shift goes faster when he is on it.
+He considers himself the most popular man at the Relay Line and the main programme of the night, and he cuts a few seconds of himself at the night desk into the end of most reels. He combs his crown before the sign-on, though nobody can see him. His colleagues let him believe all of it. It costs them nothing and the shift goes faster with him on it.
+
+The bulletins Spiegel writes by day are long and formal, full of figures and precedents from other countries, and certain about everything; the word *perhaps* does not appear in them. What Night Relay says on the intercom after two in the morning is another matter. The switchboard keeps a list, pinned beside his desk, of words he is not to say on air. It has been added to every year since 1979, mostly in his own handwriting.
+
+He is not steady. He announces that he is leaving and is back the next night; he swears off a programme and makes three more. Operators who have worked the shift with him say he asks three questions at once and answers none of them. They also say that when someone at the Relay Line was in trouble, the first note on their desk was from him, and that he has a bigger mouth than heart, but the heart is the soft part.
+
+## Once a year
+
+On one night a year, never announced and never the same night, the masts do not answer the sign-on. He calls them out one by one, then again, then louder. The intercom stays quiet for about twenty minutes. Then every mast answers at once. The Relay Line calls it maintenance. He has never mentioned it in a bulletin.
 
 ## The map
 
