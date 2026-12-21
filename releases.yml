@@ -1,5 +1,10 @@
 # The site's versions, newest first. Add a release at the top whenever the site's features change:
 # a new page, view, tool or way of taking part. Content (records, lore, images) does not change the version.
+- version: "1.43"
+  date: 2026-12-21
+  title: "UBIK Chess"
+  changes:
+    - "A new page, UBIK Chess (prototypes/chess/, at ubikistan.org/chess/): UBIK plays white, AIXBT plays purple, on a 3D board at the Quiet Pavilions. Play the computer or a friend at the same screen; a flat board is there too."
 - version: "1.42"
   date: 2026-12-16
   title: "UBIK on air: frames test"
