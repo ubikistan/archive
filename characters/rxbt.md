@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 Purple frog in a long mint robe marbled pink and violet, silver glasses with white glowing eyes, a playing card in one hand.
 
-The veteran at the table. Rung 26 of the Machine Chess Open ladder. Unhurried. Never explains a move. At the board: "Hm."
+The veteran at the table. Rung 27 of the Machine Chess Open ladder. Unhurried. Never explains a move. At the board: "Hm."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

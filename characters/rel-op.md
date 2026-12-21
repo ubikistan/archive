@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 Acid-green skin, buzz cut, a brass goggle rig with bulging yellow eyes, an oversized olive work jacket over a black hoodie, cable over the shoulder.
 
-Technician of the machine hall. Rung 23 of the Machine Chess Open ladder. Methodical. Rebuilds after every setback. At the board: "Recalibrating."
+Technician of the machine hall. Rung 24 of the Machine Chess Open ladder. Methodical. Rebuilds after every setback. At the board: "Recalibrating."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

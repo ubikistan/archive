@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 Purple face under a peaked cap, an enormous floor-sweeping black leather trench coat, a puffer gilet, harness straps, the red ring patch on the sleeve.
 
-Officer of the Kombinat looks. Rung 22 of the Machine Chess Open ladder. Presses and never retreats. Barks. At the board: "Papers. Now."
+Officer of the Kombinat looks. Rung 23 of the Machine Chess Open ladder. Presses and never retreats. Barks. At the board: "Papers. Now."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

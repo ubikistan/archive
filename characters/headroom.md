@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 A featureless glowing egg-shaped head under a black stocking and knit hood; layered black post-apocalyptic couture: cropped puffer, frayed knit, tactical vest, ragged scarf, leather trousers, moto boots. Alternate: the same in glowing ivory.
 
-The patient strategist. Rung 24 of the Machine Chess Open ladder. Patient. The face stays unreadable until the endgame.
+The patient strategist. Rung 25 of the Machine Chess Open ladder. Patient. The face stays unreadable until the endgame.
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

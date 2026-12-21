@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 A huge cropped black puffer over a paint-splattered hoodie, a chest rig with paint pods, mask pushed up on a balaclava.
 
-Paintball sharpshooter. Rung 17 of the Machine Chess Open ladder. Fast and aggressive. Shoots first. At the board: "Three hits and you're out."
+Paintball sharpshooter. Rung 18 of the Machine Chess Open ladder. Fast and aggressive. Shoots first. At the board: "Three hits and you're out."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

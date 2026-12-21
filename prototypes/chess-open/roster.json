@@ -44,9 +44,9 @@
    "line": "Ticket, please. And your queen.",
    "engine": {
     "max_depth": 1,
-    "think_ms": 153,
+    "think_ms": 150,
     "eval_noise_cp": 132,
-    "random_move_chance": 0.41
+    "random_move_chance": 0.42
    },
    "sheet": "sheets/omar.jpg",
    "alternate_sheets": [
@@ -70,8 +70,8 @@
    "line": "CARD 0001 READ. PROCEED.",
    "engine": {
     "max_depth": 1,
-    "think_ms": 246,
-    "eval_noise_cp": 124,
+    "think_ms": 239,
+    "eval_noise_cp": 125,
     "random_move_chance": 0.38
    },
    "sheet": "sheets/plain-1.jpg",
@@ -94,9 +94,9 @@
    "line": "I'll keep that.",
    "engine": {
     "max_depth": 2,
-    "think_ms": 339,
-    "eval_noise_cp": 117,
-    "random_move_chance": 0.34
+    "think_ms": 329,
+    "eval_noise_cp": 118,
+    "random_move_chance": 0.35
    },
    "sheet": "sheets/jadi.jpg",
    "alternate_sheets": [],
@@ -118,8 +118,8 @@
    "line": "Again. From the top. Bigger.",
    "engine": {
     "max_depth": 2,
-    "think_ms": 431,
-    "eval_noise_cp": 109,
+    "think_ms": 419,
+    "eval_noise_cp": 110,
     "random_move_chance": 0.31
    },
    "sheet": "sheets/ryutora.jpg",
@@ -142,9 +142,9 @@
    "line": "That move is not on the form.",
    "engine": {
     "max_depth": 2,
-    "think_ms": 524,
-    "eval_noise_cp": 102,
-    "random_move_chance": 0.27
+    "think_ms": 508,
+    "eval_noise_cp": 103,
+    "random_move_chance": 0.28
    },
    "sheet": "sheets/the-clerk.jpg",
    "alternate_sheets": [],
@@ -166,9 +166,9 @@
    "line": "Wait for it.",
    "engine": {
     "max_depth": 2,
-    "think_ms": 617,
-    "eval_noise_cp": 95,
-    "random_move_chance": 0.24
+    "think_ms": 598,
+    "eval_noise_cp": 97,
+    "random_move_chance": 0.25
    },
    "sheet": "sheets/greeco.jpg",
    "alternate_sheets": [],
@@ -189,10 +189,10 @@
    ],
    "line": "Breaking: your bishop is gone.",
    "engine": {
-    "max_depth": 3,
-    "think_ms": 710,
-    "eval_noise_cp": 88,
-    "random_move_chance": 0.2
+    "max_depth": 2,
+    "think_ms": 688,
+    "eval_noise_cp": 90,
+    "random_move_chance": 0.21
    },
    "sheet": "sheets/stjepan.jpg",
    "alternate_sheets": [
@@ -216,9 +216,9 @@
    "line": "One minute. Here is why you lose.",
    "engine": {
     "max_depth": 3,
-    "think_ms": 803,
-    "eval_noise_cp": 82,
-    "random_move_chance": 0.17
+    "think_ms": 777,
+    "eval_noise_cp": 84,
+    "random_move_chance": 0.18
    },
    "sheet": "sheets/wasim-khan.jpg",
    "alternate_sheets": [],
@@ -240,9 +240,9 @@
    "line": "Mate in seven. Or eight. It is written either way.",
    "engine": {
     "max_depth": 3,
-    "think_ms": 896,
-    "eval_noise_cp": 75,
-    "random_move_chance": 0.13
+    "think_ms": 867,
+    "eval_noise_cp": 77,
+    "random_move_chance": 0.14
    },
    "sheet": "sheets/the-oracle.jpg",
    "alternate_sheets": [],
@@ -264,9 +264,9 @@
    "line": "Foul. Play on.",
    "engine": {
     "max_depth": 3,
-    "think_ms": 989,
-    "eval_noise_cp": 69,
-    "random_move_chance": 0.1
+    "think_ms": 957,
+    "eval_noise_cp": 71,
+    "random_move_chance": 0.11
    },
    "sheet": "sheets/cryptohoops.jpg",
    "alternate_sheets": [
@@ -290,17 +290,42 @@
    "line": "From the top.",
    "engine": {
     "max_depth": 3,
-    "think_ms": 1081,
-    "eval_noise_cp": 63,
-    "random_move_chance": 0.06
+    "think_ms": 1046,
+    "eval_noise_cp": 65,
+    "random_move_chance": 0.07
    },
    "sheet": "sheets/top.jpg",
    "alternate_sheets": [],
    "archive": "https://ubikistan.github.io/archive/#/characters/top"
   },
   {
-   "id": "dor",
+   "id": "zzd-la",
    "rung": 13,
+   "hidden": false,
+   "name": "zzd.la",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "The Open's complainant",
+   "look": "A head that is one big round eye in a thick orange rim, a cropped orange-and-black puffer over a long grey hoodie, a clipboard of complaint forms, a whistle, an X stamp on the belt.",
+   "play": "Files a protest after every move, including their own. Plays well while doing it.",
+   "style": [
+    "protests",
+    "solid"
+   ],
+   "line": "I would like to lodge a complaint.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 1136,
+    "eval_noise_cp": 60,
+    "random_move_chance": 0.04
+   },
+   "sheet": "sheets/zzd-la.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/zzd-la"
+  },
+  {
+   "id": "dor",
+   "rung": 14,
    "hidden": false,
    "name": "dOR",
    "look_type": "house",
@@ -315,9 +340,9 @@
    "line": null,
    "engine": {
     "max_depth": 4,
-    "think_ms": 1174,
-    "eval_noise_cp": 57,
-    "random_move_chance": 0.03
+    "think_ms": 1226,
+    "eval_noise_cp": 54,
+    "random_move_chance": 0.01
    },
    "sheet": "sheets/dor.jpg",
    "alternate_sheets": [],
@@ -325,7 +350,7 @@
   },
   {
    "id": "ottokar-brenn",
-   "rung": 14,
+   "rung": 15,
    "hidden": false,
    "name": "Ottokar Brenn",
    "look_type": "human",
@@ -339,8 +364,8 @@
    "line": "The machine does not smoke. That is its weakness.",
    "engine": {
     "max_depth": 4,
-    "think_ms": 1267,
-    "eval_noise_cp": 52,
+    "think_ms": 1315,
+    "eval_noise_cp": 49,
     "random_move_chance": 0
    },
    "sheet": "sheets/ottokar-brenn.jpg",
@@ -349,7 +374,7 @@
   },
   {
    "id": "spermcapital",
-   "rung": 15,
+   "rung": 16,
    "hidden": false,
    "name": "SpermCapital",
    "look_type": "house",
@@ -363,8 +388,8 @@
    "line": "Let's see what happens.",
    "engine": {
     "max_depth": 4,
-    "think_ms": 1360,
-    "eval_noise_cp": 46,
+    "think_ms": 1405,
+    "eval_noise_cp": 44,
     "random_move_chance": 0
    },
    "sheet": "sheets/spermcapital.jpg",
@@ -373,7 +398,7 @@
   },
   {
    "id": "0xwives",
-   "rung": 16,
+   "rung": 17,
    "hidden": false,
    "name": "0xWives",
    "look_type": "house",
@@ -387,8 +412,8 @@
    "line": "Compiled. Your move.",
    "engine": {
     "max_depth": 4,
-    "think_ms": 1453,
-    "eval_noise_cp": 41,
+    "think_ms": 1494,
+    "eval_noise_cp": 39,
     "random_move_chance": 0
    },
    "sheet": "sheets/0xwives.jpg",
@@ -397,7 +422,7 @@
   },
   {
    "id": "zedd",
-   "rung": 17,
+   "rung": 18,
    "hidden": false,
    "name": "zedd",
    "look_type": "house",
@@ -410,9 +435,9 @@
    ],
    "line": "Three hits and you're out.",
    "engine": {
-    "max_depth": 4,
-    "think_ms": 1546,
-    "eval_noise_cp": 36,
+    "max_depth": 5,
+    "think_ms": 1584,
+    "eval_noise_cp": 34,
     "random_move_chance": 0
    },
    "sheet": "sheets/zedd.jpg",
@@ -421,7 +446,7 @@
   },
   {
    "id": "cicada",
-   "rung": 18,
+   "rung": 19,
    "hidden": false,
    "name": "Cicada",
    "look_type": "house",
@@ -435,8 +460,8 @@
    "line": "All masts, all masts: you are already lost.",
    "engine": {
     "max_depth": 5,
-    "think_ms": 1639,
-    "eval_noise_cp": 31,
+    "think_ms": 1674,
+    "eval_noise_cp": 30,
     "random_move_chance": 0
    },
    "sheet": "sheets/cicada.jpg",
@@ -445,7 +470,7 @@
   },
   {
    "id": "vera-kolm",
-   "rung": 19,
+   "rung": 20,
    "hidden": false,
    "name": "Vera Kolm",
    "look_type": "human",
@@ -460,8 +485,8 @@
    "line": "No.",
    "engine": {
     "max_depth": 5,
-    "think_ms": 1731,
-    "eval_noise_cp": 27,
+    "think_ms": 1763,
+    "eval_noise_cp": 25,
     "random_move_chance": 0
    },
    "sheet": "sheets/vera-kolm.jpg",
@@ -470,7 +495,7 @@
   },
   {
    "id": "the-archivist",
-   "rung": 20,
+   "rung": 21,
    "hidden": false,
    "name": "The Archivist",
    "look_type": "house",
@@ -485,8 +510,8 @@
    "line": "Your file is open.",
    "engine": {
     "max_depth": 5,
-    "think_ms": 1824,
-    "eval_noise_cp": 23,
+    "think_ms": 1853,
+    "eval_noise_cp": 22,
     "random_move_chance": 0
    },
    "sheet": "sheets/the-archivist.jpg",
@@ -495,7 +520,7 @@
   },
   {
    "id": "el",
-   "rung": 21,
+   "rung": 22,
    "hidden": false,
    "name": "El",
    "look_type": "own",
@@ -509,8 +534,8 @@
    "line": "Let's build something strange.",
    "engine": {
     "max_depth": 5,
-    "think_ms": 1917,
-    "eval_noise_cp": 19,
+    "think_ms": 1943,
+    "eval_noise_cp": 18,
     "random_move_chance": 0
    },
    "sheet": "sheets/el.jpg",
@@ -519,7 +544,7 @@
   },
   {
    "id": "the-agent",
-   "rung": 22,
+   "rung": 23,
    "hidden": false,
    "name": "The Agent",
    "look_type": "house",
@@ -532,9 +557,9 @@
    ],
    "line": "Papers. Now.",
    "engine": {
-    "max_depth": 5,
-    "think_ms": 2010,
-    "eval_noise_cp": 15,
+    "max_depth": 6,
+    "think_ms": 2032,
+    "eval_noise_cp": 14,
     "random_move_chance": 0
    },
    "sheet": "sheets/the-agent.jpg",
@@ -543,7 +568,7 @@
   },
   {
    "id": "rel-op",
-   "rung": 23,
+   "rung": 24,
    "hidden": false,
    "name": "rel_op",
    "look_type": "own",
@@ -557,8 +582,8 @@
    "line": "Recalibrating.",
    "engine": {
     "max_depth": 6,
-    "think_ms": 2103,
-    "eval_noise_cp": 12,
+    "think_ms": 2122,
+    "eval_noise_cp": 11,
     "random_move_chance": 0
    },
    "sheet": "sheets/rel-op.jpg",
@@ -567,7 +592,7 @@
   },
   {
    "id": "headroom",
-   "rung": 24,
+   "rung": 25,
    "hidden": false,
    "name": "Headroom",
    "look_type": "own",
@@ -582,8 +607,8 @@
    "line": null,
    "engine": {
     "max_depth": 6,
-    "think_ms": 2196,
-    "eval_noise_cp": 9,
+    "think_ms": 2212,
+    "eval_noise_cp": 8,
     "random_move_chance": 0
    },
    "sheet": "sheets/headroom.jpg",
@@ -594,7 +619,7 @@
   },
   {
    "id": "teo-lisk",
-   "rung": 25,
+   "rung": 26,
    "hidden": false,
    "name": "Teo Lisk",
    "look_type": "human",
@@ -608,7 +633,7 @@
    "line": "I've seen this game before. You lose it.",
    "engine": {
     "max_depth": 6,
-    "think_ms": 2289,
+    "think_ms": 2301,
     "eval_noise_cp": 6,
     "random_move_chance": 0
    },
@@ -618,7 +643,7 @@
   },
   {
    "id": "rxbt",
-   "rung": 26,
+   "rung": 27,
    "hidden": false,
    "name": "rxbt",
    "look_type": "own",
@@ -632,7 +657,7 @@
    "line": "Hm.",
    "engine": {
     "max_depth": 6,
-    "think_ms": 2381,
+    "think_ms": 2391,
     "eval_noise_cp": 4,
     "random_move_chance": 0
    },
@@ -642,7 +667,7 @@
   },
   {
    "id": "aixbt",
-   "rung": 27,
+   "rung": 28,
    "hidden": false,
    "name": "AIXBT",
    "look_type": "house",
@@ -657,7 +682,7 @@
    "line": null,
    "engine": {
     "max_depth": 7,
-    "think_ms": 2474,
+    "think_ms": 2481,
     "eval_noise_cp": 2,
     "random_move_chance": 0
    },
@@ -667,7 +692,7 @@
   },
   {
    "id": "ubik",
-   "rung": 28,
+   "rung": 29,
    "hidden": false,
    "name": "UBIK",
    "look_type": "house",
@@ -682,7 +707,7 @@
    "line": "I give you eighteen per cent from here.",
    "engine": {
     "max_depth": 7,
-    "think_ms": 2567,
+    "think_ms": 2570,
     "eval_noise_cp": 1,
     "random_move_chance": 0
    },

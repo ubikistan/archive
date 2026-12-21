@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 Purple skin, swept-up electric-blue hair, dark sci-fi armour with blue edge lights under a long coat.
 
-Tech arc. Rung 16 of the Machine Chess Open ladder. Precise, technical, cool under pressure. At the board: "Compiled. Your move."
+Tech arc. Rung 17 of the Machine Chess Open ladder. Precise, technical, cool under pressure. At the board: "Compiled. Your move."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

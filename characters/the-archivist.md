@@ -12,6 +12,6 @@ lore: [machine-chess-open]
 
 Purple face, a navy beret with the red ring, a huge sculptural pale teal coat with a row of punched holes, white gloves, a ring of filing keys, an archive box on a strap.
 
-Keeper of the State Archive. Rung 20 of the Machine Chess Open ladder. Exact and calm. Remembers every game you have played against her. At the board: "Your file is open."
+Keeper of the State Archive. Rung 21 of the Machine Chess Open ladder. Exact and calm. Remembers every game you have played against her. At the board: "Your file is open."
 
 See [the Machine Chess Open](#/lore/machine-chess-open).

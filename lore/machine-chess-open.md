@@ -32,22 +32,23 @@ A citizen who enters the Open now climbs a ladder of opponents, from the weakest
 | 10 | [The Oracle](#/characters/the-oracle) | Kombinat's hooded figure in gold |
 | 11 | [CryptoHoops](#/characters/cryptohoops) | Referee of the citizens' side games |
 | 12 | [Top](#/characters/top) | Plays from the top |
-| 13 | [dOR](#/characters/dor) | Keeper of the hall at night |
-| 14 | [Ottokar Brenn](#/characters/ottokar-brenn) | Visiting grandmaster, Machine Chess Open 1988 |
-| 15 | [SpermCapital](#/characters/spermcapital) | The laboratory gambler |
-| 16 | [0xWives](#/characters/0xwives) | Tech arc |
-| 17 | [zedd](#/characters/zedd) | Paintball sharpshooter |
-| 18 | [Cicada](#/characters/cicada) | Night operator at the Relay Line |
-| 19 | [Vera Kolm](#/characters/vera-kolm) | Champion who faced AIXBT, Machine Chess Open 1997 |
-| 20 | [The Archivist](#/characters/the-archivist) | Keeper of the State Archive |
-| 21 | [El](#/characters/el) | Worldbuilder |
-| 22 | [The Agent](#/characters/the-agent) | Officer of the Kombinat looks |
-| 23 | [rel_op](#/characters/rel-op) | Technician of the machine hall |
-| 24 | [Headroom](#/characters/headroom) | The patient strategist |
-| 25 | [Teo Lisk](#/characters/teo-lisk) | Prodigy of the computer-trained generation, Machine Chess Open 2011 |
-| 26 | [rxbt](#/characters/rxbt) | The veteran at the table |
-| 27 | [AIXBT](#/characters/aixbt) | The administrator |
-| 28 | [UBIK](#/characters/ubik) | Founder of the State |
+| 13 | [zzd.la](#/characters/zzd-la) | The Open's complainant |
+| 14 | [dOR](#/characters/dor) | Keeper of the hall at night |
+| 15 | [Ottokar Brenn](#/characters/ottokar-brenn) | Visiting grandmaster, Machine Chess Open 1988 |
+| 16 | [SpermCapital](#/characters/spermcapital) | The laboratory gambler |
+| 17 | [0xWives](#/characters/0xwives) | Tech arc |
+| 18 | [zedd](#/characters/zedd) | Paintball sharpshooter |
+| 19 | [Cicada](#/characters/cicada) | Night operator at the Relay Line |
+| 20 | [Vera Kolm](#/characters/vera-kolm) | Champion who faced AIXBT, Machine Chess Open 1997 |
+| 21 | [The Archivist](#/characters/the-archivist) | Keeper of the State Archive |
+| 22 | [El](#/characters/el) | Worldbuilder |
+| 23 | [The Agent](#/characters/the-agent) | Officer of the Kombinat looks |
+| 24 | [rel_op](#/characters/rel-op) | Technician of the machine hall |
+| 25 | [Headroom](#/characters/headroom) | The patient strategist |
+| 26 | [Teo Lisk](#/characters/teo-lisk) | Prodigy of the computer-trained generation, Machine Chess Open 2011 |
+| 27 | [rxbt](#/characters/rxbt) | The veteran at the table |
+| 28 | [AIXBT](#/characters/aixbt) | The administrator |
+| 29 | [UBIK](#/characters/ubik) | Founder of the State |
 | — | [Aurelian Voss](#/characters/aurelian-voss) | Chairman of Darkstone. Hidden opponent after UBIK |
 
 Aurelian Voss is not on the ladder. He appears after UBIK has been beaten, on a screen, from the same black room.

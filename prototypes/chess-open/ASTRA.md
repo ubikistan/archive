@@ -9,7 +9,7 @@ For the builder of UBIK Chess. Read this file, then `roster.json` beside it.
 
 ## What to build
 
-Replace the difficulty levels with a ladder of 28 opponents, plus one hidden opponent. The player climbs from rung 1 (Nacho) to rung 28 (UBIK). Beating a rung unlocks the next. Beating UBIK unlocks Aurelian Voss (`"hidden": true`).
+Replace the difficulty levels with a ladder of 29 opponents, plus one hidden opponent. The player climbs from rung 1 (Nacho) to rung 29 (UBIK). Beating a rung unlocks the next. Beating UBIK unlocks Aurelian Voss (`"hidden": true`).
 
 The tournament is the Machine Chess Open, the Republic's chess tournament since 1972. Show it as the frame of the game: a ladder or bracket screen, a title card before each match with the opponent's name, rung and role, and a short line from them.
 
@@ -27,7 +27,7 @@ Each opponent in `roster.json` has:
 | Field | Use |
 |---|---|
 | `id` | Stable key. Use it for save data and file names |
-| `rung` | 1 to 28, or `null` for the hidden opponent |
+| `rung` | 1 to 29, or `null` for the hidden opponent |
 | `name`, `role`, `years` | Title card text |
 | `look` | Description of the character's appearance |
 | `play` | How they play, in one or two sentences. Use it for flavour and for the engine settings below |
@@ -60,7 +60,7 @@ Keep the characters exactly as drawn: faces, colours and clothes. Do not add log
 - `eval_noise_cp`: random noise added to each evaluation, in centipawns
 - `random_move_chance`: chance of playing a random legal move instead of searching
 
-These rise smoothly from rung 1 to rung 28. Adjust them by testing so that each rung is clearly harder than the one before, and so that rungs 26 to 28 are hard for a strong club player.
+These rise smoothly from rung 1 to rung 29. Adjust them by testing so that each rung is clearly harder than the one before, and so that rungs 27 to 29 are hard for a strong club player.
 
 `style` tags can bias the evaluation a little, so that opponents feel different: `trades` (prefers exchanges), `hoards` (avoids exchanges), `sacrifices` and `gambits` (bonus for attacks after giving material), `kingside-attack`, `tempo` and `aggressive` (bonus for checks and moves towards the enemy king), `closed` and `patient` (bonus for pawn chains and quiet moves), `book` (plays main-line openings, then weakens), `wanders` (Nacho sometimes leaves; his clock runs while he is away), `prophecy` (the Oracle announces a mate in N, sometimes wrongly). Keep the biases small. Strength comes from `engine`.
 
