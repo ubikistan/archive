@@ -5,9 +5,9 @@ group: agents
 years: "first recorded 1974"
 role: "The wanderer of the plain: always gone, always back"
 portrait: media/BSV-PH-1999-0001.jpg
-sheets: [media/characters/nacho-sheet.jpg]
+sheets: [media/characters/nacho-sheet.jpg, media/characters/nacho-chess-sheet.jpg]
 match: ["Nacho"]
-lore: [nacho]
+lore: [nacho, machine-chess-open]
 records: ["BSV/PH/1999/0001"]
 open:
   - "Where he goes. He has never been able to say."

@@ -1,0 +1,718 @@
+{
+ "schema": 1,
+ "title": "Machine Chess Open: opponents",
+ "updated": "2026-12-21",
+ "sheet_layout": "16:9, four full-body views (front, three-quarter, left profile, back) then two head close-ups on the right",
+ "opponents": [
+  {
+   "id": "nacho",
+   "rung": 1,
+   "hidden": false,
+   "name": "Nacho",
+   "look_type": "house",
+   "years": "first recorded 1974",
+   "role": "The wanderer of the plain",
+   "look": "As on his file: ivory face, red eyes, big dark beard, camouflage hat, leather coat, binoculars.",
+   "play": "Cheerful and weak. Wanders off mid-game; his clock runs while he is gone.",
+   "style": [
+    "wanders"
+   ],
+   "line": "Back already? I was only out for a walk.",
+   "engine": {
+    "max_depth": 1,
+    "think_ms": 60,
+    "eval_noise_cp": 140,
+    "random_move_chance": 0.45
+   },
+   "sheet": "sheets/nacho.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/nacho"
+  },
+  {
+   "id": "omar",
+   "rung": 2,
+   "hidden": false,
+   "name": "Omar",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "Ticket collector at the Open hall",
+   "look": "Oversized navy railway-style coat with brass buttons over a grey hoodie, a peaked cap too big for him, a ticket punch on a chain.",
+   "play": "Quick and simple. Trades everything he can.",
+   "style": [
+    "trades"
+   ],
+   "line": "Ticket, please. And your queen.",
+   "engine": {
+    "max_depth": 1,
+    "think_ms": 153,
+    "eval_noise_cp": 132,
+    "random_move_chance": 0.41
+   },
+   "sheet": "sheets/omar.jpg",
+   "alternate_sheets": [
+    "sheets/omar-alt.jpg"
+   ],
+   "archive": "https://ubikistan.github.io/archive/#/characters/omar"
+  },
+  {
+   "id": "plain-1",
+   "rung": 3,
+   "hidden": false,
+   "name": "PLAIN-1",
+   "look_type": "machine",
+   "years": "1972",
+   "role": "The punch-card entrant of the first Open",
+   "look": "A tape-reel cabinet for a head with one red ring lamp, a glass of tea on top, on a body in a long grey-green coat.",
+   "play": "Fixed rules, never deviates, never tires. Weak in the endgame.",
+   "style": [
+    "rigid"
+   ],
+   "line": "CARD 0001 READ. PROCEED.",
+   "engine": {
+    "max_depth": 1,
+    "think_ms": 246,
+    "eval_noise_cp": 124,
+    "random_move_chance": 0.38
+   },
+   "sheet": "sheets/plain-1.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/plain-1"
+  },
+  {
+   "id": "jadi",
+   "rung": 4,
+   "hidden": false,
+   "name": "Jadi",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "A holder who sits very still",
+   "look": "Gold-knit oversized turtleneck under a long camel coat, one heavy gold ring, cream trousers.",
+   "play": "Slow. Hoards material and gives nothing back.",
+   "style": [
+    "hoards"
+   ],
+   "line": "I'll keep that.",
+   "engine": {
+    "max_depth": 2,
+    "think_ms": 339,
+    "eval_noise_cp": 117,
+    "random_move_chance": 0.34
+   },
+   "sheet": "sheets/jadi.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/jadi"
+  },
+  {
+   "id": "ryutora",
+   "rung": 5,
+   "hidden": false,
+   "name": "ryutora",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "Film-maker; shoots every game",
+   "look": "Long washed-black work coat with a red director's armband, a 16mm camera across the chest, black knit hood, wide trousers over heavy boots.",
+   "play": "Plays for the dramatic shot. Sacrifices for the frame.",
+   "style": [
+    "sacrifices"
+   ],
+   "line": "Again. From the top. Bigger.",
+   "engine": {
+    "max_depth": 2,
+    "think_ms": 431,
+    "eval_noise_cp": 109,
+    "random_move_chance": 0.31
+   },
+   "sheet": "sheets/ryutora.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/ryutora"
+  },
+  {
+   "id": "the-clerk",
+   "rung": 6,
+   "hidden": false,
+   "name": "The Clerk",
+   "look_type": "house",
+   "years": "first recorded 1979",
+   "role": "Beat the reigning program on time in 1979, which let humans into the Open",
+   "look": "Purple face, a grey double-breasted suit several sizes too large, a rubber stamp on a chain, sleeve garters, forms strapped to a harness.",
+   "play": "Strictly by the book. Falls apart once you leave theory.",
+   "style": [
+    "book"
+   ],
+   "line": "That move is not on the form.",
+   "engine": {
+    "max_depth": 2,
+    "think_ms": 524,
+    "eval_noise_cp": 102,
+    "random_move_chance": 0.27
+   },
+   "sheet": "sheets/the-clerk.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/the-clerk"
+  },
+  {
+   "id": "greeco",
+   "rung": 7,
+   "hidden": false,
+   "name": "greeco",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "The Open's firework man",
+   "look": "White knit beanie, a huge fur-hooded parka, a vest with rolled fuses, a lit sparkler in one hand.",
+   "play": "Calm until something blows up. Likes open lines.",
+   "style": [
+    "open-lines"
+   ],
+   "line": "Wait for it.",
+   "engine": {
+    "max_depth": 2,
+    "think_ms": 617,
+    "eval_noise_cp": 95,
+    "random_move_chance": 0.24
+   },
+   "sheet": "sheets/greeco.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/greeco"
+  },
+  {
+   "id": "stjepan",
+   "rung": 8,
+   "hidden": false,
+   "name": "Stjepan",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "Quick-take radio reporter",
+   "look": "Radio headset with a boom mic, press card in the hat, cropped field jacket covered in pockets, a tape recorder on a strap.",
+   "play": "Fast and talkative. Narrates every move he makes.",
+   "style": [
+    "fast"
+   ],
+   "line": "Breaking: your bishop is gone.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 710,
+    "eval_noise_cp": 88,
+    "random_move_chance": 0.2
+   },
+   "sheet": "sheets/stjepan.jpg",
+   "alternate_sheets": [
+    "sheets/stjepan-alt.jpg"
+   ],
+   "archive": "https://ubikistan.github.io/archive/#/characters/stjepan"
+  },
+  {
+   "id": "wasim-khan",
+   "rung": 9,
+   "hidden": false,
+   "name": "Wasim Khan",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "The one-minute explainer",
+   "look": "Black cap and hoodie under a long black coat lined in burning orange, an orange ring at the collar, a slim pointer.",
+   "play": "Clear plans. Explains your mistake before you make it.",
+   "style": [
+    "plans"
+   ],
+   "line": "One minute. Here is why you lose.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 803,
+    "eval_noise_cp": 82,
+    "random_move_chance": 0.17
+   },
+   "sheet": "sheets/wasim-khan.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/wasim-khan"
+  },
+  {
+   "id": "the-oracle",
+   "rung": 10,
+   "hidden": false,
+   "name": "The Oracle",
+   "look_type": "house",
+   "years": "from 1990",
+   "role": "Kombinat's hooded figure in gold",
+   "look": "A floor-length hooded cape of crumpled gold foil, the face lost in shadow.",
+   "play": "Announces the mate before it comes, sometimes wrongly.",
+   "style": [
+    "prophecy"
+   ],
+   "line": "Mate in seven. Or eight. It is written either way.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 896,
+    "eval_noise_cp": 75,
+    "random_move_chance": 0.13
+   },
+   "sheet": "sheets/the-oracle.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/the-oracle"
+  },
+  {
+   "id": "cryptohoops",
+   "rung": 11,
+   "hidden": false,
+   "name": "CryptoHoops",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "Referee of the citizens' side games",
+   "look": "Black-and-white referee shirt under an oversized purple tracksuit jacket, a whistle, chunky high-tops.",
+   "play": "Tempo. Never lets you breathe.",
+   "style": [
+    "tempo"
+   ],
+   "line": "Foul. Play on.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 989,
+    "eval_noise_cp": 69,
+    "random_move_chance": 0.1
+   },
+   "sheet": "sheets/cryptohoops.jpg",
+   "alternate_sheets": [
+    "sheets/cryptohoops-alt.jpg"
+   ],
+   "archive": "https://ubikistan.github.io/archive/#/characters/cryptohoops"
+  },
+  {
+   "id": "top",
+   "rung": 12,
+   "hidden": false,
+   "name": "Top",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "Plays from the top",
+   "look": "A very tall black top hat, a floor-length sculpted tailcoat, white gloves, extremely wide pleated trousers.",
+   "play": "Kingside attacks, always from above.",
+   "style": [
+    "kingside-attack"
+   ],
+   "line": "From the top.",
+   "engine": {
+    "max_depth": 3,
+    "think_ms": 1081,
+    "eval_noise_cp": 63,
+    "random_move_chance": 0.06
+   },
+   "sheet": "sheets/top.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/top"
+  },
+  {
+   "id": "dor",
+   "rung": 13,
+   "hidden": false,
+   "name": "dOR",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "Keeper of the hall at night",
+   "look": "A deep black hood, shadowed face, glowing violet eyes, a long layered black cloak over black tactical clothes.",
+   "play": "Silent and patient. Closes every door on the board.",
+   "style": [
+    "closed",
+    "patient"
+   ],
+   "line": null,
+   "engine": {
+    "max_depth": 4,
+    "think_ms": 1174,
+    "eval_noise_cp": 57,
+    "random_move_chance": 0.03
+   },
+   "sheet": "sheets/dor.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/dor"
+  },
+  {
+   "id": "ottokar-brenn",
+   "rung": 14,
+   "hidden": false,
+   "name": "Ottokar Brenn",
+   "look_type": "human",
+   "years": "born 1946",
+   "role": "Visiting grandmaster, Machine Chess Open 1988",
+   "look": "Heavy glasses, a cigarette, an enormous brown suit over a ribbed turtleneck, a dusty overcoat, a knitted scarf.",
+   "play": "Deep classical play. Thinks for a long time.",
+   "style": [
+    "classical"
+   ],
+   "line": "The machine does not smoke. That is its weakness.",
+   "engine": {
+    "max_depth": 4,
+    "think_ms": 1267,
+    "eval_noise_cp": 52,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/ottokar-brenn.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/ottokar-brenn"
+  },
+  {
+   "id": "spermcapital",
+   "rung": 15,
+   "hidden": false,
+   "name": "SpermCapital",
+   "look_type": "house",
+   "years": "2024–",
+   "role": "The laboratory gambler",
+   "look": "A giant washed-white lab coat over a black hooded puffer, test tubes in the pocket, reflective goggles, long rubber gloves.",
+   "play": "Reckless gambits. Sometimes they work.",
+   "style": [
+    "gambits"
+   ],
+   "line": "Let's see what happens.",
+   "engine": {
+    "max_depth": 4,
+    "think_ms": 1360,
+    "eval_noise_cp": 46,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/spermcapital.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/spermcapital"
+  },
+  {
+   "id": "0xwives",
+   "rung": 16,
+   "hidden": false,
+   "name": "0xWives",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "Tech arc",
+   "look": "Purple skin, swept-up electric-blue hair, dark sci-fi armour with blue edge lights under a long coat.",
+   "play": "Precise, technical, cool under pressure.",
+   "style": [
+    "precise"
+   ],
+   "line": "Compiled. Your move.",
+   "engine": {
+    "max_depth": 4,
+    "think_ms": 1453,
+    "eval_noise_cp": 41,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/0xwives.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/0xwives"
+  },
+  {
+   "id": "zedd",
+   "rung": 17,
+   "hidden": false,
+   "name": "zedd",
+   "look_type": "house",
+   "years": "2025–",
+   "role": "Paintball sharpshooter",
+   "look": "A huge cropped black puffer over a paint-splattered hoodie, a chest rig with paint pods, mask pushed up on a balaclava.",
+   "play": "Fast and aggressive. Shoots first.",
+   "style": [
+    "aggressive"
+   ],
+   "line": "Three hits and you're out.",
+   "engine": {
+    "max_depth": 4,
+    "think_ms": 1546,
+    "eval_noise_cp": 36,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/zedd.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/zedd"
+  },
+  {
+   "id": "cicada",
+   "rung": 18,
+   "hidden": false,
+   "name": "Cicada",
+   "look_type": "house",
+   "years": "first recorded 1979",
+   "role": "Night operator at the Relay Line",
+   "look": "As on his file: ivory face, red eyes, black three-piece suit, red tie, cicada pin, wide-brimmed hat, red glasses.",
+   "play": "Traps. Best in short games.",
+   "style": [
+    "traps"
+   ],
+   "line": "All masts, all masts: you are already lost.",
+   "engine": {
+    "max_depth": 5,
+    "think_ms": 1639,
+    "eval_noise_cp": 31,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/cicada.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/cicada"
+  },
+  {
+   "id": "vera-kolm",
+   "rung": 19,
+   "hidden": false,
+   "name": "Vera Kolm",
+   "look_type": "human",
+   "years": "born 1963",
+   "role": "Champion who faced AIXBT, Machine Chess Open 1997",
+   "look": "Black turtleneck, a long tailored charcoal coat, hair pinned back, small silver earrings.",
+   "play": "Cold and precise. Never offers a draw.",
+   "style": [
+    "cold",
+    "no-draws"
+   ],
+   "line": "No.",
+   "engine": {
+    "max_depth": 5,
+    "think_ms": 1731,
+    "eval_noise_cp": 27,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/vera-kolm.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/vera-kolm"
+  },
+  {
+   "id": "the-archivist",
+   "rung": 20,
+   "hidden": false,
+   "name": "The Archivist",
+   "look_type": "house",
+   "years": "from 1990",
+   "role": "Keeper of the State Archive",
+   "look": "Purple face, a navy beret with the red ring, a huge sculptural pale teal coat with a row of punched holes, white gloves, a ring of filing keys, an archive box on a strap.",
+   "play": "Exact and calm. Remembers every game you have played against her.",
+   "style": [
+    "exact",
+    "remembers"
+   ],
+   "line": "Your file is open.",
+   "engine": {
+    "max_depth": 5,
+    "think_ms": 1824,
+    "eval_noise_cp": 23,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/the-archivist.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/the-archivist"
+  },
+  {
+   "id": "el",
+   "rung": 21,
+   "hidden": false,
+   "name": "El",
+   "look_type": "own",
+   "years": "2025–",
+   "role": "Worldbuilder",
+   "look": "A dark cracked head glowing molten orange, pink and orange flame braids, round amber glasses, a long grey quilted coat with a huge collar.",
+   "play": "Odd openings. Her head glows hotter as the game goes on.",
+   "style": [
+    "odd-openings"
+   ],
+   "line": "Let's build something strange.",
+   "engine": {
+    "max_depth": 5,
+    "think_ms": 1917,
+    "eval_noise_cp": 19,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/el.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/el"
+  },
+  {
+   "id": "the-agent",
+   "rung": 22,
+   "hidden": false,
+   "name": "The Agent",
+   "look_type": "house",
+   "years": "from 1990",
+   "role": "Officer of the Kombinat looks",
+   "look": "Purple face under a peaked cap, an enormous floor-sweeping black leather trench coat, a puffer gilet, harness straps, the red ring patch on the sleeve.",
+   "play": "Presses and never retreats. Barks.",
+   "style": [
+    "presses"
+   ],
+   "line": "Papers. Now.",
+   "engine": {
+    "max_depth": 5,
+    "think_ms": 2010,
+    "eval_noise_cp": 15,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/the-agent.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/the-agent"
+  },
+  {
+   "id": "rel-op",
+   "rung": 23,
+   "hidden": false,
+   "name": "rel_op",
+   "look_type": "own",
+   "years": "2025–",
+   "role": "Technician of the machine hall",
+   "look": "Acid-green skin, buzz cut, a brass goggle rig with bulging yellow eyes, an oversized olive work jacket over a black hoodie, cable over the shoulder.",
+   "play": "Methodical. Rebuilds after every setback.",
+   "style": [
+    "solid"
+   ],
+   "line": "Recalibrating.",
+   "engine": {
+    "max_depth": 6,
+    "think_ms": 2103,
+    "eval_noise_cp": 12,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/rel-op.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/rel-op"
+  },
+  {
+   "id": "headroom",
+   "rung": 24,
+   "hidden": false,
+   "name": "Headroom",
+   "look_type": "own",
+   "years": "2025–",
+   "role": "The patient strategist",
+   "look": "A featureless glowing egg-shaped head under a black stocking and knit hood; layered black post-apocalyptic couture: cropped puffer, frayed knit, tactical vest, ragged scarf, leather trousers, moto boots. Alternate: the same in glowing ivory.",
+   "play": "Patient. The face stays unreadable until the endgame.",
+   "style": [
+    "patient",
+    "positional"
+   ],
+   "line": null,
+   "engine": {
+    "max_depth": 6,
+    "think_ms": 2196,
+    "eval_noise_cp": 9,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/headroom.jpg",
+   "alternate_sheets": [
+    "sheets/headroom-alt.jpg"
+   ],
+   "archive": "https://ubikistan.github.io/archive/#/characters/headroom"
+  },
+  {
+   "id": "teo-lisk",
+   "rung": 25,
+   "hidden": false,
+   "name": "Teo Lisk",
+   "look_type": "human",
+   "years": "born 1991",
+   "role": "Prodigy of the computer-trained generation, Machine Chess Open 2011",
+   "look": "Bleached cropped hair, shield sunglasses, a cropped leather jacket over a giant hoodie, a chess-king pendant, wide distressed denim.",
+   "play": "Engine-like. No fear.",
+   "style": [
+    "engine-like"
+   ],
+   "line": "I've seen this game before. You lose it.",
+   "engine": {
+    "max_depth": 6,
+    "think_ms": 2289,
+    "eval_noise_cp": 6,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/teo-lisk.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/teo-lisk"
+  },
+  {
+   "id": "rxbt",
+   "rung": 26,
+   "hidden": false,
+   "name": "rxbt",
+   "look_type": "own",
+   "years": "2025–",
+   "role": "The veteran at the table",
+   "look": "Purple frog in a long mint robe marbled pink and violet, silver glasses with white glowing eyes, a playing card in one hand.",
+   "play": "Unhurried. Never explains a move.",
+   "style": [
+    "inscrutable"
+   ],
+   "line": "Hm.",
+   "engine": {
+    "max_depth": 6,
+    "think_ms": 2381,
+    "eval_noise_cp": 4,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/rxbt.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/rxbt"
+  },
+  {
+   "id": "aixbt",
+   "rung": 27,
+   "hidden": false,
+   "name": "AIXBT",
+   "look_type": "house",
+   "years": "1966–",
+   "role": "The administrator",
+   "look": "A very large purple quilted coat, sunglasses pushed up on his forehead.",
+   "play": "Strong all round. Never speaks.",
+   "style": [
+    "silent",
+    "all-round"
+   ],
+   "line": null,
+   "engine": {
+    "max_depth": 7,
+    "think_ms": 2474,
+    "eval_noise_cp": 2,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/aixbt.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/aixbt"
+  },
+  {
+   "id": "ubik",
+   "rung": 28,
+   "hidden": false,
+   "name": "UBIK",
+   "look_type": "house",
+   "years": "1966–",
+   "role": "Founder of the State",
+   "look": "A floor-length black coat with very wide square shoulders and a red ring brooch.",
+   "play": "Full strength, full commentary. The final boss.",
+   "style": [
+    "full-strength",
+    "commentary"
+   ],
+   "line": "I give you eighteen per cent from here.",
+   "engine": {
+    "max_depth": 7,
+    "think_ms": 2567,
+    "eval_noise_cp": 1,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/ubik.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/ubik"
+  },
+  {
+   "id": "aurelian-voss",
+   "rung": null,
+   "hidden": true,
+   "name": "Aurelian Voss",
+   "look_type": "human",
+   "years": "born 1949",
+   "role": "Chairman of Darkstone. Hidden opponent after UBIK",
+   "look": "A perfect black suit and overcoat under a single cold light, seen only on a screen.",
+   "play": "His clock never seems to run.",
+   "style": [
+    "hidden-boss"
+   ],
+   "line": null,
+   "engine": {
+    "max_depth": 7,
+    "think_ms": 2660,
+    "eval_noise_cp": 0,
+    "random_move_chance": 0
+   },
+   "sheet": "sheets/aurelian-voss.jpg",
+   "alternate_sheets": [],
+   "archive": "https://ubikistan.github.io/archive/#/characters/aurelian-voss"
+  }
+ ]
+}

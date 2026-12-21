@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Chess Open: the ladder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Hanken+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ecec;--card:#f5f7f7;--ink:#1d2627;--muted:#5d6b6c;--line:#c9d3d3;--teal:#2f6f73;--red:#b3312a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+header{padding:48px 32px 24px;max-width:1400px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,64px)/1 Archivo,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+header p{margin:0 0 6px;color:var(--muted);max-width:760px}
+.mono{font-family:"Geist Mono",monospace;font-size:13px}
+a{color:var(--teal)}
+main{max-width:1400px;margin:0 auto;padding:0 32px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.fig{aspect-ratio:592/1536;max-height:420px;width:100%;background-repeat:no-repeat;background-color:#e1dbd5;background-position:0 0;cursor:zoom-in}
+.body{padding:12px 14px 16px}
+.rung{font-family:"Geist Mono",monospace;font-size:12px;color:var(--red)}
+h2{font:600 20px/1.2 Archivo,sans-serif;margin:2px 0 4px}
+.role{color:var(--muted);font-size:14px;margin:0 0 8px}
+.play{font-size:14px;margin:0 0 8px}
+.line{font-style:italic;font-size:14px;margin:0 0 8px}
+.eng{display:flex;flex-wrap:wrap;gap:4px}
+.eng span{font-family:"Geist Mono",monospace;font-size:11px;border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--muted)}
+dialog{border:0;padding:0;max-width:96vw;background:transparent}
+dialog img{max-width:96vw;max-height:92vh;display:block}
+dialog::backdrop{background:rgba(20,28,29,.85)}
+</style>
+</head>
+<body>
+<header>
+<p class="mono">REPUBLIC OF UBIKISTAN · STATE ARCHIVE · PROTOTYPE</p>
+<h1>Machine Chess Open: the ladder</h1>
+<p>The opponents of the Open, weakest first. Click a figure for the full character sheet. Builders: read <a href="ASTRA.md">ASTRA.md</a> and <a href="roster.json">roster.json</a>. Lore: <a href="../../#/lore/machine-chess-open">the Machine Chess Open</a>. Play at <a href="https://ubikistan.org/chess/">ubikistan.org/chess</a>.</p>
+</header>
+<main id="m"></main>
+<dialog id="d"><img id="di" alt=""></dialog>
+<script>
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+fetch("roster.json").then(function(r){return r.json()}).then(function(d){
+  var m=document.getElementById("m");
+  d.opponents.forEach(function(o){
+    var c=document.createElement("article");c.className="card";
+    c.innerHTML='<div class="fig" role="img" aria-label="'+esc(o.name)+'" style="background-image:url('+esc(o.sheet)+');background-size:465% auto"></div>'+
+      '<div class="body"><div class="rung">'+(o.hidden?"HIDDEN · AFTER UBIK":"RUNG "+o.rung)+'</div><h2>'+esc(o.name)+'</h2><p class="role">'+esc(o.role)+'</p>'+
+      '<p class="play">'+esc(o.play)+'</p>'+(o.line?'<p class="line">“'+esc(o.line)+'”</p>':'')+
+      '<div class="eng"><span>depth '+o.engine.max_depth+'</span><span>'+o.engine.think_ms+' ms</span><span>noise '+o.engine.eval_noise_cp+'</span><span>random '+o.engine.random_move_chance+'</span>'+
+      o.style.map(function(s){return'<span>'+esc(s)+'</span>'}).join("")+'</div></div>';
+    c.querySelector(".fig").onclick=function(){document.getElementById("di").src=o.sheet;document.getElementById("d").showModal()};
+    m.appendChild(c);
+  });
+});
+document.getElementById("d").onclick=function(){this.close()};
+</script>
+</body>
+</html>

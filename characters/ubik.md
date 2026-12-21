@@ -5,9 +5,10 @@ group: the-two
 years: "1966–"
 role: "Founder of the State, First Citizen, Director of National Development"
 portrait: media/MSA-PH-1966-0001.jpg
+sheets: [media/characters/ubik-chess-sheet.jpg]
 match: ["UBIK", "U-00"]
 subject: ubik
-lore: [ubik, consciousness-programme, synthetic-subconscious]
+lore: [ubik, consciousness-programme, synthetic-subconscious, machine-chess-open]
 records: ["MSA/PH/1966/0001", "IAC/DOC/1977/0001"]
 open:
   - "What happened to U-00 on the night of the 1986 Incident."

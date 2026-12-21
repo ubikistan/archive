@@ -5,9 +5,10 @@ group: the-two
 years: "1966–"
 role: "The administrator: every office, one face"
 portrait: media/MSA-PH-1975-0012.jpg
+sheets: [media/characters/aixbt-chess-sheet.jpg]
 match: ["AIXBT"]
 subject: aixbt
-lore: [aixbt, aixbt-labs, the-external-signal]
+lore: [aixbt, aixbt-labs, the-external-signal, machine-chess-open]
 records: ["MSA/PH/1975/0012", "IAC/PH/1977/0005", "AXL/PH/2024/0002"]
 open:
   - "Whether AIXBT Labs is his, or something the Ministry lets him keep."

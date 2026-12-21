@@ -185,7 +185,8 @@ CHARACTERS = []
 BRANCHES = []
 BRANCH_STATUS = {"canon": "Canon", "apocrypha": "Apocrypha"}
 CHAR_GROUPS = {"the-two": "The two", "agents": "Agents and citizens", "culture": "Culture",
-               "cryptography": "Cryptography", "outside": "Outside the Archive"}
+               "cryptography": "Cryptography", "chess": "The Machine Chess Open",
+               "outside": "Outside the Archive"}
 
 
 def check_characters(records, lore, errors):

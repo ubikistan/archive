@@ -5,9 +5,9 @@ group: agents
 years: "first recorded 1979"
 role: "Night operator at the Relay Line; makes the night relay"
 portrait: media/UNT-PH-1979-0001.jpg
-sheets: [media/characters/cicada-sheet.jpg]
+sheets: [media/characters/cicada-sheet.jpg, media/characters/cicada-chess-sheet.jpg]
 match: ["Cicada", "Night Relay", "Spiegel", "operator 3301"]
-lore: [cicada]
+lore: [cicada, machine-chess-open]
 records: ["UNT/PH/1979/0001"]
 open:
   - "His name. The staff list says operator 3301 and nothing else."
