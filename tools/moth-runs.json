@@ -931,5 +931,37 @@
   "drafted": 0,
   "filed": [],
   "cut": []
+ },
+ {
+  "date": "2026-12-29",
+  "time": "17:24",
+  "drafted": 6,
+  "filed": [],
+  "cut": [
+   {
+    "title": "Rigger at the top of mast 17, Relay Line, lamp being changed",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Four passport photographs, one applicant, Border Service photograph check",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "School leavers with a terminal on the steps, Secondary School No. 3, Ring Estate, June 1992",
+    "why": "no picture passed the look-over; MOTH files pictures, not text alone"
+   },
+   {
+    "title": "Embassy staff on the front steps on the day the stamps were returned",
+    "why": "cut by the reader: It mostly decorates the closure already documented by the stamps-return receipt. It echoes that receipt's 'Duplicate not found' note, reuses the cropped tall figure at the edge, and is filed under MSA when the Embassy belongs to the Border Service."
+   },
+   {
+    "title": "A family on the balcony of block 2, Ring Estate, plot 17, New Year's Day 2000",
+    "why": "cut by the reader: It overlaps the 2012 survey print of the same flat, the caption says four generations where three people are shown, and the dog callback and the missing person are contrived mysteries."
+   },
+   {
+    "title": "Counter clerk at the Register window, inspection office, the day before the statement",
+    "why": "cut by the reader: The 11 versus 12 August date conflict is already held in the register printout and the passport. This adds a dull clerk photograph and a cute partial 'AGE' on the page."
+   }
+  ]
  }
 ]
